@@ -431,6 +431,9 @@ const memoria = {};
 function dibujoComida(texto){
   /* Si el plato tiene foto real (fotos.js), va la foto. */
   const slug = typeof slugDePlato === 'function' ? slugDePlato(texto) : null;
+  /* Si le has hecho foto a tu plato, va tu foto: es la imagen más real que hay. */
+  const mia = slug && window.MIS_FOTOS && window.MIS_FOTOS[slug];
+  if(mia) return '<img class="dibujo foto mia" src="' + mia + '" alt="" decoding="async">';
   const foto = slug && window.FOTOS_PLATOS && window.FOTOS_PLATOS[slug];
   if(foto) return '<img class="dibujo foto" src="' + foto.f + '" alt="" loading="lazy" decoding="async">';
   const clave = norm(texto);

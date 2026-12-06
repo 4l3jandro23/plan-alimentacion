@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v75';
+const CACHE_VERSION = 'plan-alimentacion-v76';
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,10 +19,66 @@ const APP_SHELL = [
   './icons/apple-touch-icon.png'
 ];
 
+/* Las fotos de los platos también se guardan al instalar, para que se vean
+   en el súper sin conexión aunque nunca hayas abierto esa receta. Si alguna
+   falla, la app se instala igual (solo esa foto quedaría sin guardar). */
+const FOTOS = [
+  './fotos/alubias-pimiento-champinon-jamon.jpg',
+  './fotos/apionabo-arce.jpg',
+  './fotos/arroz-frito-sesamo.jpg',
+  './fotos/arroz-pollo-familia.jpg',
+  './fotos/bistec-ternera-ensalada-patata.jpg',
+  './fotos/bocadillo-tortilla-francesa.jpg',
+  './fotos/bolleria-capricho.jpg',
+  './fotos/bowl-quinoa-oficina.jpg',
+  './fotos/brochetas-pavo-pimiento.jpg',
+  './fotos/caballa-papillote.jpg',
+  './fotos/cafe-yogur-fruta.jpg',
+  './fotos/calamar-plancha-ensalada.jpg',
+  './fotos/chili-chipotle-cheddar.jpg',
+  './fotos/comida-equipo.jpg',
+  './fotos/ensalada-arroz-atun.jpg',
+  './fotos/ensalada-lentejas-atun.jpg',
+  './fotos/ensalada-pasta-atun.jpg',
+  './fotos/gachas-avena-platano.jpg',
+  './fotos/garbanzos-espinacas-pavo.jpg',
+  './fotos/garbanzos-fritos-picantes.jpg',
+  './fotos/huevo-escalfado-tomate-espinacas.jpg',
+  './fotos/humus-hortalizas.jpg',
+  './fotos/latkes-manzana.jpg',
+  './fotos/muslitos-horno-patata.jpg',
+  './fotos/patatas-rellenas-kumpir.jpg',
+  './fotos/pavo-champinones-arroz.jpg',
+  './fotos/pimientos-rellenos-arroz-coco.jpg',
+  './fotos/pollo-curry-pimiento.jpg',
+  './fotos/pollo-plancha-arroz-pimientos.jpg',
+  './fotos/pulpo-gallega-patata.jpg',
+  './fotos/pure-patata-chucrut.jpg',
+  './fotos/rancheros-tofu.jpg',
+  './fotos/ratatouille-garbanzos.jpg',
+  './fotos/revuelto-huevo-champinones.jpg',
+  './fotos/salmon-ahumado-ensalada.jpg',
+  './fotos/salmon-airfryer-esparragos.jpg',
+  './fotos/salsa-elote-chips.jpg',
+  './fotos/sardinas-horno-ensalada.jpg',
+  './fotos/solomillo-patata-pimientos.jpg',
+  './fotos/sopa-tomate-pimiento.jpg',
+  './fotos/torrijas-mascarpone.jpg',
+  './fotos/tortilla-espinacas-ensalada.jpg',
+  './fotos/tortilla-francesa-tomate.jpg',
+  './fotos/tortilla-patata.jpg',
+  './fotos/tostada-aguacate-huevo.jpg',
+  './fotos/tostada-cacahuete-platano.jpg',
+  './fotos/tostada-jamon-fruta.jpg',
+  './fotos/tostada-tomate-queso-fresco.jpg',
+  './fotos/yogur-fruta.jpg'
+];
+
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(cache => cache.addAll(APP_SHELL).then(() =>
+        Promise.all(FOTOS.map(f => cache.add(f).catch(() => null)))))
       /* Sin skipWaiting aquí: la versión nueva espera a que toques "Actualizar"
          o a que abras la app desde cero. Antes se activaba sola y la página se
          recargaba mientras la usabas. No volver a ponerlo. */

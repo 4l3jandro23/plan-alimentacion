@@ -1389,13 +1389,16 @@
   <!-- Rescate: los tres botones que hacen falta cuando el plan se cae.
        Van arriba del todo a propósito. El día que los necesitas no tienes
        ganas de buscarlos. -->
-  <h2 class="sos-tit">Si hoy el plan no encaja</h2>
-  <div class="sos-row">
-    <button class="sos-btn" onclick="abrirRescate()">
+  <!-- Rediseño dic. 2026: la salida mínima siempre a la vista y el resto a
+       un toque, como «Hoy se me tuerce» en Ejercicio. -->
+  <div class="sos-row sos-una">
+    <button class="sos-btn ancho" onclick="abrirRescate()">
       <span class="sos-ico" style="background:linear-gradient(135deg,#8a5a2f,#c98f5a)"><svg class="ic-v"><use href="#i-agobio"/></svg></span>
       <span><b>No puedo con esto</b><span>Cena resuelta en 3 min</span></span>
     </button>
-    <button class="sos-btn" onclick="abrirFuera()">
+  </div>
+  <details class="hoy-mas sos-mas"><summary>Otras salidas si hoy no encaja</summary><div class="sos-row">
+    <button class="sos-btn ancho" onclick="abrirFuera()">
       <span class="sos-ico" style="background:linear-gradient(135deg,#2f6d8a,#5aa8c9)"><svg class="ic-v"><use href="#i-tienda"/></svg></span>
       <span><b>Voy a comer fuera</b><span>Qué pedir en cada sitio</span></span>
     </button>
@@ -1411,7 +1414,7 @@
       <span class="sos-ico"><svg class="ic-v"><use href="#i-tupper"/></svg></span>
       <span><b>Domingo de tuppers</b><span>Qué cocinar para la semana, en qué orden y cuánto tardas</span></span>
     </button>
-  </div>
+  </div></details>
 
   <div id="hoyAvisos"></div>
   <div id="hoyTip"></div>
@@ -1689,7 +1692,8 @@
   <p class="lead">No hace falta ir plato por plato: cada botón mete un bloque entero de una vez, y luego quitas lo que ya tengas.</p>
   <div id="atajosCompra"></div>
 
-  <h2>🏠 Dónde comprar</h2>
+  <h2 style="margin-top:30px;">Más información</h2>
+  <details class="ayuda-sec"><summary>🏠 Dónde comprar</summary><div class="ayuda-cuerpo">
   <p class="lead">Todos los súper que tienes andando desde casa, ordenados por lo que tardas en llegar. A menos de diez minutos andando hay <b id="supersTotal">28</b> supermercados: el problema nunca va a ser que no haya dónde comprar.</p>
 
   <div class="tip" id="supersRegla"></div>
@@ -1699,17 +1703,15 @@
   <details class="ref">
     <summary><svg class="ic-v"><use href="#i-buscar"/></svg> Los demás que hay, por si acaso</summary>
     <div class="ref-cuerpo" id="supersResto"></div>
-  </details>
-
-  <h2>🧯 Despensa de rescate</h2>
+  </details></div></details>
+  <details class="ayuda-sec"><summary>🧯 Despensa de rescate</summary><div class="ayuda-cuerpo">
   <div class="card">
     <p>Diez cosas que aguantan semanas o meses. Si estas están en casa, la frase «no tengo nada» deja de ser verdad: siempre hay una cena a tres minutos, y no hace falta bajar a por un bocata.</p>
     <p style="color:var(--muted); font-size:var(--t-sm);">Son unos <b>35 €</b> en total y duran mucho. Es la compra que más te va a rentar de todas.</p>
     <div id="despensaRescate"></div>
     <button class="btn-mini solid" onclick="addRescate()" style="margin-top:12px;"><svg class="ic-v"><use href="#i-mas"/></svg> Añadir las diez a la lista</button>
-  </div>
-
-  <h2>💶 Lo que cuesta de verdad</h2>
+  </div></div></details>
+  <details class="ayuda-sec"><summary>💶 Lo que cuesta de verdad</summary><div class="ayuda-cuerpo">
   <div class="card">
     <p>Haciendo en casa desayuno, comida y cena como dice el menú, la compra para ti solo sale de media por unos <b>45-55 € a la semana</b>, unos 200 € al mes. La lista de arriba suma el paquete entero de cada cosa (una bandeja, una bolsa, una docena), así que una semana suelta puede marcar 60 € o algo más; como parte de eso dura más de una semana, de media se queda en esa cifra.</p>
     <p style="color:var(--muted); font-size:var(--t-sm);">Para comparar: un menú del día en Barcelona ronda los 14-16 €. Cinco comidas fuera ya son 70-80 € a la semana, sin contar ninguna cena.</p>
@@ -1721,9 +1723,8 @@
       <li><b>Los atajos</b> meten lo que hace falta en la semana, no cantidades: compra lo que dice cada ficha, que es para una persona, no un kilo de cada cosa.</li>
       <li><b>Aceite, frutos secos y especias</b> son caros, pero duran semanas: no se compran cada vez.</li>
     </ul>
-  </div>
-
-  <h2>📖 Para consultar</h2>
+  </div></div></details>
+  <details class="ayuda-sec"><summary>📖 Para consultar</summary><div class="ayuda-cuerpo">
   <p class="lead">Esto no hace falta leerlo ahora. Está aquí para cuando tengas la duda concreta.</p>
 
   <details class="ref">
@@ -1818,6 +1819,7 @@
       </div>
     </div>
   </details>
+</div></details>
 </div>
 
 <!-- ==================== PROGRESO ==================== -->
@@ -2529,7 +2531,14 @@ function toggleTheme(){
 (function initTheme(){
   let saved = null;
   try{ saved = localStorage.getItem('planAlimentacionTheme'); }catch(e){}
-  if(saved === 'dark'){ document.documentElement.classList.add('dark'); }
+  /* Rediseño dic. 2026: igual que Ejercicio. Si nunca has tocado el botón,
+     sigue al móvil (oscuro de noche si el iPhone está en automático). */
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if(saved === 'dark' || (!saved && mq && mq.matches)){ document.documentElement.classList.add('dark'); }
+  if(!saved && mq && mq.addEventListener) mq.addEventListener('change', e => {
+    let s2 = null; try{ s2 = localStorage.getItem('planAlimentacionTheme'); }catch(_){}
+    if(!s2){ document.documentElement.classList.toggle('dark', e.matches); pintaIconoTema(); }
+  });
   document.addEventListener('DOMContentLoaded', pintaIconoTema);
 })();
 
@@ -4353,6 +4362,14 @@ function setMenuFilter(mode){
   });
   renderWeeks();
 }
+/* Rediseño dic. 2026: en el Menú cada día es una línea (día, comida y cena)
+   y se abre al tocarla. Antes eran 28 tarjetas abiertas con todo. */
+function diaMenuPlegado(d, modo, esHoy){
+  const corto = t => esc(sinEmoji(String(t || '').replace(/🔁/g, '')).replace(/\s*\(.*?\)\s*/g, ' ').trim());
+  const resumen = (modo === 'cena') ? corto(d.cena) : (modo === 'comida') ? corto(d.comida) : corto(d.comida) + ' <i>·</i> ' + corto(d.cena);
+  return '<details class="dia-menu"' + (esHoy ? ' open' : '') + '><summary><span class="dm-dia">' + esc(d.day.split(' ')[0]) +
+    (esHoy ? ' <em>hoy</em>' : '') + '</span><span class="dm-res">' + resumen + '</span></summary>' + dayCardHtml(d, modo, esHoy) + '</details>';
+}
 function renderWeeks(){
   const container = document.getElementById('weeksContainer');
   const hoy = new Date();
@@ -4365,7 +4382,7 @@ function renderWeeks(){
     html += '<summary><span>Semana '+w.n+(esSemanaActual?' <span class="hoy-tag">esta semana</span>':'')
           + '<span class="week-avg">media ~'+w.avg+' kcal/día</span></span></summary>';
     html += '<div class="weekdays">';
-    w.days.forEach((d,i)=>{ html += dayCardHtml(d, menuFilterMode, esSemanaActual && i === diaHoy); });
+    w.days.forEach((d,i)=>{ html += diaMenuPlegado(d, menuFilterMode, esSemanaActual && i === diaHoy); });
     html += '</div></details>';
   });
   container.innerHTML = html;
@@ -6709,10 +6726,12 @@ function renderHoy(){
     }
     /* Aquí iba "Método del plato en la comida…" todos los días igual: ya está
        en Inicio y en cada ficha, y en Hoy solo empujaba lo de hoy hacia abajo. */
-    contentHtml = dayCardHtml(d, 'all', true) + tupperesSemanaHTML() + consejoDelDiaHTML();
+    const masHoy = tupperesSemanaHTML() + consejoDelDiaHTML() + resumenSemanaAliHTML();
+    contentHtml = dayCardHtml(d, 'all', true) +
+      (masHoy ? '<details class="hoy-mas"><summary>Más cosas de hoy</summary><div class="hoy-mas-cuerpo">' + masHoy + '</div></details>' : '');
   }
 
-  tipHtml += renderTomorrowCard() + hambreNocheHTML() + (enPausa ? '' : resumenSemanaAliHTML());
+  tipHtml += renderTomorrowCard() + hambreNocheHTML();
 
   document.getElementById('hoyTip').innerHTML = tipHtml;
   pintarSemanaVisual();
@@ -6763,6 +6782,28 @@ if('serviceWorker' in navigator){
   });
 }
 aplicarApuntar();
+
+/* Rediseño dic. 2026: tus fotos de platos sustituyen a la foto de muestra
+   en Hoy, Menú y Recetas. Se cargan una vez al abrir y al hacer o quitar una. */
+window.MIS_FOTOS = {};
+async function cargarMisFotos(){
+  let todas = [];
+  try{ todas = await fotoIDB('all'); }catch(e){ return; }
+  const mapa = {};
+  (todas || []).forEach(r => { if(r && r.slug && r.data) mapa[r.slug] = r.data; });
+  const antes = Object.keys(window.MIS_FOTOS).sort().join('|');
+  window.MIS_FOTOS = mapa;
+  if(Object.keys(mapa).sort().join('|') === antes) return;
+  try{ renderHoy(); }catch(e){}
+  try{ renderWeeks(); }catch(e){}
+  try{ renderRecetas(); }catch(e){}
+}
+(function(){
+  const fe = fotoElegida, qf = quitarFoto;
+  fotoElegida = async function(){ const r = await fe.apply(this, arguments); cargarMisFotos(); return r; };
+  quitarFoto = async function(){ const r = await qf.apply(this, arguments); cargarMisFotos(); return r; };
+})();
+cargarMisFotos();
 </script>
 
 </body>

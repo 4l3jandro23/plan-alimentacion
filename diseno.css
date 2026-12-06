@@ -448,3 +448,50 @@ h2.sos-tit{ color:var(--ink); font-size:var(--t-md); font-weight:600; }
 .bottomnav button.active .ic{ background:var(--accent-soft); }
 .bottomnav button.active .ic-v, .bottomnav button.active .ic{ color:var(--accent); }
 body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+
+/* ---- Rediseño de estructura (diciembre 2026), mismo patrón que Ejercicio ---- */
+/* Secciones plegadas (Compra › Más información) y "Más cosas de hoy" */
+.ayuda-sec, .hoy-mas{ background:var(--card); border-radius:var(--r-lg); margin:0 0 10px; padding:0; border:none; box-shadow:var(--sh-1); }
+.ayuda-sec > summary, .hoy-mas > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:16px 18px; font-size:var(--t-base); font-weight:500; color:var(--ink); }
+.hoy-mas > summary{ font-size:var(--t-sm); color:var(--muted); }
+.ayuda-sec > summary::-webkit-details-marker, .hoy-mas > summary::-webkit-details-marker{ display:none; }
+.ayuda-sec > summary::after, .hoy-mas > summary::after{ content:""; margin-left:auto; width:9px; height:9px; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s; flex:none; margin-top:-4px; }
+.ayuda-sec[open] > summary::after, .hoy-mas[open] > summary::after{ transform:rotate(-135deg); margin-top:4px; }
+.ayuda-cuerpo, .hoy-mas-cuerpo{ padding:0 16px 16px; }
+.ayuda-cuerpo > .lead:first-child{ margin-top:0; }
+.hoy-mas{ margin-top:14px; }
+.hoy-mas-cuerpo > *:first-child{ margin-top:0; }
+
+/* Hoy: una salida a la vista, las demás a un toque */
+.sos-una{ margin-bottom:10px; }
+.sos-mas .sos-row{ padding:0 12px 12px; margin:0; }
+
+/* Menú: un día por línea */
+.dia-menu{ background:var(--card); border-radius:var(--r-lg); margin:0 0 8px; box-shadow:var(--sh-1); }
+.dia-menu > summary{ list-style:none; cursor:pointer; display:flex; flex-direction:column; gap:2px; padding:13px 40px 13px 16px; position:relative; }
+.dia-menu > summary::-webkit-details-marker{ display:none; }
+.dia-menu > summary::after{ content:""; position:absolute; right:18px; top:50%; width:8px; height:8px; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:translateY(-70%) rotate(45deg); transition:transform .2s; }
+.dia-menu[open] > summary::after{ transform:translateY(-30%) rotate(-135deg); }
+.dm-dia{ font-weight:600; color:var(--ink); font-size:var(--t-base); }
+.dm-dia em{ font-style:normal; font-size:var(--t-xs); color:var(--accent); background:var(--accent-soft); padding:1px 8px; border-radius:99px; margin-left:6px; vertical-align:1px; }
+.dm-res{ font-size:var(--t-sm); color:var(--muted); line-height:1.35; }
+.dm-res i{ font-style:normal; color:var(--accent); padding:0 2px; }
+.dia-menu[open] > summary .dm-res{ display:none; }
+.dia-menu > .daycard{ box-shadow:none; background:transparent; margin:0; padding-top:0; }
+.dia-menu > .daycard > .daycard-header .dayname{ visibility:hidden; }
+details.dia-menu:not([open]) > summary::after{ transform:translateY(-70%) rotate(45deg); }
+details.dia-menu[open] > summary::after{ transform:translateY(-30%) rotate(-135deg); }
+.dia-menu > summary{ text-align:left; align-items:flex-start; justify-content:flex-start; }
+details.ayuda-sec:not([open]) > summary::after, details.hoy-mas:not([open]) > summary::after{ transform:rotate(45deg); }
+/* La salida mínima de Hoy, entera y bien visible */
+#tab-hoy .sos-una{ display:block; overflow:visible; padding:0; margin:0 0 10px; }
+#tab-hoy .sos-una .sos-btn{ display:flex; align-items:center; width:100%; text-align:left; padding:14px 16px; border-radius:var(--r-lg); }
+#tab-hoy .sos-una .sos-ico{ display:flex !important; }
+#tab-hoy .sos-una .sos-btn span span{ display:block !important; }
+#tab-hoy .sos-mas .sos-row{ display:grid; grid-template-columns:1fr; overflow:visible; }
+#tab-hoy .sos-mas .sos-row .sos-btn{ width:100%; text-align:left; }
+#tab-hoy .sos-row.sos-una .sos-btn, #tab-hoy .sos-mas .sos-row .sos-btn.ancho{ flex:1 1 auto; width:100%; border-radius:var(--r-lg); padding:12px 16px; min-height:56px; gap:12px; white-space:normal; }
+#tab-hoy .sos-row.sos-una .sos-ico, #tab-hoy .sos-mas .sos-row .sos-ico{ display:flex !important; }
+#tab-hoy .sos-row.sos-una .sos-btn span span, #tab-hoy .sos-mas .sos-row .sos-btn span span{ display:block !important; }
+#tab-hoy .sos-row.sos-una .sos-btn b{ font-size:var(--t-base); font-weight:600; }
+#tab-hoy .sos-mas .sos-row{ margin:0; padding:0 12px 12px; flex-direction:column; }
