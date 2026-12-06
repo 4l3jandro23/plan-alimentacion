@@ -4061,12 +4061,7 @@ function renderSupers(){
 
   const rest = document.getElementById('supersResto');
   if(rest){
-    rest.innerHTML = '<p style="font-size:var(--t-sm); margin:0;">Dentro de 700 metros hay además: ' +
-      'Anha (Tarradellas, 2 min), Plusfresc (París, 3 min), Toko (Rocafort 217, 4 min), ' +
-      'Coaliment (París 53-61, 4 min), Primaprix (Calàbria 259, 5 min), Sorli Discau (Provença 49, 5 min), ' +
-      'otro BonÀrea en Numància 59 y otro en Berlín 20, otro Condis en Londres 12, otro Bonpreu en ' +
-      'Taquígraf Serra 7, otro Aldi en Numància 88 (este abre domingos), otro Mercadona en Tarragona 177 ' +
-      'e Hiper Galicia en la plaza dels Països Catalans.</p>' +
+    rest.innerHTML = '<p style="font-size:var(--t-sm); margin:0;">Hay más súper cerca de casa (otros BonÀrea, Condis, Bonpreu, Aldi, Mercadona y alguno pequeño de barrio).</p>' +
       '<p style="font-size:var(--t-xs); color:var(--muted); margin:8px 0 0;">Ninguno de estos te da nada que no tengas más cerca. Están aquí solo para que la lista esté completa y no te quede la duda.</p>';
   }
 }
@@ -4076,7 +4071,7 @@ function tarjetaSuper(s){
     '<div class="super-min"><b>' + s.min + '</b><span>min</span></div>' +
     '<div class="super-txt">' +
       '<h4>' + esc(s.nombre) + '</h4>' +
-      '<p class="dir">' + esc(s.dir) + ' · ' + esc(s.horario) + '</p>' +
+      '<p class="dir">' + esc(s.horario) + '</p>' +
       '<p>' + esc(s.para) + '</p>' +
       '<p class="nota">' + esc(s.nota) + '</p>' +
     '</div></div>';
