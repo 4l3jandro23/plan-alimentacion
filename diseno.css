@@ -495,3 +495,27 @@ details.ayuda-sec:not([open]) > summary::after, details.hoy-mas:not([open]) > su
 #tab-hoy .sos-row.sos-una .sos-btn span span, #tab-hoy .sos-mas .sos-row .sos-btn span span{ display:block !important; }
 #tab-hoy .sos-row.sos-una .sos-btn b{ font-size:var(--t-base); font-weight:600; }
 #tab-hoy .sos-mas .sos-row{ margin:0; padding:0 12px 12px; flex-direction:column; }
+
+/* ===== Dic. 2026 · ideas de recetario: fotos antes, ingredientes que se marcan, pasos en tarjetas ===== */
+/* Recetas: cabecera corta y atajos en una sola fila que se desliza */
+.rec-lead{ margin:0 0 12px; }
+.atajos{ display:flex; gap:7px; overflow-x:auto; margin:0 -18px 14px; padding:2px 18px 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.atajos::-webkit-scrollbar{ display:none; }
+.atajos .btn-mini{ flex-shrink:0; white-space:nowrap; min-height:34px; padding:7px 13px; font-size:var(--t-xs); }
+.atajos .btn-mini:first-child{ background:var(--accent-soft); color:var(--accent); }
+
+/* Ficha: ingredientes como lista para ir marcando lo que ya tienes a mano */
+.ing-lista li.ing-tocable{ cursor:pointer; align-items:flex-start; -webkit-tap-highlight-color:transparent; transition:background .15s; }
+.ing-lista li.ing-tocable:active{ background:var(--active); }
+.ing-check{ flex-shrink:0; width:22px; height:22px; margin-top:-1px; border-radius:50%; border:1.5px solid var(--control); display:grid; place-items:center; color:transparent; transition:all .15s; opacity:.7; }
+.ing-check .ic-v{ width:13px; height:13px; stroke-width:3; }
+.ing-lista li.tengo .ing-check{ background:var(--accent); border-color:var(--accent); color:#fff; opacity:1; }
+.ing-lista li.tengo .ing-q, .ing-lista li.tengo .ing-txt{ opacity:.45; }
+.ing-lista li.tengo .ing-txt b{ text-decoration:line-through; text-decoration-thickness:1px; }
+.ing-lista li.ing-tocable .ing-q{ min-width:78px; }
+
+/* Ficha: cada paso en su tarjeta, con el número bien visible */
+.paso-lista li{ background:var(--card); border-radius:var(--r-md); padding:13px 14px; margin:0 0 8px; box-shadow:var(--sh-1); line-height:1.5; }
+.paso-lista li::before{ background:var(--accent); color:#fff; width:26px; height:26px; margin-top:1px; }
+html.dark .rec-fav{ color:#231a14; }
+html.dark .rec-fav.on{ color:var(--accent); }

@@ -1567,21 +1567,24 @@
 <!-- ==================== RECETAS ==================== -->
 <div id="tab-recetas" class="tabpanel">
   <h2>🍳 Recetas</h2>
-  <p class="lead">Todos los platos del plan, con la ficha completa de cada uno: qué comprar, dónde encontrarlo, cómo se hace paso a paso y la versión de día malo.</p>
+  <!-- Dic. 2026 (inspirado en recetarios tipo «caja de recetas»): menos texto
+       y los atajos en una sola fila deslizable, para que las fotos de los
+       platos se vean nada más entrar. -->
+  <p class="lead rec-lead">Toca un plato para ver cómo se hace.</p>
 
   <div class="buscador">
     <svg class="ic-v"><use href="#i-buscar"/></svg>
-    <input type="search" id="recipeSearch" placeholder="Lo que tienes: pollo arroz, huevo…" oninput="renderRecetas()" aria-label="Buscar receta">
+    <input type="search" id="recipeSearch" placeholder="Plato o lo que tienes: pollo, huevo…" oninput="renderRecetas()" aria-label="Buscar receta">
   </div>
 
   <div class="filtros" id="recFiltros"></div>
 
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-    <button class="btn-mini solid" onclick="sorprendeme()"><svg class="ic-v"><use href="#i-dado"/></svg> Sorpréndeme</button>
+  <div class="atajos">
+    <button class="btn-mini" onclick="sorprendeme()"><svg class="ic-v"><use href="#i-dado"/></svg> Sorpréndeme</button>
     <button class="btn-mini" onclick="abrirNevera()"><svg class="ic-v"><use href="#i-nevera"/></svg> Qué hago con lo que tengo</button>
-    <button class="btn-mini" onclick="abrirCongelador()"><svg class="ic-v"><use href="#i-nevera"/></svg> Congelador</button>
-    <button class="btn-mini" onclick="abrirFrescos()"><svg class="ic-v"><use href="#i-calendario"/></svg> Lo que caduca</button>
     <button class="btn-mini" onclick="abrirRescate()"><svg class="ic-v"><use href="#i-rayo"/></svg> Sin cocinar</button>
+    <button class="btn-mini" onclick="abrirFrescos()"><svg class="ic-v"><use href="#i-calendario"/></svg> Lo que caduca</button>
+    <button class="btn-mini" onclick="abrirCongelador()"><svg class="ic-v"><use href="#i-nevera"/></svg> Congelador</button>
   </div>
 
   <div class="rec-grid" id="recGrid"></div>
@@ -2132,9 +2135,20 @@ function dobleCantidad(q){
 }
 function cantidadFicha(q){ return fichaPara2 ? dobleCantidad(q) : q; }
 function puedeDoblar(p){ return !!p && p.tiempo > 0 && (p.ingredientes || []).some(i => /\d/.test(i.q)); }
+/* Dic. 2026: tocar un ingrediente lo marca como «ya lo tengo a mano», como
+   en el modo cocina. Solo dura mientras la ficha está abierta y se pasa al
+   modo cocina si lo abres. No se guarda ni se sincroniza. */
+let fichaTengo = {};
+function tengoEnFicha(idx){
+  const p = PLATOS[fichaSlugActual];
+  if(!p) return;
+  fichaTengo[idx] = !fichaTengo[idx];
+  document.querySelectorAll('#fichaScroll .ing-cant').forEach(ul => { ul.innerHTML = ingredientesLi(p); });
+}
 function ingredientesLi(p){
-  return p.ingredientes.map(i =>
-    '<li' + (noMeGustaEn(i.item).length ? ' class="nmg"' : '') + '><span class="ing-q">' + esc(cantidadFicha(i.q)) + '</span><span class="ing-txt"><b>' + esc(i.item) + '</b>' +
+  return p.ingredientes.map((i, idx) =>
+    '<li class="ing-tocable' + (noMeGustaEn(i.item).length ? ' nmg' : '') + (fichaTengo[idx] ? ' tengo' : '') + '" role="checkbox" aria-checked="' + !!fichaTengo[idx] + '" tabindex="0" onclick="tengoEnFicha(' + idx + ')">' +
+    '<span class="ing-check" aria-hidden="true">' + ico('check') + '</span><span class="ing-q">' + esc(cantidadFicha(i.q)) + '</span><span class="ing-txt"><b>' + esc(i.item) + '</b>' +
     (i.nota ? '<i>' + esc(i.nota) + '</i>' : '') + '</span></li>'
   ).join('');
 }
@@ -2155,7 +2169,7 @@ function alternarRaciones(){
 function abrirFicha(slug, momento){
   const p = PLATOS[slug];
   if(!p) return;
-  if(slug !== fichaSlugActual) fichaPara2 = false;
+  if(slug !== fichaSlugActual){ fichaPara2 = false; fichaTengo = {}; }
   fichaSlugActual = slug;
   window.fichaMomento = momento;
   window.sobraPaso = null;
@@ -2282,7 +2296,7 @@ function mmss(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':'
 
 function abrirCocina(){
   if(!fichaSlugActual || !PLATOS[fichaSlugActual]) return;
-  CO.abierta = true; CO.slug = fichaSlugActual; CO.paso = -1; CO.tengo = {}; CO.pasoLeido = null;
+  CO.abierta = true; CO.slug = fichaSlugActual; CO.paso = -1; CO.tengo = Object.assign({}, fichaTengo); CO.pasoLeido = null;
   CO.pasos = pasosDe(fichaSlugActual); window.sobraPaso = null;
   try{ if(!audioCocina) audioCocina = new (window.AudioContext || window.webkitAudioContext)(); audioCocina.resume(); }catch(e){}
   document.getElementById('cocina').classList.add('show');
