@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v79';
+const CACHE_VERSION = 'plan-alimentacion-v80';
 const APP_SHELL = [
   './',
   './index.html',
