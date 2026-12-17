@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v78';
+const CACHE_VERSION = 'plan-alimentacion-v79';
 const APP_SHELL = [
   './',
   './index.html',
@@ -77,7 +77,10 @@ const FOTOS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then(cache => cache.addAll(APP_SHELL).then(() =>
+      /* cache:'reload' = pedirlo de verdad al servidor. Sin esto, el navegador
+         podía dar el archivo viejo de su propia caché (GitHub la guarda 10 min)
+         y la versión nueva se quedaba con el diseño anterior. */
+      .then(cache => cache.addAll(APP_SHELL.map(u => new Request(u, { cache:'reload' }))).then(() =>
         Promise.all(FOTOS.map(f => cache.add(f).catch(() => null)))))
       /* Sin skipWaiting aquí: la versión nueva espera a que toques "Actualizar"
          o a que abras la app desde cero. Antes se activaba sola y la página se
@@ -112,15 +115,26 @@ self.addEventListener('fetch', event => {
   // Cae a caché solo si no hay red (banner de "sin conexión" ya avisa de eso).
   const isDocument = event.request.mode === 'navigate' || event.request.url.endsWith('/index.html');
   if (isDocument) {
-    event.respondWith(
-      fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => caches.match(event.request))
-    );
+    /* Con cobertura mala (súper, sótano) la red puede tardar muchísimo sin
+       llegar a fallar. Si en 4 segundos no ha respondido, se abre la copia
+       guardada y la red sigue actualizando la caché por detrás. */
+    const red = fetch(event.request).then(response => {
+      if (response && response.ok) {
+        const clone = response.clone();
+        caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
+      }
+      return response;
+    });
+    const guardada = () => caches.match(event.request, { ignoreSearch:true })
+      .then(r => r || caches.match('./index.html'));
+    event.respondWith(new Promise(resolve => {
+      let hecho = false;
+      const listo = r => { if (!hecho && r) { hecho = true; resolve(r); } };
+      const t = setTimeout(() => guardada().then(listo), 4000);
+      red.then(r => { clearTimeout(t); listo(r); })
+         .catch(() => { clearTimeout(t); guardada().then(r => r ? listo(r) : resolve(Response.error())); });
+    }));
+    event.waitUntil(red.catch(() => null));
     return;
   }
 

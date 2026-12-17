@@ -6,8 +6,8 @@
    no te apetece, y la versión de cinco minutos para los días malos.
 
    Decisión deliberada: los números (kcal, macros) van AL FINAL y en pequeño.
-   Su pauta es método del plato, sin contar calorías, y tiene historial de
-   restricción — abrir una ficha y encontrarse una cifra en grande es justo
+   Su pauta es método del plato, sin contar calorías, y los números agobian
+   — abrir una ficha y encontrarse una cifra en grande es justo
    lo que le hace abandonar. Aquí lo primero es siempre "cómo se hace".
 
    Las cantidades son PARA UNA PERSONA. Para el tupper del día siguiente se
