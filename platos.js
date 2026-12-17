@@ -2109,6 +2109,7 @@ const MENU_A_PLATO = {
   'Cena libre — disfruta sin culpa':'cena-libre',
   'Cena libre de finde — disfruta':'cena-libre',
   'Tostada integral con jamón + fruta':'tostada-jamon-fruta',
+  'Tostada con tomate, aceite y queso fresco + fruta':'tostada-tomate-queso-fresco',
   'Tostada integral con jamón + manzana':'tostada-jamon-fruta',
   'Huevos revueltos + tostada + fruta':'huevos-revueltos-tostada',
   'Huevos revueltos + tostada + plátano':'huevos-revueltos-tostada',
