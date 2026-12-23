@@ -2,13 +2,12 @@
    ALIMENTACIÓN — diseño de familia (noviembre 2026)
    --------------------------------------------------------------------------
    Página blanca, paneles en un tono de piedra de cocina, y el color lo ponen
-   los platos dibujados. Saludo en Instrument Serif, todo lo demás en
+   los platos dibujados. Todo el texto en
    Instrument Sans. Sin degradados, sin vidrio, sin sombras en lo que está
    quieto. El verde solo marca datos (lo de ahora, lo hecho); el botón
    principal es casi negro. La barra de abajo es una barra, no una cápsula.
    ========================================================================== */
 @font-face{font-family:'Instrument Sans'; font-style:normal; font-weight:400 700; font-display:swap; src:url(fonts/instrument-sans.woff2) format('woff2');}
-@font-face{font-family:'Instrument Serif'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/instrument-serif.woff2) format('woff2');}
 
 :root{
   --font-display:'Instrument Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -344,40 +343,41 @@ img.dibujo.foto{ display:block; width:100%; height:auto; aspect-ratio:1; object-
 .creditos p{ font-size:11px; line-height:1.4; color:var(--faint); overflow-wrap:anywhere; text-align:left; max-height:240px; overflow:auto; }
 
 /* ==========================================================================
-   ESTILO CÁLIDO (noviembre 2026) — manda sobre todo lo anterior
+   ESTILO LIMPIO EN VERDE (diciembre 2026) — manda sobre todo lo anterior
    --------------------------------------------------------------------------
-   Más cerca de una buena app de recetas que de una herramienta: crema cálida,
-   tarjetas blancas que flotan con sombra suave, fotos grandes y apetecibles,
-   tomate como color de acción y pasteles alegres en los atajos. Títulos en
-   Fraunces (serifa redonda y amable), el resto en Instrument Sans.
+   Grises neutros, tarjetas blancas casi planas y un solo color de acción: el
+   verde del icono. El color lo ponen las fotos. Todo en Instrument Sans.
+   Los botones usan --accent, así que siguen el color elegido en Ajustes.
+   Sin naranja ni marrones (petición de Alejandro).
    ========================================================================== */
-@font-face{font-family:'Fraunces'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/fraunces-600.woff2) format('woff2');}
 :root{
-  --font-serif:'Fraunces','New York',ui-serif,Georgia,serif;
-  --bg:#f4f5f7; --bg2:#f4f5f7; --card:#ffffff; --raised:#eef0f3; --active:#e6e8ec; --control:#c7cad1;
-  --ink:#1c1e22; --muted:#5d616a; --faint:#696e77;
-  --accent:#c5431a; --accent2:#c5431a; --accent-soft:#eef0f3; --on-accent:#ffffff;
-  --cta:#c5431a; --on-cta:#ffffff; --cta-soft:#eef0f3; --primary:#c5431a; --on-primary:#ffffff;
-  --protein:#e8572a; --carbs:#f0a830; --fat:#4caf7a; --barbg:#e6e8ec;
-  --border:#e4e6ea; --neutral:#e4e6ea; --tip:#eef1f5; --warn:#a4470f; --warn-soft:#fdf1dc;
-  --p1:#eceef2; --p1i:#33373f; --p2:#dff3e4; --p2i:#1f6b3d; --p3:#fff0c2; --p3i:#7a5300; --p4:#e6e9ff; --p4i:#3540a0; --p5:#ece9f8; --p5i:#4a3a8c;
-  --sh-card:0 1px 2px rgba(20,25,35,.06), 0 10px 28px rgba(20,25,35,.09);
-  --sh-float:0 12px 40px rgba(20,25,35,.18);
-  --r-lg:26px; --r-md:18px;
+  --font-serif:var(--font-display);
+  --bg:#f3f5f4; --bg2:#f3f5f4; --card:#ffffff; --raised:#eef1ef; --active:#e4e8e6; --control:#c3c9c6;
+  --ink:#1a1d1b; --muted:#5a615d; --faint:#666d69;
+  --accent:#1f7a45; --accent2:var(--accent); --accent-soft:#e2f2e8; --on-accent:#ffffff;
+  --cta:var(--accent); --on-cta:var(--on-accent); --cta-soft:#eef1ef; --primary:var(--accent); --on-primary:var(--on-accent);
+  --protein:#1f7a45; --carbs:#d9b425; --fat:#5b7fc7; --barbg:#e4e8e6;
+  --border:#e3e7e5; --neutral:#e3e7e5; --tip:#eaf4ee; --warn:#6b5800; --warn-soft:#faf4d3;
+  --p1:var(--accent-soft); --p1i:var(--ink); --p2:#eef1ef; --p2i:#1a1d1b;
+  --sh-1:0 1px 2px rgba(20,30,25,.05); --sh-card:0 1px 2px rgba(20,30,25,.05), 0 4px 14px rgba(20,30,25,.05);
+  --sh-float:0 8px 30px rgba(20,30,25,.14);
+  --r-lg:22px; --r-md:16px;
 }
 html.dark{
-  --bg:#17110d; --bg2:#17110d; --card:#231a14; --raised:#2c2119; --active:#3a2a1f; --control:#5c4636;
-  --ink:#fbefe4; --muted:#c7b2a0; --faint:#a38d7b;
-  --accent:#ff7a4d; --accent2:#ff7a4d; --accent-soft:#3d2216; --on-accent:#1d0d06;
-  --cta:#ff7a4d; --on-cta:#1d0d06; --primary:#ff7a4d; --on-primary:#1d0d06;
-  --border:#33261d; --neutral:#33261d; --tip:#33270f;
-  --p1:#3d2216; --p1i:#ffb699; --p2:#173222; --p2i:#9be0b4; --p3:#3a2f0e; --p3i:#f5d27a; --p4:#22264a; --p4i:#b9c0ff; --p5:#3d1828; --p5i:#ffb3cf;
-  --sh-card:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35); --sh-float:0 12px 40px rgba(0,0,0,.6);
+  --bg:#0f1110; --bg2:#0f1110; --card:#1b1e1c; --raised:#272b29; --active:#323735; --control:#565d59;
+  --ink:#f1f4f2; --muted:#a9b1ad; --faint:#8b938f;
+  --accent:#74d69a; --accent2:var(--accent); --accent-soft:#1a3325; --on-accent:#08180e;
+  --cta:var(--accent); --on-cta:var(--on-accent); --primary:var(--accent); --on-primary:var(--on-accent);
+  --protein:#74d69a; --carbs:#e6cc5a; --fat:#8fb0ee; --barbg:#323735;
+  --border:#2a2e2c; --neutral:#2a2e2c; --tip:#182a1f; --warn:#e6d27a; --warn-soft:#2e2a14;
+  --p1:var(--accent-soft); --p1i:var(--ink); --p2:#272b29; --p2i:#f1f4f2;
+  --glass:var(--card); --glass-2:var(--card); --glass-3:var(--bg); --glass-brd:transparent; --glass-hl:transparent; --pane:var(--card);
+  --sh-1:none; --sh-card:none; --sh-float:0 8px 30px rgba(0,0,0,.5);
 }
 html, body, header, body:has(#tab-hoy.active) header, .sheet, .settings-panel, .ficha{ background:var(--bg); }
 
 /* Títulos con carácter */
-.saludo, .tabpanel > h2:first-of-type, .ficha-titulo, .sheet-h, .settings-panel h3{ font-family:var(--font-serif); font-weight:600; letter-spacing:-.025em; }
+.saludo, .tabpanel > h2:first-of-type, .ficha-titulo, .sheet-h, .settings-panel h3{ font-family:var(--font-serif); font-weight:700; letter-spacing:-.03em; }
 .saludo{ font-size:2.125rem; line-height:1.08; }
 .tabpanel > h2:first-of-type{ font-size:2rem; }
 h2, .semv-cab b{ letter-spacing:-.02em; }
@@ -399,16 +399,11 @@ details.week, details.menu-notas{ box-shadow:none; background:transparent; }
 .hoy-ahora-dib .dibujo:not(.foto){ width:56%; margin:0 auto; }
 .hoy-ahora-momento{ display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:600; font-size:var(--t-xs); padding:4px 10px; border-radius:999px; }
 .hoy-ahora-plato{ font-family:var(--font-serif); font-weight:600; font-size:1.5rem; letter-spacing:-.02em; margin-top:8px; }
-.hoy-cocinar{ margin:0 18px 18px; width:calc(100% - 36px); background:linear-gradient(180deg,#f2683b,#e04f22); color:#fff; box-shadow:0 6px 18px rgba(232,87,42,.35); }
-html.dark .hoy-cocinar{ background:var(--accent); color:var(--on-accent); box-shadow:none; }
+.hoy-cocinar{ margin:0 18px 18px; width:calc(100% - 36px); background:var(--cta); color:var(--on-cta); box-shadow:none; }
 
-/* Atajos en pasteles alegres */
-#tab-hoy .sos-row .sos-btn{ box-shadow:none; font-weight:600; }
-#tab-hoy .sos-row .sos-btn:nth-child(5n+1){ background:var(--p1); color:var(--p1i); }
-#tab-hoy .sos-row .sos-btn:nth-child(5n+2){ background:var(--p4); color:var(--p4i); }
-#tab-hoy .sos-row .sos-btn:nth-child(5n+3){ background:var(--p5); color:var(--p5i); }
-#tab-hoy .sos-row .sos-btn:nth-child(5n+4){ background:var(--p2); color:var(--p2i); }
-#tab-hoy .sos-row .sos-btn:nth-child(5n+5){ background:var(--p3); color:var(--p3i); }
+/* Atajos: la salida fácil en verde suave, el resto en gris */
+#tab-hoy .sos-row .sos-btn{ box-shadow:none; font-weight:600; background:var(--p2); color:var(--p2i); }
+#tab-hoy .sos-row.sos-una .sos-btn{ background:var(--p1); color:var(--p1i); }
 #tab-hoy .sos-row .sos-btn b{ font-weight:600; }
 h2.sos-tit{ color:var(--ink); font-size:var(--t-md); font-weight:600; }
 
@@ -436,7 +431,7 @@ h2.sos-tit{ color:var(--ink); font-size:var(--t-md); font-weight:600; }
 /* Botones */
 .btn-main, .sheet-cta, .ficha-cta, .btn-mini.solid, .settings-close, .cocina-sig{ background:var(--cta); color:var(--on-cta); }
 .style-opt.active, .filtro.on, .ficha-tabs button.on, .nevera-chip.on, .raciones-btn.on, .af-selector button.on, .checkin-op button.on{ background:var(--ink); color:var(--bg); }
-.style-opt, .filtro, .ficha-tabs button, .btn-mini, .nevera-chip{ background:var(--card); box-shadow:0 1px 3px rgba(110,60,20,.1); }
+.style-opt, .filtro, .ficha-tabs button, .btn-mini, .nevera-chip{ background:var(--card); box-shadow:0 1px 3px rgba(20,30,25,.08); }
 .card .style-opt, .card .btn-mini, .tip .btn-mini{ background:var(--raised); box-shadow:none; }
 .tocable, .rec-card, .opt, .sos-btn, .mas-lista > *, .semv-plato, .hoy-ahora{ transition:transform .15s ease; }
 .rec-card:active, .opt:active, .sos-btn:active, .hoy-ahora:active{ transform:scale(.97); }
@@ -509,16 +504,16 @@ details.ayuda-sec:not([open]) > summary::after, details.hoy-mas:not([open]) > su
 .ing-lista li.ing-tocable:active{ background:var(--active); }
 .ing-check{ flex-shrink:0; width:22px; height:22px; margin-top:-1px; border-radius:50%; border:1.5px solid var(--control); display:grid; place-items:center; color:transparent; transition:all .15s; opacity:.7; }
 .ing-check .ic-v{ width:13px; height:13px; stroke-width:3; }
-.ing-lista li.tengo .ing-check{ background:var(--accent); border-color:var(--accent); color:#fff; opacity:1; }
+.ing-lista li.tengo .ing-check{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); opacity:1; }
 .ing-lista li.tengo .ing-q, .ing-lista li.tengo .ing-txt{ opacity:.45; }
 .ing-lista li.tengo .ing-txt b{ text-decoration:line-through; text-decoration-thickness:1px; }
 .ing-lista li.ing-tocable .ing-q{ min-width:78px; }
 
 /* Ficha: cada paso en su tarjeta, con el número bien visible */
 .paso-lista li{ background:var(--card); border-radius:var(--r-md); padding:13px 14px; margin:0 0 8px; box-shadow:var(--sh-1); line-height:1.5; }
-.paso-lista li::before{ background:var(--accent); color:#fff; width:26px; height:26px; margin-top:1px; }
-html.dark .rec-fav{ color:#231a14; }
-html.dark .rec-fav.on{ color:var(--accent); }
+.paso-lista li::before{ background:var(--accent); color:var(--on-accent); width:26px; height:26px; margin-top:1px; }
+html.dark .rec-fav{ color:#1a1d1b; }
+html.dark .rec-fav.on{ color:#1f7a45; }
 
 /* El botón principal dentro de una tarjeta o un aviso heredaba el fondo claro
    del secundario y el texto no se leía. */
