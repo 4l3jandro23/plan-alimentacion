@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Alimentación">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Plan de alimentación personalizado de 4 semanas, con menú, macros, recetas y lista de la compra.">
 <link rel="manifest" href="manifest.json">
 <link sizes="180x180" rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261111">
@@ -100,8 +100,6 @@
   html.dark[data-color="azul"]{ --accent:#6fb3f0; --accent2:#4a8fd1; --accent-soft:#152536; --protein:#6fb3f0; }
   html[data-color="morado"]{ --accent:#6b46c1; --accent2:#9061e0; --accent-soft:#efe9fa; --protein:#6b46c1; }
   html.dark[data-color="morado"]{ --accent:#b794f4; --accent2:#9061e0; --accent-soft:#261f33; --protein:#b794f4; }
-  html[data-color="naranja"]{ --accent:#c2660a; --accent2:#e8901f; --accent-soft:#fdf0de; --protein:#c2660a; }
-  html.dark[data-color="naranja"]{ --accent:#fbbf24; --accent2:#e8901f; --accent-soft:#332612; --protein:#fbbf24; }
   html[data-color="rosa"]{ --accent:#be185d; --accent2:#ec4899; --accent-soft:#fbe6ef; --protein:#be185d; }
   html.dark[data-color="rosa"]{ --accent:#f472b6; --accent2:#ec4899; --accent-soft:#331b27; --protein:#f472b6; }
   html[data-color="turquesa"]{ --accent:#0f766e; --accent2:#14b8a6; --accent-soft:#def4f2; --protein:#0f766e; }
@@ -230,7 +228,7 @@
     width:100%; margin-top:8px; padding:11px 14px; border-radius:10px; border:1px solid var(--border);
     background:var(--accent-soft); color:var(--accent); font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;
   }
-  .sync-btn.principal{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .sync-btn.principal{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
   .sync-botones{display:flex; gap:8px;}
   .sync-botones .sync-btn{flex:1;}
   .settings-row > div:first-child{font-size:var(--t-xs); font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.5px;}
@@ -710,7 +708,7 @@
     display:flex; align-items:center; justify-content:center; gap:10px;
   }
   #updateBanner button{
-    background:var(--accent); color:#fff; border:none; border-radius:99px; padding:6px 14px;
+    background:var(--accent); color:var(--on-accent); border:none; border-radius:99px; padding:6px 14px;
     font-size:var(--t-xs); font-weight:700; cursor:pointer;
   }
   .toast{
@@ -727,7 +725,7 @@
   .toast-txt{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .toast.con-accion.show{pointer-events:auto;}
   .toast-accion{
-    border:none; border-radius:99px; background:var(--accent); color:#fff; padding:7px 13px;
+    border:none; border-radius:99px; background:var(--accent); color:var(--on-accent); padding:7px 13px;
     font-family:inherit; font-size:var(--t-xs); font-weight:700; cursor:pointer; flex-shrink:0;
   }
 
@@ -1163,7 +1161,7 @@
   .ing-lista li.nmg b{text-decoration:line-through; opacity:.6;}
   .nmg-add{display:flex; gap:8px;}
   .nmg-add input{flex:1; min-width:0; font-family:inherit; font-size:16px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:transparent; color:inherit;}
-  .nmg-add button{background:var(--accent); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;}
+  .nmg-add button{background:var(--accent); color:var(--on-accent); border:none; border-radius:8px; padding:8px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;}
   .nmg-lista{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
   /* La línea de la comida de equipo ("pizza Papa John's, hamburguesa o
      milanesas del Chalito") empujaba la etiqueta y la flecha fuera de la
@@ -1171,7 +1169,7 @@
   .meal-txt{flex:1; min-width:0;}
   .meal-txt .pizza-tag, .meal-txt .libre-tag, .meal-txt .nmg-tag{white-space:normal;}
   .raciones-btn{margin-left:auto; border:1px solid var(--border); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 12px; min-height:34px; font-family:inherit; font-size:var(--t-2xs); font-weight:700; letter-spacing:0; text-transform:none; cursor:pointer; white-space:nowrap;}
-  .raciones-btn.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .raciones-btn.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
   .cambio-tag{display:inline-block; padding:2px 9px; border-radius:99px; font-size:var(--t-2xs); font-weight:700; background:var(--accent-soft); color:var(--accent); vertical-align:middle;}
   .cambiar-fila{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 0;}
   .cambiar-fila > span{width:100%; font-size:var(--t-xs); color:var(--muted);}
@@ -1180,7 +1178,7 @@
   .tupper-nota{font-size:var(--t-xs); color:var(--muted); margin:10px 0 12px; line-height:1.45;}
   .nevera-chips{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 16px;}
   .nevera-chip{border:1px solid var(--border); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 13px; min-height:38px; font-family:inherit; font-size:var(--t-sm); font-weight:600; cursor:pointer;}
-  .nevera-chip.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .nevera-chip.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
   .nevera-h{font-size:var(--t-2xs); font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin:0 0 8px;}
   .nevera-vacio{font-size:var(--t-sm); color:var(--muted); margin:0;}
   .habituales{margin:16px 0 4px;}
@@ -1195,7 +1193,7 @@
   .aviso-hoy p{font-size:var(--t-sm); margin:0 0 10px;}
   .aviso-botones{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
   .cocina-voz{margin-left:auto; flex-shrink:0; border:1px solid var(--border); background:transparent; color:inherit; border-radius:999px; padding:6px 12px; min-height:36px; font-family:inherit; font-size:var(--t-xs); font-weight:700; cursor:pointer;}
-  .cocina-voz.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .cocina-voz.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
   #hoyTip .cambiar-fila{margin:0 0 12px;}
   /* Medido: pregunta (159 px) + botón (149 px) no cabían por dos píxeles en un
      móvil de 375 y el botón bajaba de línea (94 px de alto). Ahora el botón no
@@ -1210,14 +1208,14 @@
   .cal-lista{margin:0 0 14px; padding-left:18px; font-size:var(--t-sm); line-height:1.5;}
   .cocinado-fila{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 16px;}
   .cocinado-btn{border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:999px; padding:8px 14px; min-height:40px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;}
-  .cocinado-btn.hecho{background:var(--accent); color:#fff; cursor:default;}
+  .cocinado-btn.hecho{background:var(--accent); color:var(--on-accent); cursor:default;}
   .cocinado-btn .ic-v{width:15px; height:15px;}
   .cocinado-info{font-size:var(--t-xs); color:var(--muted);}
   .cocinados-lista{margin:10px 0 0; padding-left:18px; font-size:var(--t-sm); line-height:1.55;}
   /* Airfryer primero */
   .af-selector{display:flex; gap:6px; margin:0 0 12px;}
   .af-selector button{flex:1; min-width:0; min-height:42px; border:1px solid var(--border); background:var(--card); color:var(--ink); border-radius:var(--r-sm); padding:8px 8px; font-family:inherit; font-size:var(--t-xs); font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;}
-  .af-selector button.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .af-selector button.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
   .af-selector .ic-v{width:14px; height:14px; flex-shrink:0;}
   .chip-fav{font-family:inherit; cursor:pointer;}
   .chip-fav.on{background:var(--accent-soft); border-color:transparent; color:var(--accent);}
@@ -1279,10 +1277,9 @@
       <div class="settings-row">
         <div>Color</div>
         <div class="swatches" id="colorSwatches">
-          <button class="swatch" data-color="" style="background:#1f6b4f;" onclick="setColor('')" aria-label="Verde"></button>
+          <button class="swatch" data-color="" style="background:#1f7a45;" onclick="setColor('')" aria-label="Verde"></button>
           <button class="swatch" data-color="azul" style="background:#2b6cb0;" onclick="setColor('azul')" aria-label="Azul"></button>
           <button class="swatch" data-color="morado" style="background:#6b46c1;" onclick="setColor('morado')" aria-label="Morado"></button>
-          <button class="swatch" data-color="naranja" style="background:#c2660a;" onclick="setColor('naranja')" aria-label="Naranja"></button>
           <button class="swatch" data-color="rosa" style="background:#be185d;" onclick="setColor('rosa')" aria-label="Rosa"></button>
           <button class="swatch" data-color="turquesa" style="background:#0f766e;" onclick="setColor('turquesa')" aria-label="Turquesa"></button>
         </div>
@@ -1317,7 +1314,7 @@
       <div class="settings-row">
         <p style="font-size:var(--t-xs); color:var(--muted); margin:0 0 8px;">Guarda un archivo con tus ajustes, lista de la compra y favoritas, o recupéralos desde uno guardado antes.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button onclick="exportBackup()" style="background:var(--accent); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">⬇️ Exportar</button>
+          <button onclick="exportBackup()" style="background:var(--accent); color:var(--on-accent); border:none; border-radius:8px; padding:8px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">⬇️ Exportar</button>
           <button onclick="document.getElementById('backupFileInput').click()" style="background:var(--accent-soft); color:var(--accent); border:none; border-radius:8px; padding:8px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">⬆️ Importar</button>
           <input type="file" id="backupFileInput" accept="application/json" style="display:none;" onchange="importBackup(this.files[0])">
         </div>
@@ -1358,7 +1355,7 @@
       <summary>🔔 Que te avise el iPhone</summary>
       <div class="settings-row">
         <p style="font-size:var(--t-sm); margin:0 0 10px;">Lo útil es acordarte de dejar el tupper hecho <b>la noche antes</b>, no por la mañana con prisa.</p>
-        <button onclick="closeSettings(); abrirCalendarioTupper()" style="width:100%; background:var(--accent); color:#fff; border:none; border-radius:10px; padding:12px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer; margin:0 0 12px;">Ponerlo en el calendario del iPhone</button>
+        <button onclick="closeSettings(); abrirCalendarioTupper()" style="width:100%; background:var(--accent); color:var(--on-accent); border:none; border-radius:10px; padding:12px 14px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer; margin:0 0 12px;">Ponerlo en el calendario del iPhone</button>
         <p style="font-size:var(--t-sm); margin:0 0 10px;">O, si lo prefieres, con la app de Recordatorios:</p>
         <ol style="font-size:var(--t-sm); margin:0 0 10px; padding-left:20px; line-height:1.55;">
           <li>Abre <b>Recordatorios</b> y crea uno: «Dejar el tupper hecho».</li>
@@ -2891,14 +2888,14 @@ function renderPausa(){
     cont.innerHTML =
       '<p style="font-size:var(--t-sm); margin:0 0 10px;">El plan está <b>en pausa hasta el ' + fechaBonita(activa.end) + '</b>. ' +
       'Hoy no te va a decir qué toca ni qué preparar. Cuando vuelvas está todo donde lo dejaste.</p>' +
-      '<button onclick="reanudarPlan()" style="background:var(--accent); color:#fff; border:none; border-radius:8px; padding:9px 15px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">Reanudar el plan ahora</button>';
+      '<button onclick="reanudarPlan()" style="background:var(--accent); color:var(--on-accent); border:none; border-radius:8px; padding:9px 15px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">Reanudar el plan ahora</button>';
     return;
   }
   cont.innerHTML =
     '<p style="font-size:var(--t-xs); color:var(--muted); margin:0 0 10px;">Para vacaciones, un viaje o una semana rara. Mientras está pausado, Hoy no propone menú ni tupper — y no pasa absolutamente nada, no hay racha que romper.</p>' +
     '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
       '<label style="font-size:var(--t-sm);">Hasta el <input type="date" id="pausaHasta" style="border:1px solid var(--border); border-radius:8px; padding:6px 8px; font-family:inherit; background:var(--bg); color:var(--ink);"></label>' +
-      '<button onclick="pausarPlan()" style="background:var(--accent); color:#fff; border:none; border-radius:8px; padding:9px 15px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">Pausar</button>' +
+      '<button onclick="pausarPlan()" style="background:var(--accent); color:var(--on-accent); border:none; border-radius:8px; padding:9px 15px; font-family:inherit; font-size:var(--t-sm); font-weight:700; cursor:pointer;">Pausar</button>' +
     '</div>';
 }
 function fechaBonita(key){
@@ -6004,7 +6001,7 @@ async function verMenuImagen(sig){
   if(!el) return;
   el.innerHTML = '<p class="vacio">Preparando la imagen…</p>';
   try{
-    if(document.fonts && document.fonts.load) await Promise.race([document.fonts.load("600 64px 'Fraunces'"), new Promise(r => setTimeout(r, 900))]);
+    if(document.fonts && document.fonts.load) await Promise.race([document.fonts.load("700 64px 'Instrument Sans'"), new Promise(r => setTimeout(r, 900))]);
   }catch(e){}
   const c = dibujarMenuSemana(semanaParaImagen(sig));
   window.menuArchivo = null;
@@ -6048,8 +6045,8 @@ function lienzoRedondeadoAli(g, x, y, w, h, r){
   g.closePath();
 }
 function dibujarMenuSemana(sem){
-  const colores = { '':'#2f7a5f', azul:'#2b6cb0', morado:'#6b46c1', naranja:'#c2660a', rosa:'#be185d', turquesa:'#0f766e' };
-  const acc = colores[document.documentElement.getAttribute('data-color') || ''] || '#2f7a5f';
+  const colores = { '':'#1f7a45', azul:'#2b6cb0', morado:'#6b46c1', rosa:'#be185d', turquesa:'#0f766e' };
+  const acc = colores[document.documentElement.getAttribute('data-color') || ''] || '#1f7a45';
   const W = 1080, M = 60, PAD = 36, COL = 176, CAB = 250, PIE = 100, SEP = 18;
   const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -6068,11 +6065,11 @@ function dibujarMenuSemana(sem){
   const H = CAB + filas.reduce((a, f) => a + f.alto + SEP, 0) + PIE;
   c.width = W; c.height = H;
   g = c.getContext('2d');
-  g.fillStyle = '#f5f3ee'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f3f5f4'; g.fillRect(0, 0, W, H);
   g.fillStyle = acc; g.fillRect(0, 0, W, CAB - 34);
   const l = sem.lunes, dom = sem.dias[6].f;
   g.textAlign = 'left';
-  g.fillStyle = '#ffffff'; g.font = "600 64px 'Fraunces', Georgia, serif";
+  g.fillStyle = '#ffffff'; g.font = "700 64px 'Instrument Sans', " + sans;
   g.fillText('Mi menú de la semana', M, 116);
   g.fillStyle = 'rgba(255,255,255,.88)'; g.font = '500 34px ' + sans;
   g.fillText('Del ' + l.getDate() + (l.getMonth() !== dom.getMonth() ? ' de ' + MES[l.getMonth()] : '') + ' al ' + dom.getDate() + ' de ' + MES[dom.getMonth()], M, 172);
