@@ -2140,7 +2140,7 @@ function tengoEnFicha(idx){
   const p = PLATOS[fichaSlugActual];
   if(!p) return;
   fichaTengo[idx] = !fichaTengo[idx];
-  document.querySelectorAll('#fichaScroll .ing-cant').forEach(ul => { ul.innerHTML = ingredientesLi(p); });
+  document.querySelectorAll('#fichaScroll .ing-cant').forEach(ul => { ul.innerHTML = ingredientesLi(p); salto(ul.querySelectorAll('.ing-check')[idx]); });
 }
 function ingredientesLi(p){
   return p.ingredientes.map((i, idx) =>
@@ -2162,6 +2162,66 @@ function alternarRaciones(){
   document.querySelectorAll('#fichaScroll .raciones-btn').forEach(b => { b.outerHTML = racionesBtnHTML(p); });
   toast(fichaPara2 ? 'Cantidades para hoy y el tupper de mañana' : 'Cantidades para una ración');
 }
+
+/* ==================== MOVIMIENTO ====================
+   Todo lo que se anima pasa por aquí. Son adornos: si el móvil tiene puesto
+   «Reducir movimiento» o el navegador no sabe, no se anima y todo funciona igual. */
+const SIN_MOV = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+const CURVA = 'cubic-bezier(0.32, 0.72, 0, 1)';
+function mueve(el, pasos, ms, curva){
+  if(!el || !el.animate || SIN_MOV.matches) return null;
+  return el.animate(pasos, { duration: ms, easing: curva || CURVA });
+}
+function salto(el){ mueve(el, [{ transform:'scale(.6)' }, { transform:'scale(1.18)', offset:.55 }, { transform:'scale(1)' }], 300, 'ease-out'); }
+/* Las hojas suben al abrirse y bajan al cerrarse. «show» se quita al momento
+   (el resto del código lo usa para saber qué hay abierto) y «saliendo» solo
+   la deja a la vista, sin poder tocarla, mientras baja. */
+function abreCapa(id){
+  const el = document.getElementById(id);
+  clearTimeout(el._sale); el.classList.remove('saliendo'); el.classList.add('show');
+}
+function cierraCapa(id){
+  const el = document.getElementById(id);
+  if(!el.classList.contains('show')) return;
+  el.classList.remove('show');
+  if(SIN_MOV.matches) return;
+  el.classList.add('saliendo');
+  clearTimeout(el._sale);
+  el._sale = setTimeout(() => el.classList.remove('saliendo'), 230);
+}
+/* La lista de la compra se repinta entera: se apunta dónde estaba cada línea
+   y se desliza hasta su sitio nuevo, para ver adónde va lo que tachas. */
+function conListaMovida(pintar, idTocado){
+  const lineas = () => document.querySelectorAll('#tab-compra .linea[data-id]');
+  const antes = {}, barra = document.querySelector('#tab-compra .super-barra i'), ancho = barra && barra.style.width;
+  if(!SIN_MOV.matches) lineas().forEach(l => { antes[l.dataset.id] = l.getBoundingClientRect().top; });
+  pintar();
+  if(SIN_MOV.matches) return;
+  const alto = window.innerHeight, mover = [];
+  lineas().forEach(l => {
+    const a = antes[l.dataset.id], d = l.getBoundingClientRect().top;
+    if(a !== undefined && Math.abs(a - d) > 1 && Math.min(a, d) < alto && Math.max(a, d) > -60) mover.push([l, a - d]);
+    if(l.dataset.id === idTocado) salto(l.querySelector('.marca'));
+  });
+  mover.forEach(m => mueve(m[0], [{ transform:'translateY(' + m[1] + 'px)' }, { transform:'none' }], 320));
+  const b2 = document.querySelector('#tab-compra .super-barra i');
+  if(b2 && ancho && ancho !== b2.style.width) mueve(b2, [{ width:ancho }, { width:b2.style.width }], 320);
+}
+/* Desplegables: la tarjeta crece o encoge en vez de saltar. Solo al tocarlos. */
+document.addEventListener('click', e => {
+  const s = e.target.closest && e.target.closest('summary');
+  const d = s && s.parentElement;
+  if(!d || d.tagName !== 'DETAILS' || SIN_MOV.matches || !d.animate) return;
+  const h0 = d.offsetHeight;
+  setTimeout(() => {
+    if(!d.isConnected) return;
+    const h1 = d.offsetHeight;
+    if(h0 === h1) return;
+    const ms = Math.min(340, 200 + Math.abs(h1 - h0) / 6);
+    mueve(d, [{ height:h0 + 'px', overflow:'hidden' }, { height:h1 + 'px', overflow:'hidden' }], ms);
+    if(d.open) Array.prototype.forEach.call(d.children, c => { if(c !== s) mueve(c, [{ opacity:0 }, { opacity:1 }], ms, 'ease-out'); });
+  }, 0);
+});
 
 function abrirFicha(slug, momento){
   const p = PLATOS[slug];
@@ -2250,12 +2310,12 @@ function abrirFicha(slug, momento){
         '<p style="font-size:var(--t-xs); color:var(--muted); margin:9px 0 0;">Orientativo, y a propósito lo último de la ficha. Tu pauta es método del plato: lo que importa es cómo se reparte el plato, no cuadrar un número.</p></div>' : '') +
     '</div>';
 
-  document.getElementById('fichaBack').classList.add('show');
+  abreCapa('fichaBack');
   document.body.style.overflow = 'hidden';
 }
 
 function cerrarFicha(){
-  document.getElementById('fichaBack').classList.remove('show');
+  cierraCapa('fichaBack');
   document.body.style.overflow = '';
   fichaSlugActual = null;
 }
@@ -2296,7 +2356,7 @@ function abrirCocina(){
   CO.abierta = true; CO.slug = fichaSlugActual; CO.paso = -1; CO.tengo = Object.assign({}, fichaTengo); CO.pasoLeido = null;
   CO.pasos = pasosDe(fichaSlugActual); window.sobraPaso = null;
   try{ if(!audioCocina) audioCocina = new (window.AudioContext || window.webkitAudioContext)(); audioCocina.resume(); }catch(e){}
-  document.getElementById('cocina').classList.add('show');
+  abreCapa('cocina');
   pantallaSuper(true);
   pintarCocina();
 }
@@ -2305,7 +2365,7 @@ function cerrarCocina(){
   pararTemporizador();
   try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
   CO.abierta = false;
-  document.getElementById('cocina').classList.remove('show');
+  cierraCapa('cocina');
   pantallaSuper(enSuper);
 }
 function pasoCocina(delta){
@@ -2318,11 +2378,24 @@ function pasoCocina(delta){
     if(apuntarActivo()) apuntarCocinado(CO.slug);
     else gastarFrescosDe(CO.slug);   // sin apuntar el plato, lo fresco usado sí se descuenta
   }
+  const b0 = document.querySelector('#cocina .cocina-barra i'), ancho = b0 && b0.style.width;
   pintarCocina();
   const c = document.querySelector('#cocina .cocina-cuerpo');
   if(c) c.scrollTop = 0;
+  if(CO.paso !== antes){
+    mueve(c, [{ opacity:0, transform:'translateX(' + (delta > 0 ? 28 : -28) + 'px)' }, { opacity:1, transform:'none' }], 280);
+    const b = document.querySelector('#cocina .cocina-barra i');
+    if(b && ancho) mueve(b, [{ width:ancho }, { width:b.style.width }], 320);
+  }
 }
-function tengoIngrediente(i){ CO.tengo[i] = !CO.tengo[i]; pintarCocina(); }
+function tengoIngrediente(i){
+  CO.tengo[i] = !CO.tengo[i];
+  const c0 = document.querySelector('#cocina .cocina-cuerpo'), y = c0 ? c0.scrollTop : 0;
+  pintarCocina();
+  const c = document.querySelector('#cocina .cocina-cuerpo');
+  if(c) c.scrollTop = y;
+  salto(document.querySelectorAll('#cocina .cocina-ing .marca')[i]);
+}
 
 function empezarTemporizador(seg){
   pararTemporizador();
@@ -2521,6 +2594,10 @@ function showTab(name, btn){
      cambio, el navegador re-ancla la posición al crecer la página y acabas
      a mitad de la pestaña nueva en vez de arriba. */
   window.scrollTo({top:0, behavior:'auto'});
+  /* La pestaña entra desde el lado en el que está su botón. */
+  const orden = ['hoy', 'menu', 'recetas', 'compra', 'mas', 'inicio', 'progreso'];
+  const de = orden.indexOf((document.querySelector('.tabpanel.active') || { id:'' }).id.slice(4)), a = orden.indexOf(name);
+  document.documentElement.style.setProperty('--entra', de === a ? '0px' : a > de ? '18px' : '-18px');
   document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   document.querySelectorAll('#tabnav button').forEach(b=>b.classList.remove('active'));
@@ -2535,6 +2612,11 @@ function pintaIconoTema(){
   if(use) use.setAttribute('href', document.documentElement.classList.contains('dark') ? '#i-sol' : '#i-luna');
 }
 function toggleTheme(){
+  /* Fundido entre claro y oscuro, donde el navegador sepa hacerlo. */
+  if(document.startViewTransition && !SIN_MOV.matches) document.startViewTransition(cambiaTema);
+  else cambiaTema();
+}
+function cambiaTema(){
   const isDark = document.documentElement.classList.toggle('dark');
   try{ setLS('planAlimentacionTheme', isDark ? 'dark' : 'light'); }catch(e){}
   pintaIconoTema();
@@ -3436,12 +3518,12 @@ function abrirSheet(tipo, titulo, sub, cuerpo, apilar){
     '<h2 class="sheet-h">' + titulo + '</h2>' +
     (sub ? '<p class="sheet-sub">' + sub + '</p>' : '') + cuerpo;
   document.getElementById('sheetScroll').scrollTop = 0;
-  document.getElementById('sheetBack').classList.add('show');
+  abreCapa('sheetBack');
   document.body.style.overflow = 'hidden';
 }
 function cerrarSheet(){
   pararRespiraNoche();
-  document.getElementById('sheetBack').classList.remove('show');
+  cierraCapa('sheetBack');
   document.body.style.overflow = '';
   sheetPila = [];
 }
@@ -3917,7 +3999,7 @@ function toggleItem(id){
   contarHabitual(it);
   apuntarFresco(it);
   saveCompra(lista);
-  renderCompra();
+  conListaMovida(renderCompra, id);
 }
 /* Con el móvil en una mano y la cesta en la otra, la X se toca sin querer.
    Todo lo que quita cosas de la lista se puede deshacer durante 5 segundos. */
@@ -3931,7 +4013,7 @@ function borrarItem(id, ev){
   const antes = loadCompra();
   const it = antes.find(i => i.id === id);
   saveCompra(antes.filter(i => i.id !== id));
-  renderCompra();
+  conListaMovida(renderCompra);
   /* Deshacer devuelve solo esto: lo que hayas tocado entretanto se queda. */
   if(it) toast('Quitado: ' + it.txt, () => restaurarCompra(loadCompra().filter(i => i.id !== id).concat([it])));
 }
@@ -6270,7 +6352,7 @@ function alternarMiSuper(i){
   renderCompra();
 }
 function lineaCompraHTML(i){
-  return '<div class="linea' + (i.done ? ' hecho' : '') + '" onclick="toggleItem(\'' + i.id + '\')">' +
+  return '<div class="linea' + (i.done ? ' hecho' : '') + '" data-id="' + i.id + '" onclick="toggleItem(\'' + i.id + '\')">' +
     '<span class="marca">' + ico('check') + '</span>' +
     '<span class="linea-txt">' + esc(i.txt) + (i.nota ? '<i>' + esc(i.nota) + '</i>' : '') + '</span>' +
     '<button class="linea-x" onclick="borrarItem(\'' + i.id + '\', event)" aria-label="Quitar">' + ico('x') + '</button>' +
@@ -6634,6 +6716,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-23e', t:'<b>Nuevo aspecto:</b> la app pasa a verde y se mueve con más suavidad al cambiar de pestaña, abrir platos y tachar la compra.' },
     { id:'2026-12-23d', t:'<b>Bocatas fáciles:</b> en Recetas hay un botón nuevo, «Bocatas», con cinco para hacer en unos minutos. También salen al cambiar un desayuno.' },
     { id:'2026-12-23c', t:'<b>Más legumbre en el menú:</b> ahora las cuatro semanas traen al menos 4 platos de lentejas, garbanzos o alubias (antes 1 o 2), casi siempre de bote y en 20 minutos o menos. El pescado azul se queda igual.' },
     { id:'2026-12-23b', t:'<b>Menú:</b> debajo de «Esta semana» ves cuántas veces sale pescado azul, legumbre y carne roja. No hay que apuntar nada.' },
