@@ -553,3 +553,64 @@ main{ overflow-x:clip; }
   @keyframes sube-hoja{ from{ transform:translateY(24px); opacity:0; } }
   @keyframes baja-hoja{ to{ transform:translateY(24px); opacity:0; } }
 }
+
+/* ===== Escenas (escenas.js): un gesto de cocina en movimiento ===== */
+.escena{ display:block; width:100%; max-width:300px; height:auto; margin:2px auto 14px; overflow:visible; }
+.escena *{ transform-box:view-box; }
+.e-l, .e-la, .e-lg{ fill:none; stroke:var(--control); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.e-la, .e-la path{ stroke:var(--accent); fill:none; stroke-width:3.4; stroke-linecap:round; }
+.e-lg{ stroke:var(--muted); stroke-width:8; }
+.e-t{ fill:var(--ink); }
+.e-g{ fill:var(--control); }
+.e-g2{ fill:var(--muted); }
+.e-f{ fill:var(--bg); }
+.e-a{ fill:var(--accent); }
+.e-a2{ fill:color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+.e-agua{ fill:#6fb1d6; }
+.e-pan-c{ fill:#dcc68f; }
+.e-grano{ fill:var(--muted); }
+@keyframes e-gota{ from{ transform:translateY(-4px); opacity:0; } 25%{ opacity:1; } to{ transform:translateY(34px); opacity:0; } }
+@keyframes e-mece{ 50%{ transform:translateX(5px); } }
+@keyframes e-cuchillo{ 0%, 100%{ transform:rotate(-13deg); } 45%, 60%{ transform:translateY(25px) rotate(0deg); } }
+@keyframes e-rodaja{ 0%{ opacity:0; transform:translateX(16px); } 12%, 88%{ opacity:1; transform:none; } 100%{ opacity:0; } }
+@keyframes e-salta{ 0%, 55%, 100%{ transform:none; } 25%{ transform:translateY(-46px) rotate(170deg); } 50%{ transform:rotate(360deg); } }
+@keyframes e-agita{ 0%, 55%, 100%{ transform:none; } 12%{ transform:translate(-5px, -5px) rotate(-3deg); } 40%{ transform:translate(3px, 1px); } }
+@keyframes e-vapor{ 0%{ opacity:0; transform:translateY(8px); } 45%{ opacity:.9; } 100%{ opacity:0; transform:translateY(-12px); } }
+@keyframes e-burbuja{ from{ transform:translateY(8px) scale(.4); } 70%{ opacity:1; } to{ transform:translateY(-13px) scale(1); opacity:0; } }
+@keyframes e-aire{ 0%, 100%{ transform:translateY(-3px); opacity:.25; } 50%{ transform:translateY(5px); opacity:1; } }
+@keyframes e-gira{ 0%, 100%{ transform:translateX(-9px); } 50%{ transform:translateX(9px); } }
+@keyframes e-onda{ 50%{ opacity:.15; } }
+@keyframes e-pan{ 0%, 45%{ transform:translateY(27px); } 53%{ transform:translateY(-10px); } 60%, 90%{ transform:none; } 100%{ transform:translateY(27px); } }
+@keyframes e-cuchara{ 0%, 100%{ transform:translateX(-24px) rotate(-7deg); } 50%{ transform:translateX(24px) rotate(7deg); } }
+@keyframes e-salero{ 0%, 100%{ transform:rotate(-9deg); } 50%{ transform:translateY(5px) rotate(9deg); } }
+@keyframes e-grano{ from{ transform:none; opacity:0; } 20%{ opacity:1; } to{ transform:translateY(34px); opacity:0; } }
+@keyframes e-vuelta{ to{ transform:rotate(360deg); } }
+@keyframes e-cae{ 0%{ transform:translateY(-70px); opacity:0; } 14%{ opacity:1; transform:none; } 18%{ transform:translateY(-5px); } 22%, 92%{ transform:none; opacity:1; } 100%{ opacity:0; } }
+@keyframes e-cae-una{ from{ transform:translateY(-70px); opacity:0; } 70%{ transform:translateY(4px); opacity:1; } }
+.e-gota{ animation:e-gota .9s linear infinite; }
+.e-mece{ animation:e-mece 1.4s ease-in-out infinite; }
+.e-cuchillo{ transform-origin:160px 82px; animation:e-cuchillo 1.1s ease-in-out infinite; }
+.e-rodaja{ animation:e-rodaja 3.3s ease-out infinite both; }
+.e-salta{ transform-origin:center; transform-box:fill-box !important; animation:e-salta 1.9s ease-in-out infinite; }
+.e-agita{ transform-origin:200px 110px; animation:e-agita 1.9s ease-in-out infinite; }
+.e-vapor{ animation:e-vapor 2.1s ease-out infinite; }
+.e-burbuja{ transform-box:fill-box !important; transform-origin:center; animation:e-burbuja 1.8s ease-out infinite; }
+.e-aire{ animation:e-aire 1.6s ease-in-out infinite; }
+.e-aguja{ transform-origin:120px 40px; animation:e-vuelta 6s linear infinite; }
+.e-gira{ animation:e-gira 3s ease-in-out infinite; }
+.e-onda{ animation:e-onda .9s ease-in-out infinite; }
+.e-pan{ animation:e-pan 3.4s cubic-bezier(.3,1.2,.5,1) infinite; }
+.e-cuchara{ animation:e-cuchara 1.8s ease-in-out infinite; }
+.e-salero{ transform-origin:119px 36px; animation:e-salero .7s ease-in-out infinite; }
+.e-grano{ animation:e-grano 1.3s linear infinite; }
+.e-reloj{ transform-origin:178px 66px; animation:e-vuelta 4s linear infinite; }
+.e-cae{ animation:e-cae 4.5s ease-out infinite both; }
+.e-cae.una{ animation:e-cae-una .5s ease-out both; }
+@media (max-height:600px){ .cocina .escena{ display:none; } }
+.plato-hecho{ position:relative; width:210px; margin:0 auto 10px; }
+.plato-hecho .dibujo{ display:block; width:100%; height:auto; overflow:visible; }
+.cocina-fin{ padding-top:6px; }
+.compra-lista-ya{ width:100%; flex:1 0 100%; text-align:center; margin:0 0 12px; }
+.compra-lista-ya .escena{ max-width:210px; margin-bottom:6px; }
+.compra-lista-ya b{ display:block; font-size:var(--t-lg); font-weight:600; }
+.compra-lista-ya span{ font-size:var(--t-sm); color:var(--muted); }

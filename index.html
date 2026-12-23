@@ -1875,6 +1875,7 @@
 <script src="platos.js"></script>
 <script src="fotos.js"></script>
 <script src="dibujos.js"></script>
+<script src="escenas.js"></script>
 <script src="rescate.js"></script>
 <script>
 // El scroll suave lanzado desde JS no lo frena la media query de CSS: hay que consultarla aquí.
@@ -2384,6 +2385,7 @@ function pasoCocina(delta){
   if(c) c.scrollTop = 0;
   if(CO.paso !== antes){
     mueve(c, [{ opacity:0, transform:'translateX(' + (delta > 0 ? 28 : -28) + 'px)' }, { opacity:1, transform:'none' }], 280);
+    if(CO.paso >= CO.pasos.length) montarPlato();
     const b = document.querySelector('#cocina .cocina-barra i');
     if(b && ancho) mueve(b, [{ width:ancho }, { width:b.style.width }], 320);
   }
@@ -2450,6 +2452,25 @@ function pintarTemporizador(){
     '<button onclick="sumarMinuto()">+1 min</button>' +
     '<button onclick="pararTemporizador()">' + (CO.sonando ? 'Vale' : 'Parar') + '</button>';
 }
+/* Las escenas se encadenan: «10 minutos más» sigue en el fuego del paso anterior. */
+function escenaDelPaso(pasos, i){
+  let e = '';
+  for(let j = 0; j <= i; j++) e = escenaDePaso(pasos[j], e);
+  return e;
+}
+/* El plato se monta solo: cada trozo cae en su sitio. */
+function montarPlato(){
+  if(SIN_MOV.matches) return;
+  const piezas = Array.prototype.filter.call(document.querySelectorAll('.plato-hecho svg > g'), g => g.animate);
+  const pausa = Math.min(110, 1300 / Math.max(1, piezas.length));
+  piezas.forEach((g, i) => {
+    /* El sitio de cada trozo va en su propio transform: se mueve un grupo de fuera. */
+    const fuera = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.parentNode.insertBefore(fuera, g); fuera.appendChild(g);
+    fuera.animate([{ transform:'translateY(-46px)', opacity:0 }, { transform:'translateY(3px)', opacity:1, offset:.7 }, { transform:'none', opacity:1 }],
+      { duration:420, delay:220 + i * pausa, easing:'ease-out', fill:'backwards' });
+  });
+}
 function pintarCocina(){
   const el = document.getElementById('cocina');
   const p = PLATOS[CO.slug];
@@ -2469,7 +2490,7 @@ function pintarCocina(){
     siguiente = 'Empezar';
   } else if(CO.paso >= n){
     const fav = loadFavPlatos().includes(CO.slug);
-    cuerpo = '<div class="cocina-fin">' + ico('check', 'ic-lg') + '<h2 class="cocina-h">Hecho</h2>' +
+    cuerpo = '<div class="cocina-fin"><div class="plato-hecho">' + dibujoPlato(p.nombre) + '</div><h2 class="cocina-h">Hecho</h2>' +
       '<p class="cocina-ayuda">' + esc(p.nombre) + '. Ya está, a comer.</p>' +
       '<div class="cocina-extra">' +
         '<button class="fav-fin' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" onclick="favDesdeCocina()">' + ico('estrella') + (fav ? 'En tus favoritas' : 'Me ha gustado: a favoritas') + '</button>' +
@@ -2481,7 +2502,7 @@ function pintarCocina(){
   } else {
     const txt = pasosCo[CO.paso];
     const tiempos = tiemposDePaso(txt);
-    cuerpo = '<div class="cocina-eti">Paso ' + (CO.paso + 1) + ' de ' + n + '</div>' +
+    cuerpo = '<div class="cocina-eti">Paso ' + (CO.paso + 1) + ' de ' + n + '</div>' + escenaHTML(escenaDelPaso(pasosCo, CO.paso)) +
       '<p class="cocina-txt">' + esc(txt) + '</p>' +
       (tiempos.length ? '<div class="cocina-tiempos">' + tiempos.map(t =>
         '<button onclick="empezarTemporizador(' + t.seg + ')">' + ico('reloj') + 'Temporizador ' + mmss(t.seg) + '</button>').join('') + '</div>' : '') +
@@ -4130,6 +4151,7 @@ function renderCompra(){
     cab.innerHTML = lista.length
       ? '<div class="cab-nums"><div><b>' + pend + '</b><span>por coger' + (hechos ? ' · ' + hechos + ' ya en el carro' : '') + '</span></div>' +
         '<div style="text-align:right;"><b style="color:var(--muted); font-size:var(--t-md);">' + lista.length + '</b><span>en total</span></div></div>' +
+        (pend ? '' : '<div class="compra-lista-ya">' + escenaHTML('carro') + '<b>Todo cogido</b><span>Ya puedes ir a la caja.</span></div>') +
         precioCompraHTML(lista) +
         '<div class="compra-vista">' +
           '<button class="style-opt' + (vista === 'pasillo' ? ' active' : '') + '" onclick="setVistaCompra(\'pasillo\')">Por pasillo</button>' +
@@ -6716,6 +6738,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-24', t:'<b>Cocinar con dibujos:</b> en el paso a paso, cada gesto se ve en movimiento, y al acabar tu plato se monta solo.' },
     { id:'2026-12-23e', t:'<b>Nuevo aspecto:</b> la app pasa a verde y se mueve con más suavidad al cambiar de pestaña, abrir platos y tachar la compra.' },
     { id:'2026-12-23d', t:'<b>Bocatas fáciles:</b> en Recetas hay un botón nuevo, «Bocatas», con cinco para hacer en unos minutos. También salen al cambiar un desayuno.' },
     { id:'2026-12-23c', t:'<b>Más legumbre en el menú:</b> ahora las cuatro semanas traen al menos 4 platos de lentejas, garbanzos o alubias (antes 1 o 2), casi siempre de bote y en 20 minutos o menos. El pescado azul se queda igual.' },
