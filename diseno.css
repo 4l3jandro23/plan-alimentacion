@@ -224,7 +224,7 @@ h2.sos-tit{ font-size:var(--t-sm); font-weight:500; color:var(--muted); margin:1
 .week > summary{ font-size:var(--t-md); }
 .week-avg{ font-family:var(--font-body); color:var(--faint); }
 details.week{ background:none; border-radius:0; margin-bottom:6px; }
-details.week > summary{ padding:14px 0; border-top:1px solid var(--border); }
+details.week > summary{ padding:14px 6px 14px 0; border-top:1px solid var(--border); }
 .weekdays{ padding:0 0 12px; gap:10px; }
 .menu-notas{ margin:0 0 14px; }
 
@@ -355,9 +355,9 @@ img.dibujo.foto{ display:block; width:100%; height:auto; aspect-ratio:1; object-
 :root{
   --font-serif:'Fraunces','New York',ui-serif,Georgia,serif;
   --bg:#f4f5f7; --bg2:#f4f5f7; --card:#ffffff; --raised:#eef0f3; --active:#e6e8ec; --control:#c7cad1;
-  --ink:#1c1e22; --muted:#61656e; --faint:#878b94;
-  --accent:#e8572a; --accent2:#e8572a; --accent-soft:#eef0f3; --on-accent:#ffffff;
-  --cta:#e8572a; --on-cta:#ffffff; --cta-soft:#eef0f3; --primary:#e8572a; --on-primary:#ffffff;
+  --ink:#1c1e22; --muted:#5d616a; --faint:#696e77;
+  --accent:#c5431a; --accent2:#c5431a; --accent-soft:#eef0f3; --on-accent:#ffffff;
+  --cta:#c5431a; --on-cta:#ffffff; --cta-soft:#eef0f3; --primary:#c5431a; --on-primary:#ffffff;
   --protein:#e8572a; --carbs:#f0a830; --fat:#4caf7a; --barbg:#e6e8ec;
   --border:#e4e6ea; --neutral:#e4e6ea; --tip:#eef1f5; --warn:#a4470f; --warn-soft:#fdf1dc;
   --p1:#eceef2; --p1i:#33373f; --p2:#dff3e4; --p2i:#1f6b3d; --p3:#fff0c2; --p3i:#7a5300; --p4:#e6e9ff; --p4i:#3540a0; --p5:#ece9f8; --p5i:#4a3a8c;
@@ -525,3 +525,10 @@ html.dark .rec-fav.on{ color:var(--accent); }
 .btn-mini.solid, .card .btn-mini.solid, .tip .btn-mini.solid, .warn .btn-mini.solid{ background:var(--cta); color:var(--on-cta); }
 /* Tablas: que la última columna salte de línea en vez de cortarse. */
 th, td, td:last-child{ white-space:normal; }
+
+/* La semana en tres cifras (pescado azul, legumbre, carne roja). */
+.semv-cor{ background:var(--card); border-radius:var(--r-lg); padding:14px 16px; margin:0 0 16px; box-shadow:0 1px 3px rgba(20,24,32,.06); }
+.semv-cor-n{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.semv-cor-n b{ display:block; font-size:var(--t-lg); font-weight:600; line-height:1.2; }
+.semv-cor-n span{ font-size:var(--t-xs); color:var(--muted); }
+.semv-cor .btn-mini{ margin-top:12px; min-height:40px; background:var(--raised); }

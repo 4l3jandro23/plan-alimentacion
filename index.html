@@ -3197,7 +3197,8 @@ async function sincronizar(motivo){
       if(cambiaLocal) rerenderAfterSync();
       sincronizarFotos();
     }catch(e){
-      if(e.status === 401 || e.status === 403) setRaw(KS.syncError, 'token');
+      /* 403 también es "demasiadas peticiones seguidas": no es culpa del token. */
+      if(e.status === 401) setRaw(KS.syncError, 'token');
       else if(e.status === 404){ try{ localStorage.removeItem(KS.gistId); }catch(_){} setRaw(KS.syncError, 'gist'); }
       else setRaw(KS.syncError, navigator.onLine ? 'red' : 'offline');
     }finally{
@@ -3330,7 +3331,7 @@ function exportBackup(){
   a.href = url;
   a.download = 'plan-alimentacion-backup-' + calDateKeyLocal(new Date()) + '.json';
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);   // el iPhone la lee un momento después
   setRaw('planAlimentacionUltimaCopia', String(Date.now()));
   renderCopiaEstado();
   renderHoy();
@@ -3341,6 +3342,16 @@ function importBackup(file){
   reader.onload = () => {
     try{
       const state = JSON.parse(reader.result);
+      const suyas = state && typeof state === 'object' ? SYNC_KEYS.filter(k => typeof state[k] === 'string') : [];
+      if(!suyas.length){ alert('Este archivo no es una copia de esta app.'); return; }
+      /* Restaurar suma, no pisa: en la compra, los check-ins y el congelador
+         se queda lo que ya tienes y se añade lo que falte. */
+      suyas.forEach(k => {
+        const l = SYNC_CFG.lista[k];
+        if(!l) return;
+        const ahora = listaAMapa(localStorage.getItem(k), l.campo);
+        state[k] = JSON.stringify(mapaALista(Object.assign(listaAMapa(state[k], l.campo), ahora), l.orden));
+      });
       applySyncState(state);
       rerenderAfterSync();
       alert('Copia restaurada.');
@@ -3366,6 +3377,8 @@ function rerenderAfterSync(){
   renderCompra();
   renderRecetas();
   renderCheckin();
+  renderWeeks();
+  renderAtajos();
   renderHoy();
   if(fichaSlugActual && document.getElementById('fotoFicha')) pintarFotoFicha(fichaSlugActual);
 }
@@ -3860,8 +3873,15 @@ function addItems(items, src){
     if(!txt) return;
     /* Los atajos y las fichas no meten lo que no le gusta; si lo escribe él a mano, sí. */
     if(src && src !== 'm' && noMeGustaEn(txt).length) return;
-    if(yaHay.has(normalizeText(txt))) return;
-    yaHay.add(normalizeText(txt));
+    const k = normalizeText(txt);
+    if(yaHay.has(k)){
+      /* Ya estaba, pero tachado de la compra anterior: vuelve a "por coger".
+         Antes no pasaba nada y te quedabas sin apuntarlo. */
+      const viejo = lista.find(i => normalizeText(i.txt) === k);
+      if(viejo && viejo.done){ viejo.done = false; if(it.nota) viejo.nota = it.nota; nuevos++; }
+      return;
+    }
+    yaHay.add(k);
     lista.push({ id:nuevoId(), txt:txt, nota:(it.nota || ''), done:false, src:src || 'm' });
     nuevos++;
   });
@@ -3900,7 +3920,8 @@ function borrarItem(id, ev){
   const it = antes.find(i => i.id === id);
   saveCompra(antes.filter(i => i.id !== id));
   renderCompra();
-  if(it) toast('Quitado: ' + it.txt, () => restaurarCompra(antes));
+  /* Deshacer devuelve solo esto: lo que hayas tocado entretanto se queda. */
+  if(it) toast('Quitado: ' + it.txt, () => restaurarCompra(loadCompra().filter(i => i.id !== id).concat([it])));
 }
 /* Sugerencias al escribir: todos los ingredientes de las fichas y de la
    despensa de rescate. Escribir "gar" y tocar "garbanzos cocidos" en vez de
@@ -3928,7 +3949,7 @@ function addManual(){
   const v = (input.value || '').trim();
   if(!v) return;
   /* Dictando con el micro del teclado sale "leche, huevos y pan": son tres cosas. */
-  const partes = v.split(/\s*(?:[,;\n]|\s+y\s+|\s+e\s+)\s*/i).map(x => x.trim()).filter(Boolean)
+  const partes = v.split(/\s*(?:,(?!\d)|[;\n]|\s+y\s+|\s+e\s+)\s*/i).map(x => x.trim()).filter(Boolean)
     .map(x => x.charAt(0).toUpperCase() + x.slice(1));
   const n = addItems(partes.length ? partes : [v], 'm');
   input.value = '';
@@ -3941,7 +3962,8 @@ function limpiarMarcados(){
   if(quedan.length === lista.length){ toast('No hay nada marcado'); return; }
   saveCompra(quedan);
   renderCompra();
-  toast('Quitado lo cogido', () => restaurarCompra(lista));
+  const fuera = lista.filter(i => i.done);
+  toast('Quitado lo cogido', () => restaurarCompra(fuera.concat(loadCompra().filter(i => !fuera.some(q => q.id === i.id)))));
 }
 function vaciarCompra(){
   const lista = loadCompra();
@@ -4201,8 +4223,10 @@ function guardarCheckin(){
     return;
   }
   const lista = loadCheckins();
-  lista.unshift({ fecha: calDateKeyLocal(new Date()), r: Object.assign({}, checkinBorrador) });
-  try{ setLS(K_CHECKIN, JSON.stringify(lista.slice(0, 40))); }catch(e){}
+  const hoyK = calDateKeyLocal(new Date());
+  const resto = lista.filter(x => x.fecha !== hoyK);   // dos el mismo día: vale el último
+  resto.unshift({ fecha: hoyK, r: Object.assign({}, checkinBorrador) });
+  try{ setLS(K_CHECKIN, JSON.stringify(resto.slice(0, 40))); }catch(e){}
   checkinBorrador = {};
   renderCheckin();
   toast('Guardado. Nos vemos la semana que viene');
@@ -4416,7 +4440,60 @@ function pintarSemanaVisual(){
     };
     h += '<div class="semv-dia' + (f.getTime() === hoy.getTime() ? ' hoy' : '') + '"><span>' + letras[i] + ' ' + f.getDate() + '</span>' + celda(d.comida, 'comida') + celda(d.cena, 'cena') + '</div>';
   }
-  el.innerHTML = '<div class="semv-cab"><b>Esta semana</b><span>arriba la comida, abajo la cena</span></div>' + h + '</div>';
+  el.innerHTML = '<div class="semv-cab"><b>Esta semana</b><span>arriba la comida, abajo la cena</span></div>' + h + '</div>' + semanaCorazonHTML();
+}
+
+/* ==================== LA SEMANA, PARA EL CORAZÓN ====================
+   Cuántas veces salen pescado azul, legumbre y carne roja esta semana, sacado
+   del menú con tus cambios: no hay que apuntar nada. Como referencia, lo que
+   recomienda AESAN (2022): 3 o más de pescado, priorizando el azul, 4 o más de
+   legumbre y como mucho 3 de carne. Es información, no una nota. */
+function platosDeEstaSemana(){
+  const hoy = hoyCero(), lunes = new Date(hoy);
+  lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+  const l = [];
+  for(let i = 0; i < 7; i++){
+    const f = new Date(lunes); f.setDate(lunes.getDate() + i);
+    if(isVacationOn(f)) continue;
+    const r = getDayForDate(f);
+    if(!r.isTeamLunch && !(isBowlOn(f) && !isWfhOn(f))) l.push({ f: f, momento:'comida', txt: r.d.comida });
+    if(!r.d.libre) l.push({ f: f, momento:'cena', txt: r.d.cena });
+  }
+  return l;
+}
+function esLegumbre(t){ return /lentej|garbanz|alubia|hummus/i.test(t); }
+function esPescadoAzul(t){ return /salm[oó]n|caballa|sardina/i.test(t); }
+/* La próxima cena que se puede cambiar por legumbre sin perder pescado azul. */
+function cenaParaLegumbre(){
+  const hoy = hoyCero(), tarde = new Date().getHours() >= 20;
+  return platosDeEstaSemana().find(x => x.momento === 'cena' && !esLegumbre(x.txt) && !esPescadoAzul(x.txt) &&
+    (x.f > hoy || (x.f.getTime() === hoy.getTime() && !tarde && !yaHechoEl(x.f, 'cena')))) || null;
+}
+function semanaCorazonHTML(){
+  const l = platosDeEstaSemana();
+  if(l.length < 6) return '';
+  const n = re => l.filter(x => re(x.txt)).length;
+  const azul = n(esPescadoAzul), leg = n(esLegumbre), roja = n(t => /ternera|cerdo|solomillo|hamburguesa/i.test(t));
+  const dato = (num, txt) => '<div><b>' + num + '</b><span>' + txt + '</span></div>';
+  const sumar = leg < 4 && cenaParaLegumbre();
+  return '<div class="semv-cor"><div class="semv-cor-n">' + dato(azul, 'pescado azul') + dato(leg, 'legumbre') + dato(roja, 'carne roja') + '</div>' +
+    (sumar ? '<button class="btn-mini" onclick="abrirMasLegumbre()">' + ico('legumbre') + ' Sumar una de legumbre</button>' : '') + '</div>';
+}
+function abrirMasLegumbre(){
+  const c = cenaParaLegumbre();
+  if(!c) return;
+  const k = calDateKeyLocal(c.f), hoy = c.f.getTime() === hoyCero().getTime();
+  const yaEsta = platosDeEstaSemana().map(x => slugDePlato(x.txt));
+  const lista = platosCocinables()
+    .filter(s => PLATOS[s].icono === 'legumbre' && PLATOS[s].tiempo <= 20 && !noMeGustaPlato(s).length)
+    .sort((a, b) => (yaEsta.includes(a) ? 1 : 0) - (yaEsta.includes(b) ? 1 : 0) || tiempoDe(a) - tiempoDe(b)).slice(0, 4)
+    .map(s => '<button class="opt" onclick="elegirCambio(\'' + k + '\',\'cena\',\'' + s + '\')">' +
+      '<span class="opt-ico" style="background:' + degradado('legumbre') + '">' + ico('legumbre') + '</span>' +
+      '<span class="opt-txt"><b>' + esc(PLATOS[s].nombre) + '</b><span>' + esc(dondeDe(s)) + '</span></span>' +
+      '<span class="opt-min">' + tiempoDe(s) + '′</span></button>').join('');
+  abrirSheet({ ico:'legumbre', label:'Más legumbre' }, (hoy ? 'Para cenar hoy' : 'Para la cena del ' + nombreDiaAli(c.f.getDay())),
+    'Tocaba: <b>' + esc(sinEmoji(c.txt)) + '</b>. Con legumbre de bote son unos minutos, y es de lo que mejor le va al colesterol. Si no te apetece, el menú ya está bien como está.',
+    lista + '<p class="lead" style="margin:14px 0 0; font-size:var(--t-sm);">Referencia: AESAN recomienda 4 o más veces de legumbre por semana. Unas cucharadas de hummus también suman.</p>');
 }
 /* Los títulos venían con un emoji delante. Fuera: el título se basta. */
 function quitarEmojisTitulos(){
@@ -4459,7 +4536,14 @@ document.addEventListener('keydown', e => {
 
 /* La comida "de ahora" cambia con la hora: si la app se queda abierta o
    vuelve del fondo, se repinta para no enseñar la comida de hace tres horas. */
-document.addEventListener('visibilitychange', () => { if(!document.hidden) renderHoy(); });
+let diaPintado = calDateKeyLocal(new Date());
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) return;
+  renderHoy();
+  /* Abierta desde ayer: el "hoy" del menú y los atajos de la compra también cambian. */
+  const k = calDateKeyLocal(new Date());
+  if(k !== diaPintado){ diaPintado = k; renderWeeks(); renderAtajos(); }
+});
 /* Al irse a segundo plano se sube lo pendiente ya (iOS puede cerrar la app
    antes de que venzan los 2,5 s); al volver, se trae lo del otro dispositivo. */
 document.addEventListener('visibilitychange', () => {
@@ -5642,9 +5726,9 @@ function consejos(){
     ]],
     ['Cuidar el corazón', [
       'El aceite de oliva es la grasa buena del plan: úsalo sin miedo, en crudo y con cuchara, no a chorro de botella.',
-      'La legumbre dos o tres veces por semana es de lo que más ayuda: su fibra arrastra parte del colesterol en el intestino.',
+      'La legumbre es de lo que más ayuda: su fibra arrastra parte del colesterol en el intestino. La recomendación es de 4 veces por semana; en Menú tienes un botón para sumar una.',
       'Pescado azul dos veces por semana (salmón, caballa, sardinas, atún): sus grasas son de las pocas con efecto demostrado.',
-      'Un huevo al día es compatible con cuidar el colesterol. Lo que más lo sube es el embutido graso, la bollería y los fritos de bar.',
+      'Los huevos caben en el plan: la recomendación española es de hasta 4 por semana. Lo que más sube el colesterol es el embutido graso, la bollería y los fritos de bar.',
       'Un puñado de nueces al día, lo que cabe en la mano cerrada, ayuda. Más cantidad ya no suma.',
       'La avena del desayuno lleva el mismo tipo de fibra que la legumbre: también cuenta.',
       'No hace falta quitar el embutido o la bollería: basta con que no sean de cada día.'
@@ -6538,7 +6622,8 @@ async function sincronizarFotos(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
-    { id:'2026-12-23', t:'<b>Festivos y Navidad:</b> los días de fiesta ya no te pide tupper, y la comida de equipo solo sale el viernes que toca de verdad. Además, la app abre más rápido con poca cobertura.' },
+    { id:'2026-12-23b', t:'<b>Menú:</b> debajo de «Esta semana» ves cuántas veces sale pescado azul, legumbre y carne roja, y un botón para sumar una de legumbre. No hay que apuntar nada.' },
+    { id:'2026-12-23b', t:'<b>Festivos y Navidad:</b> los días de fiesta ya no te pide tupper, y la comida de equipo solo sale el viernes que toca de verdad. Además, la app abre más rápido con poca cobertura.' },
     { id:'2026-11-10b', t:'<b>Todo cambiado, también la forma:</b> ahora parece un recetario. Papel crema, titulares con serifa y botones de color tomate. Hoy empieza con un bloque de lado a lado con el plato de ahora, los atajos son una lista bajo «Cuando el plan no encaja», el menú del día se lee como una carta y la barra de abajo es una cápsula que flota.' },
     { id:'2026-11-08', t:'<b>Sin apuntar nada:</b> ya no hace falta marcar lo que cocinas. Todo lo demás sigue igual (menú, recetas, compra, rescate). Si algún día quieres apuntarlo, está en Ajustes → «Apuntar lo que cocino».' },
     { id:'2026-10-30', t:'<b>Diseño más sobrio:</b> el color se queda solo para los datos. Todo lo demás es papel y tinta, con el botón principal casi negro, los iconos sueltos y las cifras como texto. Las etiquetas ya no van en mayúsculas pequeñas.' },

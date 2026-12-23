@@ -916,7 +916,7 @@ Object.assign(PLATOS, {
 'tortilla-francesa-tomate': {
   nombre:'Tortilla francesa con tomate aliñado',
   icono:'huevo', tiempo:8, donde:'Sartén', tupper:'Malo — cómela hecha',
-  porQue:'La cena de emergencia por excelencia. El huevo es la proteína más completa que existe y la más barata. Y a diferencia de lo que se creía hace años, el huevo diario no es un problema para el colesterol.',
+  porQue:'La cena de emergencia por excelencia. El huevo es la proteína más completa que existe y la más barata. Hasta 4 por semana entran sin problema en lo que se recomienda en España.',
   ingredientes:[
     {q:'2-3', item:'huevos'},
     {q:'1-2', item:'tomates'},
