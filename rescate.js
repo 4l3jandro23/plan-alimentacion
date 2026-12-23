@@ -290,7 +290,8 @@ const ANTOJOS = [
     icono: 'desayuno',
     min: 5,
     solucion: 'Pan del congelador al tostador, lomo o pollo a la plancha 3 minutos, tomate restregado y aceite.',
-    nota: 'Si no hay carne: atún con tomate, o tortilla francesa dentro del pan. Los tres son bocatas de verdad.'
+    nota: 'Si no hay carne: atún con tomate, o tortilla francesa dentro del pan. Los tres son bocatas de verdad.',
+    filtro: 'bocatas', verMas: 'Ver los bocatas'
   },
   {
     antojo: 'Una hamburguesa',

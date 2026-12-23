@@ -1383,7 +1383,7 @@ Object.assign(PLATOS, {
 
 'bocadillo-tortilla-francesa': {
   nombre:'Bocadillo pequeño de tortilla francesa',
-  icono:'desayuno', tiempo:6, donde:'Sartén', tupper:'—', momentos:['desayuno'],
+  icono:'desayuno', tiempo:6, donde:'Sartén', tupper:'—', momentos:['desayuno'], bocata:true,
   porQue:'El de los días que desayunas de camino: se envuelve y te lo comes andando o al llegar. Huevo y pan, y aguantas hasta media mañana.',
   ingredientes:[
     {q:'1 panecillo', item:'pan integral', nota:'O dos rebanadas de molde'},
@@ -1403,6 +1403,106 @@ Object.assign(PLATOS, {
   conservar:'Hecho por la mañana, se come en unas horas.',
   ojo:'A fuego fuerte la tortilla queda seca: fuego medio, y en cuanto cuaje, fuera.',
   kcal:400, p:19, c:40, f:18
+},
+
+/* ---------- Bocatas (dic. 2026) ----------
+   Salen en Recetas → Bocatas, al cambiar un desayuno y desde el antojo
+   «Un bocata». No rotan solos en el menú. */
+
+'bocata-lomo-tomate': {
+  nombre:'Bocata de lomo embuchado con tomate',
+  icono:'desayuno', tiempo:4, donde:'Tostadora', tupper:'Bueno — aguanta la mañana envuelto', momentos:['desayuno'], bocata:true,
+  porQue:'Sabor a embutido curado del bueno, con bastante menos grasa que un fuet o un salchichón y mucha proteína. Con pan con tomate, no echas nada en falta.',
+  ingredientes:[
+    {q:'1 panecillo', item:'pan integral', nota:'O el que tengas'},
+    {q:'6-8 lonchas finas', item:'lomo embuchado', nota:'Unos 40 g, medio sobre'},
+    {q:'1/2', item:'tomate maduro'},
+    {q:'1 hilo', item:'aceite de oliva virgen extra'}
+  ],
+  compra:'El lomo embuchado está con los embutidos curados, en sobre y ya loncheado. No es la cinta de lomo fresca ni el lomo adobado: esos hay que cocinarlos.',
+  pasos:[
+    'Abre el pan y tuéstalo un poco.',
+    'Restriega el tomate por las dos caras y echa un hilo de aceite.',
+    'Reparte las lonchas sin apretarlas: cuanto más aire, más sabor.'
+  ],
+  trucos:['Saca el lomo de la nevera cinco minutos antes: frío casi no sabe.'],
+  diaMalo:'Pan y lomo, sin tostar ni tomate. Un minuto.',
+  conservar:'El mismo día. Si te lo llevas, pon el tomate en el centro y no en los bordes para que el pan no se moje.',
+  ojo:'No le pongas sal: el lomo ya trae la suya.',
+  kcal:415, p:28, c:40, f:16
+},
+
+'bocata-atun-tomate': {
+  nombre:'Bocata de atún con tomate y aceitunas',
+  icono:'desayuno', tiempo:4, donde:'Sin cocinar', tupper:'Bueno — aguanta la mañana en frío', momentos:['desayuno'], bocata:true,
+  porQue:'El de abrir una lata y listo. Mucha proteína, casi nada de grasa saturada, y la aceituna le da la gracia sin tener que poner mayonesa.',
+  ingredientes:[
+    {q:'1 panecillo', item:'pan integral'},
+    {q:'1 lata', item:'atún al natural'},
+    {q:'1/2', item:'tomate'},
+    {q:'5-6', item:'aceitunas sin hueso'},
+    {q:'1 hilo', item:'aceite de oliva virgen extra'}
+  ],
+  compra:'Todo aguanta en la despensa menos el tomate. Con un pack de latas y un bote de aceitunas tienes para muchos.',
+  pasos:[
+    'Escurre bien el atún.',
+    'Pica las aceitunas y mézclalas con el atún y el hilo de aceite.',
+    'Corta el tomate en rodajas finas y ponlo en el pan.',
+    'Encima, el atún.'
+  ],
+  trucos:['Si te gusta cremoso, una cucharada de yogur natural o de queso fresco batido en la mezcla hace de mayonesa.'],
+  diaMalo:'Atún escurrido y pan. Dos minutos.',
+  conservar:'El mismo día, en la nevera si no te lo comes por la mañana.',
+  ojo:'Escurre la lata de verdad: es lo que moja el pan.',
+  kcal:345, p:22, c:40, f:11
+},
+
+'bikini-ligero': {
+  nombre:'Bikini ligero de jamón cocido y queso',
+  icono:'desayuno', tiempo:6, donde:'Sartén', tupper:'—', momentos:['desayuno'], bocata:true,
+  porQue:'Un bikini de verdad, crujiente y con el queso fundido. Solo cambian dos cosas: se tuesta sin mantequilla y lleva una loncha de queso en vez de dos.',
+  ingredientes:[
+    {q:'2 rebanadas', item:'pan de molde integral'},
+    {q:'2 lonchas', item:'jamón cocido extra', nota:'O pavo. Unos 50 g'},
+    {q:'1 loncha', item:'queso havarti light', nota:'O el queso que tengas'},
+    {q:'2-3 rodajas', item:'tomate', nota:'Opcional, finas'},
+    {q:'Unas gotas', item:'aceite de oliva'}
+  ],
+  compra:'El jamón cocido, mejor si pone «extra» y el primer ingrediente es jamón, con un 85 % o más. El havarti light funde bien.',
+  pasos:[
+    'Monta el bikini: pan, jamón, queso, jamón y pan. Con el queso en medio no se escapa.',
+    'Unas gotas de aceite en la sartén, repartidas con papel de cocina. Fuego medio.',
+    '2 minutos por cada lado, apretando un poco con la espátula, hasta que esté dorado.',
+    'Si quieres tomate, ábrelo y mételo ahora: dentro de la sartén moja el pan.'
+  ],
+  trucos:['Tapa la sartén el último minuto: el queso se funde antes de que se queme el pan.'],
+  diaMalo:'Jamón y queso entre dos panes, a la tostadora de sándwiches o tal cual en frío.',
+  conservar:'Recién hecho. Frío pierde la gracia.',
+  ojo:'A fuego fuerte se quema el pan y el queso sigue entero. Fuego medio.',
+  kcal:295, p:22, c:27, f:10
+},
+
+'bocata-caballa-pimiento': {
+  nombre:'Bocata de caballa con pimiento asado',
+  icono:'desayuno', tiempo:4, donde:'Sin cocinar', tupper:'Bueno — aguanta la mañana en frío', momentos:['desayuno'], bocata:true,
+  porQue:'El más jugoso de todos y el que más omega-3 lleva: la caballa es pescado azul aunque venga en lata. Sabor potente, sin encender nada.',
+  ingredientes:[
+    {q:'1 panecillo', item:'pan integral'},
+    {q:'1 lata', item:'filetes de caballa en lata', nota:'En aceite de oliva'},
+    {q:'3-4 tiras', item:'pimiento asado de bote'},
+    {q:'Opcional', item:'unas gotas de limón o vinagre'}
+  ],
+  compra:'La caballa está junto al atún, en conservas. El pimiento asado en tiras, en bote de cristal; una vez abierto, a la nevera.',
+  pasos:[
+    'Escurre la caballa y las tiras de pimiento.',
+    'Pon el pimiento en el pan y la caballa encima, chafándola un poco con el tenedor.',
+    'Unas gotas de limón si te apetece. Aceite no hace falta: ya lo trae la lata.'
+  ],
+  trucos:['Con sardinas en lata sale igual de bueno.'],
+  diaMalo:'Caballa y pan. Un minuto.',
+  conservar:'El mismo día, en la nevera si no te lo comes por la mañana.',
+  ojo:'Si te lo llevas al trabajo, envuélvelo bien: la caballa huele.',
+  kcal:415, p:19, c:41, f:19
 },
 
 'yogur-avena-fruta': {
