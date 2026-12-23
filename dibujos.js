@@ -464,5 +464,13 @@ function dibujoComida(texto){
   return memoria[clave];
 }
 
+/* El dibujo aunque haya foto: al acabar de cocinar, el plato se monta pieza a pieza. */
+function dibujoPlato(texto){
+  let dentro;
+  try{ dentro = componer(texto); }catch(e){ dentro = recipiente('plato'); }
+  return '<svg class="dibujo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + dentro + '</svg>';
+}
+
 window.dibujoComida = dibujoComida;
+window.dibujoPlato = dibujoPlato;
 })();
