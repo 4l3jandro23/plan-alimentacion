@@ -3644,9 +3644,19 @@ function verAntojo(i){
     '<div class="ficha-h">' + ico('sarten') + 'Hazlo así</div>' +
     '<p style="font-size:var(--t-base); line-height:1.6; margin:0 0 16px;">' + esc(a.solucion) + '</p>' +
     '<div class="ficha-nota tip"><b>Ojo con esto</b>' + esc(a.nota) + '</div>' +
+    (a.filtro ? '<button class="btn-mini solid" onclick="verRecetasDe(\'' + a.filtro + '\')" style="margin:6px 8px 0 0;">' + esc(a.verMas) + '</button>' : '') +
     '<button class="btn-mini" onclick="volverSheet()" style="margin-top:6px;">' + ico('flecha') + ' Ver otros antojos</button>',
     true
   );
+}
+
+/* De un antojo a sus recetas, ya filtradas. */
+function verRecetasDe(filtro){
+  cerrarSheet();
+  const busca = document.getElementById('recipeSearch');
+  if(busca) busca.value = '';
+  setRecFiltro(filtro);
+  showTab('recetas', document.querySelector('#tabnav button[onclick*="recetas"]'));
 }
 
 function degradado(icono){
@@ -3688,6 +3698,7 @@ const REC_FILTROS = [
   { id:'todas',   label:'Todas',       ico:'lista' },
   { id:'fav',     label:'Favoritas',   ico:'estrella' },
   { id:'rapido',  label:'12 min o menos', ico:'rayo' },
+  { id:'bocatas', label:'Bocatas',     ico:'desayuno' },
   { id:'airfryer',label:'Airfryer',    ico:'fuego' },
   { id:'sinfuego',label:'Sin cocinar', ico:'nevera' },
   { id:'pescado', label:'Pescado',     ico:'pescado' },
@@ -3715,6 +3726,7 @@ function toggleFavPlato(slug, ev){
 
 function setRecFiltro(id){
   recFiltro = id;
+  renderRecFiltros();
   renderRecetas();
 }
 
@@ -3750,6 +3762,7 @@ function renderRecetas(){
     switch(recFiltro){
       case 'fav':      return favs.includes(k);
       case 'rapido':   return tiempoDe(k) <= 12;
+      case 'bocatas':  return !!p.bocata;
       case 'airfryer': return /airfryer/i.test(p.donde) || !!afDe(k);
       case 'sinfuego': return /en frío|sin cocinar|tostadora/i.test(p.donde);
       case 'todas':    return true;
@@ -3824,6 +3837,8 @@ const SECCIONES = [
 
 function seccionDe(txt){
   const s = normalizeText(txt);
+  /* Las conservas, a despensa aunque dentro haya pescado o pimiento. */
+  if(/en lata|de bote/.test(s)) return 'despensa';
   /* El pan va antes que congelados a posta: "pan de molde (al congelador)"
      se compra en panadería, aunque en casa acabe en el congelador. */
   if(/\bpan\b|molde|tostada|bolleria|empanadilla/.test(s)) return 'pan';
@@ -4683,7 +4698,7 @@ function alternativasPara(momento, slugActual){
     .filter(s => s !== slugActual && !noMeGustaPlato(s).length)
     .map(s => ({ s: s, p: PLATOS[s], puntos: (favs.includes(s) ? 100 : 0) + (actual && PLATOS[s].icono !== actual.icono ? 10 : 0) - tiempoDe(s) / 5 }))
     .sort((a, b) => b.puntos - a.puntos)
-    .slice(0, momento === 'desayuno' ? 10 : 6);
+    .slice(0, momento === 'desayuno' ? 14 : 6);
 }
 function abrirCambio(clave, momento){
   const fecha = fechaDeClave(clave);
@@ -6622,6 +6637,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-23d', t:'<b>Bocatas fáciles:</b> en Recetas hay un botón nuevo, «Bocatas», con cinco para hacer en unos minutos. También salen al cambiar un desayuno.' },
     { id:'2026-12-23c', t:'<b>Más legumbre en el menú:</b> ahora las cuatro semanas traen al menos 4 platos de lentejas, garbanzos o alubias (antes 1 o 2), casi siempre de bote y en 20 minutos o menos. El pescado azul se queda igual.' },
     { id:'2026-12-23b', t:'<b>Menú:</b> debajo de «Esta semana» ves cuántas veces sale pescado azul, legumbre y carne roja. No hay que apuntar nada.' },
     { id:'2026-12-23b', t:'<b>Festivos y Navidad:</b> los días de fiesta ya no te pide tupper, y la comida de equipo solo sale el viernes que toca de verdad. Además, la app abre más rápido con poca cobertura.' },

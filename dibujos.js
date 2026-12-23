@@ -62,6 +62,11 @@ function marcas(color){
    tipo 'uno': una pieza grande, dibujada en una caja de ±40.
    tipo 'varios': piezas pequeñas que se reparten; n y d son para una zona
    de radio 36 y se escalan con la zona. capa: 0 debajo, 2 encima. */
+/* Pan de bocadillo con el relleno que se le pase en medio. */
+const capaRoja = '<rect x="-31" y="0" width="62" height="7" rx="3.5" fill="#d9432f"/>';
+const bocata = relleno =>
+  '<rect x="-36" y="-19" width="72" height="38" rx="18" fill="#e6b06a" stroke="#b9803f" stroke-width="2.4"/>' + relleno +
+  '<g stroke="#c98f48" stroke-width="2.4" stroke-linecap="round"><path d="M-20,-15 L-14,-10"/><path d="M-4,-15 L2,-10"/><path d="M12,-15 L18,-10"/></g>';
 const K = {
   /* Proteína */
   salmon:{ tipo:'uno', capa:2, d:() =>
@@ -132,10 +137,20 @@ const K = {
   pasta:{ tipo:'varios', capa:0, n:16, dist:10.5, d:() => '<path d="M-9,0 q3,-6 6,0 t6,0 t6,0" fill="none" stroke="#c99a3d" stroke-width="6" stroke-linecap="round"/><path d="M-9,0 q3,-6 6,0 t6,0 t6,0" fill="none" stroke="#efc96f" stroke-width="4" stroke-linecap="round"/>' },
   tostada:{ tipo:'uno', capa:0, fijo:true, d:R =>
     '<path d="M-28,-17 C-35,-30 -10,-35 0,-28 C10,-35 35,-30 28,-17 L28,24 C28,31 -28,31 -28,24Z" fill="#f3d6a4" stroke="#b9803f" stroke-width="4.5" stroke-linejoin="round"/>' + motas(16, 19, '#e2ba7c', R, 1.6) },
-  bocadillo:{ tipo:'uno', capa:1, d:() =>
-    '<rect x="-36" y="-17" width="72" height="34" rx="17" fill="#e6b06a" stroke="#b9803f" stroke-width="2.4"/>' +
-    '<rect x="-31" y="-5" width="62" height="10" rx="5" fill="#f6cf58" stroke="#dba52f" stroke-width="1.4"/>' +
-    '<g stroke="#c98f48" stroke-width="2.4" stroke-linecap="round"><path d="M-20,-13 L-14,-8"/><path d="M-4,-13 L2,-8"/><path d="M12,-13 L18,-8"/></g>' },
+  bocadillo:{ tipo:'uno', capa:1, d:() => bocata('<rect x="-31" y="-5" width="62" height="10" rx="5" fill="#f6cf58" stroke="#dba52f" stroke-width="1.4"/>') },
+  bocataLomo:{ tipo:'uno', capa:1, fijo:true, d:() => bocata(capaRoja + [-24,-12,0,12,24].map(x =>
+    '<ellipse cx="' + x + '" cy="-1" rx="9.5" ry="5" fill="#a8433a" stroke="#f0c9b8" stroke-width="1.6"/>').join('')) },
+  bocataAtun:{ tipo:'uno', capa:1, fijo:true, d:() => bocata(capaRoja + [-24,-13,-1,11,23].map(x =>
+    '<path d="M' + (x - 8) + ',1 L' + (x - 3) + ',-7 L' + (x + 6) + ',-5 L' + (x + 8) + ',2Z" fill="#e8c0aa" stroke="#cf9f86" stroke-width="1.2" stroke-linejoin="round"/>').join('') +
+    [-18,5,18].map(x => '<circle cx="' + x + '" cy="-3" r="3" fill="#6f8a3a" stroke="#51682a" stroke-width="1"/>').join('')) },
+  bocataCaballa:{ tipo:'uno', capa:1, fijo:true, d:() => bocata(capaRoja +
+    '<path d="M-33,0 C-22,-10 -8,-8 -1,-1 C-8,5 -24,5 -33,0Z M-1,0 C8,-10 24,-9 33,-1 C24,5 8,5 -1,0Z" fill="#b4c4cc" stroke="#6f8793" stroke-width="1.6"/>') },
+  bikini:{ tipo:'uno', capa:1, fijo:true, d:() => {
+    const mitad = '<path d="M-24,17 L24,17 L24,-25Z" fill="#e2a95c" stroke="#b9803f" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M-24,17 L24,17 L24,23 L-24,23Z" fill="#f09d9d"/><path d="M-24,22 L24,22 L24,25 L14,25 L10,31 L6,25 L-24,25Z" fill="#f8cf55"/>' +
+      '<path d="M-24,26 L4,26 M16,26 L24,26" stroke="#e2a95c" stroke-width="5" stroke-linecap="round"/>' +
+      '<g stroke="#b9803f" stroke-width="2.2" stroke-linecap="round"><path d="M-4,10 L15,-7"/><path d="M8,11 L17,3"/></g>';
+    return '<g transform="translate(-13,-12) scale(.82)">' + mitad + '</g><g transform="translate(15,14) scale(.82)">' + mitad + '</g>'; } },
   garbanzos:{ tipo:'varios', capa:0, n:24, dist:10, d:() => '<circle r="5.4" fill="#e3b56f" stroke="#c9974e" stroke-width="1"/><circle cx="-1.5" cy="-1.7" r="1.7" fill="#f2d39c"/>' },
   lentejas:{ tipo:'varios', capa:0, n:52, dist:6.2, d:R => '<circle r="3.2" fill="' + elige(['#8a5a3a','#a56d43','#77492e'], R) + '"/>' },
   alubias:{ tipo:'varios', capa:0, n:22, dist:10.5, d:() => '<ellipse rx="6.4" ry="4" fill="#f7efdc" stroke="#dccdaa" stroke-width="1.2"/>' },
@@ -225,6 +240,10 @@ const REGLAS = [
   [/ratatouille/, 'berenjena,calabacin,tomate', 'mezcla'],
   [/tortilla de patata/, 'tortillaPatata'],
   [/chips de tortilla|totopos/, 'totopos'],
+  [/bocata de lomo[^,+]*/, 'bocataLomo'],
+  [/bocata de atun[^,+]*/, 'bocataAtun'],
+  [/bocata de caballa[^,+]*/, 'bocataCaballa'],
+  [/bikini[^,+]*/, 'bikini'],
   [/bocadillo[^,+]*/, 'bocadillo'],
   [/tortilla de espinacas/, 'tortilla', 'verde'],
   [/tortilla( francesa)?/, 'tortilla'],
