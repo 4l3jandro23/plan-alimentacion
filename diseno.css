@@ -532,17 +532,18 @@ th, td, td:last-child{ white-space:normal; }
    Corto y solo con transform/opacidad. «Reducir movimiento» lo apaga todo
    (regla general de index.html y SIN_MOV en el código). */
 @keyframes aparece{ from{ opacity:0; } }
-@keyframes desaparece{ to{ opacity:0; } }
+@keyframes fondo-entra{ from{ background-color:transparent; } }
+@keyframes fondo-sale{ to{ background-color:transparent; } }
 @keyframes entra-lado{ from{ opacity:0; transform:translateX(var(--entra, 0px)); } }
 @keyframes sube-hoja{ from{ transform:translateY(100%); } }
 @keyframes baja-hoja{ to{ transform:translateY(100%); } }
 @keyframes pastilla{ from{ transform:scaleX(.55); opacity:.3; } }
 .tabpanel.active{ animation:entra-lado .28s var(--ease-drawer); }
 main{ overflow-x:clip; }
-.sheet-back.show, .ficha-back.show{ animation:aparece .24s ease-out; }
+.sheet-back.show, .ficha-back.show{ animation:fondo-entra .24s ease-out; }
 .sheet, .ficha{ animation:sube-hoja .4s var(--ease-drawer); }
 .cocina.show{ animation:sube-hoja .4s var(--ease-drawer); }
-.sheet-back.saliendo, .ficha-back.saliendo{ display:flex; pointer-events:none; animation:desaparece .23s ease-in forwards; }
+.sheet-back.saliendo, .ficha-back.saliendo{ display:flex; pointer-events:none; animation:fondo-sale .23s ease-in forwards; }
 .sheet-back.saliendo .sheet, .ficha-back.saliendo .ficha{ animation:baja-hoja .23s cubic-bezier(.4,0,1,1) forwards; }
 .cocina.saliendo{ display:flex; pointer-events:none; animation:baja-hoja .23s cubic-bezier(.4,0,1,1) forwards; }
 .ficha-pane.on{ animation:aparece .2s ease-out; }
