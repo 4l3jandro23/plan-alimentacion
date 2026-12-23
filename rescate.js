@@ -1,6 +1,6 @@
 /* ==========================================================================
    RESCATE — lo que hace falta cuando el plan se cae
-   Plan de Alimentación de Alejandro
+   Plan de Alimentación
 
    El resto de la app asume que estás tranquilo, en casa y con ganas de mirar
    un menú. Este archivo asume lo contrario: son las nueve, vienes reventado,
@@ -160,7 +160,7 @@ const FUERA = [
     sitio: 'Bar de barrio o bocatería',
     icono: 'desayuno',
     nivel: 'ok',
-    resumen: 'Tu recaída típica. Tiene arreglo fácil.',
+    resumen: 'El clásico. Tiene arreglo fácil.',
     pide: [
       'Bocata de lomo, pollo a la plancha, jamón serrano, atún o tortilla.',
       'Pide que le pongan tomate y lechuga: te llena más por casi nada.',
@@ -228,7 +228,7 @@ const FUERA = [
     ],
     bebida: 'Agua o té.',
     truco: 'El poke es prácticamente el método del plato en un bol: verdura, proteína, un carbohidrato. Si dudas entre sitios, este gana.',
-    veredicto: 'Pedir poke un día que no puedes con nada es una buena decisión, no una recaída.'
+    veredicto: 'Pedir poke un día que no puedes con nada es una buena decisión.'
   },
   {
     id: 'super',
@@ -368,113 +368,99 @@ const FRASES_AGOBIO = [
   'La comida de dentro de una hora no depende de esta.',
   'Cenar mal un martes no es un patrón. Es un martes.',
   'No hace falta que sea el plato del menú para que cuente como cena.',
-  'Lo que rompe el plan no es la comida: es el "ya da igual" de después.',
+  'La siguiente comida es una comida normal. No hay nada que compensar.',
   'Elegir algo en dos minutos y seguir con tu noche también es cuidarte.'
 ];
 
 
 /* ==========================================================================
-   5. LOS SÚPERS QUE TIENES AL LADO
-   Sacado de los datos reales de OpenStreetMap
-   (la Nova Esquerra de l'Eixample). Dentro de 700 m hay 28 supermercados;
-   aquí están todos los que sirven para algo, con lo que de verdad cambia:
-   a cuántos minutos andando están, hasta qué hora abren, y para qué es
-   bueno cada uno. Los minutos son a 5 km/h, redondeando hacia arriba.
-
-   La idea no es que los uses todos. Es que cuando pienses "no tengo nada
-   en casa" sepas que a un minuto y medio hay comida, y que la excusa de
-   "es que ir a comprar es un viaje" deje de existir.
+   5. LOS SÚPERS
+   Para qué es bueno cada uno y hasta qué hora abre, en el orden en que
+   conviene mirarlos. Sin calles ni distancias a propósito: la web es pública.
    ========================================================================== */
 const SUPERS = [
   {
-    nombre:'BonÀrea', min:1, horario:'L-S 9:00-21:00',
+    nombre:'BonÀrea', horario:'L-S 9:00-21:00',
     tipo:'diario', destacado:true,
     para:'Carne. Es lo que mejor hace: pollo, pavo, cerdo y hamburguesas en bandejas pequeñas, para una persona, sin que sobre media bandeja.',
-    nota:'Es el súper de "no he pensado nada para hoy": bajas, coges una bandeja y vuelves en cinco minutos. De verdura va justo.'
+    nota:'Es el súper de "no he pensado nada para hoy": entras, coges una bandeja y listo. De verdura va justo.'
   },
   {
-    nombre:'Bonpreu', min:2, horario:'L-S 9:00-21:00',
+    nombre:'Bonpreu', horario:'L-S 9:00-21:00',
     tipo:'completa', destacado:true,
     para:'Tu compra normal. Es de donde salen la mayoría de cosas de tu plan: el pan 100% integral de la caja azul, el pavo cocido del 93-95%, el queso fresco Burgo de Arias, la quinoa en vasito.',
-    nota:'A dos minutos. Si solo vas a pisar un súper esta semana, que sea este: tiene todo lo del plan y está más cerca que ningún otro grande.'
+    nota:'Si solo vas a pisar un súper esta semana, que sea este: tiene todo lo del plan.'
   },
   {
-    nombre:'Caprabo', min:3, horario:'L-S 9:00-21:00',
+    nombre:'Caprabo', horario:'L-S 9:00-21:00',
     tipo:'diario',
     para:'Rellenar cuatro cosas. Pequeño, se entra y se sale rápido.',
-    nota:'Útil si vuelves por Rocafort y te falta algo puntual. Para la compra grande no compensa.'
+    nota:'Útil si te falta algo puntual. Para la compra grande no compensa.'
   },
   {
-    nombre:'Lidl', min:4, horario:'L-S 9:00-21:00',
+    nombre:'Lidl', horario:'L-S 9:00-21:00',
     tipo:'completa', destacado:true,
     para:'Lo barato de tu lista: hummus (0,69 €), gazpacho fresco, espinacas baby lavadas, frutos secos, salmón ahumado Ocean Sea.',
-    nota:'Media docena de cosas de tu plan son bastante más baratas aquí que en cualquier otro. Merece la pena bajar cada dos semanas y cargar con eso.'
+    nota:'Media docena de cosas de tu plan son bastante más baratas aquí que en cualquier otro. Merece la pena ir cada dos semanas y cargar con eso.'
   },
   {
-    nombre:'Condis', min:4, horario:'todos los días 9:00-23:00',
+    nombre:'Condis', horario:'todos los días 9:00-23:00',
     tipo:'urgencia', destacado:true,
     para:'La hora mala. Abre hasta las once de la noche los siete días.',
     nota:'Este es el que evita el bocata. Si son las diez y media y no hay nada en casa, aquí hay huevos, ensalada de bolsa y pavo. Guárdate el dato, es el que más veces te va a servir.'
   },
   {
-    nombre:'Entença Supermercat 24 h', min:2, horario:'24 horas',
+    nombre:'Entença Supermercat 24 h', horario:'24 horas',
     tipo:'urgencia',
     para:'Cualquier hora, literalmente. Es de barrio y pequeño, pero está abierto siempre.',
     nota:'Para la noche que llegas tardísimo. No es barato ni tiene gran cosa fresca, pero a las 2 de la mañana es la diferencia entre cenar algo y no cenar.'
   },
   {
-    nombre:'Mercadona', min:5, horario:'L-S 9:00-21:00',
+    nombre:'Mercadona', horario:'L-S 9:00-21:00',
     tipo:'completa',
     para:'La compra completa de una vez: pechuga de pollo, pulpo cocido en bolsa, congelados (salmón, calamar, verdura), atún, arroz, pasta.',
-    nota:'El más equilibrado de todos para llenar el carro entero de golpe. Cinco minutos andando.'
+    nota:'El más equilibrado de todos para llenar el carro entero de golpe.'
   },
   {
-    nombre:'Ametller Origen', min:6, horario:'L-S 10:00-21:00',
+    nombre:'Ametller Origen', horario:'L-S 10:00-21:00',
     tipo:'especial', destacado:true,
-    para:'Tus bowls. Y la verdura y la fruta mejores del barrio, aunque cueste más.',
+    para:'Tus bowls. Y la verdura y la fruta mejores, aunque cueste más.',
     nota:'Es el de los días de bowl. Si te pilla de camino, la fruta de aquí dura bastante más que la de súper normal.'
   },
   {
-    nombre:'Consum', min:5, horario:'L-S 9:00-21:00 · domingo cerrado',
+    nombre:'Consum', horario:'L-S 9:00-21:00 · domingo cerrado',
     tipo:'completa',
-    para:'Alternativa a Mercadona si vas por Roma. Marca propia decente y precios parecidos.',
-    nota:'Cierra los domingos, como casi todos. El domingo tira de Condis, del 24 horas o del Aldi de Numància 88.'
+    para:'Alternativa a Mercadona. Marca propia decente y precios parecidos.',
+    nota:'Cierra los domingos, como casi todos. El domingo tira de Condis, del 24 horas o de un Aldi que abra en domingo.'
   },
   {
-    nombre:'Aldi', min:6, horario:'L-S 9:00-21:30',
+    nombre:'Aldi', horario:'L-S 9:00-21:30',
     tipo:'completa',
     para:'Básicos baratos: huevos, leche, congelados, latas.',
-    nota:'Hay otro en Numància 88 que además abre domingos de 12:00 a 20:00.'
+    nota:'Alguno abre también los domingos: míralo antes de ir.'
   },
   {
-    nombre:'Dia', min:7, horario:'L-S 9:00-21:00',
+    nombre:'Dia', horario:'L-S 9:00-21:00',
     tipo:'diario',
     para:'Lo básico y poco más.',
-    nota:'Solo si te queda de paso. Teniendo Bonpreu a dos minutos, no hay motivo para venir aquí a propósito.'
+    nota:'Solo si te queda de paso. Con Bonpreu no hay motivo para venir aquí a propósito.'
   },
   {
-    nombre:'Mercadona', min:6, horario:'L-S 9:00-21:00',
-    tipo:'completa',
-    para:'Lo mismo que el de Berlín.',
-    nota:'Está a la misma distancia. Ve al que te pille mejor según por dónde vuelvas.'
-  },
-  {
-    nombre:'Mercat del Ninot', min:12, horario:'L-S mañanas · L-V también tardes',
+    nombre:'Mercat del Ninot', horario:'L-S mañanas · L-V también tardes',
     tipo:'mercado', destacado:true,
     para:'Pescadería y frutería de verdad. Puedes pedir una dorada en filetes o dos filetes de salmón, sin bandejas de familia.',
     nota:'Este resuelve tu problema real de que se te caduca la comida: aquí compras la cantidad exacta de una persona, que es justo lo que un súper no te deja hacer. Para el finde va perfecto.'
   },
   {
-    nombre:'Mercat de Sants', min:16, horario:'L y S mañanas · M-V hasta las 20:00',
+    nombre:'Mercat de Sants', horario:'L y S mañanas · M-V hasta las 20:00',
     tipo:'mercado',
-    para:'Lo mismo que el Ninot, un poco más lejos y algo más barato.',
+    para:'Lo mismo que el Ninot, y algo más barato.',
     nota:'Si un sábado te apetece pasear, es un buen destino. Entre semana abre hasta las ocho, que casi ningún mercado lo hace.'
   }
 ];
 
 /* Hay más súper cerca, pero ninguno aporta nada que no tengas en esta lista.
    Sin direcciones a propósito: la web es pública. */
-const SUPERS_TOTAL = 28;
 
 /* ==========================================================================
    MODO URGENTE: gastar lo mínimo comiendo bien

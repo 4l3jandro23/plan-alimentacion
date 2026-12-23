@@ -519,3 +519,9 @@ details.ayuda-sec:not([open]) > summary::after, details.hoy-mas:not([open]) > su
 .paso-lista li::before{ background:var(--accent); color:#fff; width:26px; height:26px; margin-top:1px; }
 html.dark .rec-fav{ color:#231a14; }
 html.dark .rec-fav.on{ color:var(--accent); }
+
+/* El botón principal dentro de una tarjeta o un aviso heredaba el fondo claro
+   del secundario y el texto no se leía. */
+.btn-mini.solid, .card .btn-mini.solid, .tip .btn-mini.solid, .warn .btn-mini.solid{ background:var(--cta); color:var(--on-cta); }
+/* Tablas: que la última columna salte de línea en vez de cortarse. */
+th, td, td:last-child{ white-space:normal; }

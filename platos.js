@@ -52,7 +52,7 @@ const PLATOS = {
 'lentejas-estofadas': {
   nombre:'Lentejas estofadas con pimiento y zanahoria',
   icono:'legumbre', tiempo:20, donde:'Cazuela', tupper:'Perfecto — mejor al día siguiente',
-  porQue:'La legumbre que más hierro te aporta y la que más llena por poco dinero. Para tu colesterol es de lo mejor que puedes comer, y es el plato más barato del menú con diferencia.',
+  porQue:'La legumbre que más hierro te aporta y la que más llena por poco dinero. Para el colesterol es de lo mejor que puedes comer, y es el plato más barato del menú con diferencia.',
   ingredientes:[
     {q:'1 bote', item:'lentejas cocidas', nota:'400 g, de bote'},
     {q:'1/2', item:'pimiento rojo o verde'},
@@ -253,7 +253,7 @@ const PLATOS = {
 'salmon-plancha-arroz-brocoli': {
   nombre:'Salmón a la plancha con arroz integral y brócoli',
   icono:'pescado', tiempo:25, donde:'Sartén', tupper:'Muy bueno',
-  porQue:'El método del plato de manual: medio plato de verdura, un cuarto de proteína, un cuarto de hidrato. El arroz integral tiene más fibra que el blanco, que otra vez es lo que le interesa a tu colesterol.',
+  porQue:'El método del plato de manual: medio plato de verdura, un cuarto de proteína, un cuarto de hidrato. El arroz integral tiene más fibra que el blanco, que otra vez es lo que ayuda con el colesterol.',
   ingredientes:[
     {q:'70 g en crudo', item:'arroz integral', nota:'Un vaso pequeño'},
     {q:'1 lomo', item:'salmón'},
@@ -278,7 +278,7 @@ const PLATOS = {
 'salmon-horno-brocoli': {
   nombre:'Salmón al horno con brócoli',
   icono:'pescado', tiempo:20, donde:'Horno', tupper:'Bueno',
-  porQue:'Cena de pescado azul, ligera y con verdura. Buena opción de noche porque no te deja pesado y el omega-3 sigue trabajando para tu colesterol.',
+  porQue:'Cena de pescado azul, ligera y con verdura. Buena opción de noche porque no te deja pesado y el omega-3 sigue ayudando con el colesterol.',
   ingredientes:[
     {q:'1 lomo', item:'salmón'},
     {q:'1/2', item:'brócoli'},
@@ -382,7 +382,7 @@ const PLATOS = {
 'caballa-papillote': {
   nombre:'Caballa al papillote con pimiento y cebolla',
   icono:'pescado', tiempo:25, donde:'Horno', tupper:'Bueno',
-  porQue:'La caballa es de los pescados azules con más omega-3 que existen, y de los más baratos del mostrador. Para tu colesterol es tan buena como el salmón y cuesta la mitad. Deberías comerla más.',
+  porQue:'La caballa es de los pescados azules con más omega-3 que existen, y de los más baratos del mostrador. Para el colesterol es tan buena como el salmón y cuesta la mitad. Deberías comerla más.',
   ingredientes:[
     {q:'2', item:'filetes de caballa'},
     {q:'1/2', item:'pimiento rojo'},
@@ -635,7 +635,7 @@ Object.assign(PLATOS, {
 'pavo-champinones-arroz': {
   nombre:'Pavo con judías verdes salteadas y arroz',
   icono:'ave', tiempo:22, donde:'Sartén', tupper:'Perfecto',
-  porQue:'El pavo es aún más magro que el pollo: es de las carnes con menos grasa que existen, lo cual con tu colesterol viene muy bien. Y las judías verdes ponen volumen, fibra y un punto crujiente sin sumar casi nada.',
+  porQue:'El pavo es aún más magro que el pollo: es de las carnes con menos grasa que existen, lo cual viene muy bien para el corazón. Y las judías verdes ponen volumen, fibra y un punto crujiente sin sumar casi nada.',
   ingredientes:[
     {q:'150 g', item:'filetes de pavo'},
     {q:'70 g en crudo', item:'arroz'},
@@ -745,7 +745,7 @@ Object.assign(PLATOS, {
     {q:'100 ml', item:'leche de coco ligera', nota:'O 2 cucharadas de yogur natural'},
     {q:'1 chorro', item:'aceite de oliva y sal'}
   ],
-  compra:'El curry en polvo está en especias. La leche de coco ligera, en la sección internacional: busca la que pone "light" o "ligera", porque la normal lleva mucha grasa saturada y con tu colesterol no interesa.',
+  compra:'El curry en polvo está en especias. La leche de coco ligera, en la sección internacional: busca la que pone "light" o "ligera", porque la normal lleva mucha grasa saturada y no interesa.',
   pasos:[
     'Cebolla y pimiento en tiras, a la sartén con aceite, 8 minutos.',
     'Añade el pollo en tacos, 5 minutos, hasta que esté blanco por fuera.',
@@ -833,7 +833,7 @@ Object.assign(PLATOS, {
 'solomillo-patata-pimientos': {
   nombre:'Solomillo de cerdo con patata al horno y pimientos',
   icono:'carne', tiempo:35, donde:'Horno y sartén', tupper:'Bueno',
-  porQue:'El solomillo de cerdo es, con diferencia, la parte más magra del cerdo: tiene menos grasa que muchos cortes de ternera. Con tu colesterol es la carne roja que mejor te encaja.',
+  porQue:'El solomillo de cerdo es, con diferencia, la parte más magra del cerdo: tiene menos grasa que muchos cortes de ternera. Es la carne roja que mejor encaja en el plan.',
   ingredientes:[
     {q:'200 g', item:'solomillo de cerdo'},
     {q:'2', item:'patatas'},
@@ -863,7 +863,7 @@ Object.assign(PLATOS, {
 'bistec-ternera-ensalada-patata': {
   nombre:'Bistec de ternera con ensalada de patata',
   icono:'carne', tiempo:30, donde:'Sartén', tupper:'Regular',
-  porQue:'La ternera aporta hierro que se absorbe muy bien, mejor que el de las legumbres. Una vez por semana está bien; más, con tu colesterol, no compensa.',
+  porQue:'La ternera aporta hierro que se absorbe muy bien, mejor que el de las legumbres. Una vez por semana está bien; más, no compensa.',
   ingredientes:[
     {q:'180 g', item:'bistec de ternera'},
     {q:'2', item:'patatas'},
@@ -1176,7 +1176,7 @@ Object.assign(PLATOS, {
 'cafe-yogur-fruta': {
   nombre:'Café con leche y yogur o fruta',
   icono:'media', tiempo:3, donde:'Sin cocinar', tupper:'—',
-  porQue:'La media mañana existe para que no llegues a la comida con hambre acumulada. Es el mismo mecanismo que la merienda: en tu caso, saltarte estas dos es lo que dispara el picoteo de la noche.',
+  porQue:'La media mañana existe para que no llegues a la comida con hambre acumulada. Es el mismo mecanismo que la merienda: saltarte estas dos es lo que suele disparar el picoteo de la noche.',
   ingredientes:[
     {q:'1', item:'café con leche'},
     {q:'1', item:'yogur natural o pieza de fruta'}
@@ -1186,14 +1186,14 @@ Object.assign(PLATOS, {
   trucos:['Ponlo en la mochila la noche antes. La media mañana que no llevas encima es la media mañana que no te tomas.'],
   diaMalo:'Solo el café. Pero intenta que sea con algo.',
   conservar:'—',
-  ojo:'No te la saltes los días de entreno. Es la que evita el atracón de después.',
+  ojo:'No te la saltes los días de entreno. Es la que evita llegar con demasiada hambre a la cena.',
   kcal:180, p:9, c:22, f:6
 },
 
 'yogur-fruta': {
   nombre:'Yogur con fruta',
   icono:'media', tiempo:2, donde:'Sin cocinar', tupper:'—',
-  porQue:'Merienda estándar. Su función no es nutrirte especialmente: es llegar a la cena sin hambre acumulada, que en tu caso marca la diferencia entre cenar bien y picotear hasta la una.',
+  porQue:'Merienda estándar. Su función no es nutrirte especialmente: es llegar a la cena sin hambre acumulada, que marca la diferencia entre cenar tranquilo y seguir picando después.',
   ingredientes:[
     {q:'1', item:'yogur natural'},
     {q:'1', item:'pieza de fruta', nota:'La que tengas: manzana, pera, plátano, naranja o dos mandarinas. Si son fresas o uvas, un puñado grande.'}
@@ -1292,7 +1292,7 @@ Object.assign(PLATOS, {
   ],
   trucos:[
     'Alterna la proteína para no aburrirte: salmón ahumado un jueves, atún al natural otro, dos huevos duros otro. El resto del bowl no cambia.',
-    'Un puñado de garbanzos de bote enjuagados encima suma fibra, que es lo que mejor le va a tu colesterol.'
+    'Un puñado de garbanzos de bote enjuagados encima suma fibra, que es lo que mejor le va al colesterol.'
   ],
   diaMalo:'Quinoa + una lata de atún al natural + un puñado de espinacas, todo al tupper. Dos minutos.',
   conservar:'Móntalo como mucho la noche antes. El salmón ahumado tiene que estar en nevera: fuera de ella, no más de 2 horas.',
@@ -1336,7 +1336,7 @@ Object.assign(PLATOS, {
 'tostada-aguacate-huevo': {
   nombre:'Tostada con aguacate y huevo',
   icono:'desayuno', tiempo:8, donde:'Sartén', tupper:'—', momentos:['desayuno'],
-  porQue:'De los salados, el que más sacia: el huevo pone la proteína y el aguacate las grasas buenas, que además le vienen bien a tu colesterol. Para una mañana sin prisa.',
+  porQue:'De los salados, el que más sacia: el huevo pone la proteína y el aguacate las grasas buenas, que además le vienen bien al colesterol. Para una mañana sin prisa.',
   ingredientes:[
     {q:'1-2 rebanadas', item:'pan integral'},
     {q:'1/3', item:'aguacate'},
@@ -1864,7 +1864,7 @@ Object.assign(PLATOS, {
     {q:'1/2 cucharadita', item:'jengibre rallado'},
     {q:'Un poco', item:'jalapeño picado', nota:'Opcional'},
     {q:'290 g', item:'arroz blanco', nota:'En crudo, unos 2 vasos pequeños'},
-    {q:'1 brik', item:'leche de coco ligera', nota:'Unos 400-475 ml. La ligera: la normal tiene mucha grasa saturada y no le va a tu colesterol'},
+    {q:'1 brik', item:'leche de coco ligera', nota:'Unos 400-475 ml. La ligera: la normal tiene mucha grasa saturada y no le va al colesterol'},
     {q:'1 vaso', item:'agua', nota:'Unos 235 ml'},
     {q:'1 cucharada', item:'azúcar moreno'},
     {q:'35 g', item:'anacardos', nota:'Picados'},

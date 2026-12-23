@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v80';
+const CACHE_VERSION = 'plan-alimentacion-v81';
 const APP_SHELL = [
   './',
   './index.html',
@@ -81,7 +81,7 @@ self.addEventListener('install', event => {
          podía dar el archivo viejo de su propia caché (GitHub la guarda 10 min)
          y la versión nueva se quedaba con el diseño anterior. */
       .then(cache => cache.addAll(APP_SHELL.map(u => new Request(u, { cache:'reload' }))).then(() =>
-        Promise.all(FOTOS.map(f => cache.add(f).catch(() => null)))))
+        Promise.all(FOTOS.map(f => cache.add(new Request(f, { cache:'reload' })).catch(() => null)))))
       /* Sin skipWaiting aquí: la versión nueva espera a que toques "Actualizar"
          o a que abras la app desde cero. Antes se activaba sola y la página se
          recargaba mientras la usabas. No volver a ponerlo. */
@@ -110,44 +110,20 @@ self.addEventListener('fetch', event => {
   // datos nuevos.
   if (new URL(event.request.url).origin !== self.location.origin) return;
 
-  // El documento principal va red-primero: así una actualización se ve al momento,
-  // sin depender de que el navegador detecte y active un service worker nuevo antes.
-  // Cae a caché solo si no hay red (banner de "sin conexión" ya avisa de eso).
-  const isDocument = event.request.mode === 'navigate' || event.request.url.endsWith('/index.html');
-  if (isDocument) {
-    /* Con cobertura mala (súper, sótano) la red puede tardar muchísimo sin
-       llegar a fallar. Si en 4 segundos no ha respondido, se abre la copia
-       guardada y la red sigue actualizando la caché por detrás. */
-    const red = fetch(event.request).then(response => {
+  /* Lo guardado manda, y no se refresca archivo a archivo por detrás: así
+     nunca se mezclan un index nuevo y un rescate.js viejo. Lo nuevo llega
+     entero al subir CACHE_VERSION. */
+  event.respondWith(
+    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
       if (response && response.ok) {
         const clone = response.clone();
-        caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
+        event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone)));
       }
       return response;
-    });
-    const guardada = () => caches.match(event.request, { ignoreSearch:true })
-      .then(r => r || caches.match('./index.html'));
-    event.respondWith(new Promise(resolve => {
-      let hecho = false;
-      const listo = r => { if (!hecho && r) { hecho = true; resolve(r); } };
-      const t = setTimeout(() => guardada().then(listo), 4000);
-      red.then(r => { clearTimeout(t); listo(r); })
-         .catch(() => { clearTimeout(t); guardada().then(r => r ? listo(r) : resolve(Response.error())); });
-    }));
-    event.waitUntil(red.catch(() => null));
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      const network = fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
+    }).catch(err => {
+      /* Sin conexión y con algo raro en la dirección (?utm=…): la app, igual. */
+      if (event.request.mode === 'navigate') return caches.match('./index.html');
+      throw err;
+    }))
   );
 });
