@@ -354,7 +354,7 @@
     border-right:2px solid var(--accent); border-bottom:2px solid var(--accent);
     transform:rotate(45deg) translateY(-2px); transition:transform .24s var(--ease-out);
   }
-  details[open] summary::after{transform:rotate(-135deg) translateY(-2px);}
+  details[open] > summary::after{transform:rotate(-135deg) translateY(-2px);}
   details summary:active{background:var(--accent-soft);}
   details .content{padding:0 16px 18px; font-size:var(--t-base);}
   details .content > *:first-child{margin-top:0;}
@@ -1394,7 +1394,14 @@
       <span><b>No puedo con esto</b><span>Cena resuelta en 3 min</span></span>
     </button>
   </div>
-  <details class="hoy-mas sos-mas"><summary>Otras salidas si hoy no encaja</summary><div class="sos-row">
+
+  <div id="hoyAvisos"></div>
+  <div id="hoyContent"></div>
+  <!-- Un solo sitio para todo lo que cambia el día: antes eran tres bloques
+       sueltos entre el plato de ahora y el menú de hoy. -->
+  <details class="hoy-mas sos-mas"><summary>Cambiar algo de hoy</summary>
+    <div class="hoy-mas-cuerpo" id="hoyCambios"></div>
+    <div class="sos-row">
     <button class="sos-btn ancho" onclick="abrirFuera()">
       <span class="sos-ico" style="background:linear-gradient(135deg,#2f6d8a,#5aa8c9)"><svg class="ic-v"><use href="#i-tienda"/></svg></span>
       <span><b>Voy a comer fuera</b><span>Qué pedir en cada sitio</span></span>
@@ -1411,21 +1418,27 @@
       <span class="sos-ico"><svg class="ic-v"><use href="#i-tupper"/></svg></span>
       <span><b>Domingo de tuppers</b><span>Qué cocinar para la semana, en qué orden y cuánto tardas</span></span>
     </button>
-  </div></details>
-
-  <div id="hoyAvisos"></div>
+  </div>
+  </details>
   <div id="hoyTip"></div>
-  <div id="hoyContent"></div>
+  <div id="hoyExtra"></div>
 </div>
 
 <!-- ==================== MÁS ==================== -->
 <div id="tab-mas" class="tabpanel">
   <h2>Más</h2>
+  <h3 class="mas-h">Tu semana</h3>
   <div class="mas-lista">
-    <button onclick="irA('inicio')"><span><b>Cómo funciona el plan</b><i>El método del plato, hambre real o ansiedad, cocinar para uno</i></span></button>
     <button onclick="irA('progreso')"><span><b>Progreso</b><i>El check-in de la semana y tus referencias</i></span></button>
     <button onclick="abrirDomingo()"><span><b>Domingo de tuppers</b><i>Qué cocinar para la semana, en qué orden y cuánto tardas</i></span></button>
     <button onclick="abrirMenuImagen()"><span><b>Mandar el menú como imagen</b><i>La semana entera, para compartirla o guardarla</i></span></button>
+  </div>
+  <h3 class="mas-h">Para consultar</h3>
+  <div class="mas-lista">
+    <button onclick="irA('inicio')"><span><b>Cómo funciona el plan</b><i>El método del plato, hambre real o ansiedad, cocinar para uno</i></span></button>
+  </div>
+  <h3 class="mas-h">La app</h3>
+  <div class="mas-lista">
     <button onclick="openSettings()"><span><b>Ajustes</b><i>Mi semana, lo que no me gusta, copia de seguridad, móvil y ordenador</i></span></button>
     <button onclick="toggleTheme()"><span><b>Claro u oscuro</b><i>Cambia el aspecto de la app</i></span></button>
     <a href="https://4l3jandro23.github.io/plan-ejercicio/" target="_blank" rel="noopener"><span><b>Abrir Ejercicio</b><i>Tu plan de gimnasio</i></span></a>
@@ -1455,7 +1468,7 @@
   <div class="card">
     <p>Pasa: día largo, llegas a casa sin ganas de nada, no hay nada preparado y bajas a por un bocata o un McDonald's. No es un problema.</p>
     <p><b>El punto que importa no es la comida.</b> Un menú de McDonald's son 700-900 kcal: es una comida normal, no un desastre. Lo siguiente que comas es una comida normal, y ya está.</p>
-    <p>Por eso la pestaña <b>Hoy</b> tiene tres botones arriba del todo, para usarlos justo en ese momento:</p>
+    <p>Por eso la pestaña <b>Hoy</b> tiene «No puedo con esto» arriba, y el resto en «Cambiar algo de hoy»:</p>
     <div class="sos-row" style="margin-top:12px;">
       <button class="sos-btn" onclick="abrirRescate()">
         <span class="sos-ico" style="background:linear-gradient(135deg,#8a5a2f,#c98f5a)"><svg class="ic-v"><use href="#i-agobio"/></svg></span>
@@ -1549,16 +1562,16 @@
 <div id="tab-menu" class="tabpanel">
   <h2>Menú</h2>
   <div id="semanaVisual"></div>
-  <details class="menu-notas"><summary>Cómo leer el menú</summary><div class="card">
-    <p>Todo es intercambiable: si un día no te apetece lo que toca, «Cambiar» en Hoy te da otro plato del mismo menú. Los días de oficina, tupper (se marcan en Ajustes → Mi semana); viernes y sábado noche, cena libre.</p>
-    <div class="tip">Las <b>kcal y macros son una estimación orientativa</b> (no un cálculo clínico exacto) — de media rondan los <b>~1.740 kcal/día</b>. Los días con cena libre o pizza no cuentan esa comida en el total. No son para contar: el plan funciona con el método del plato.</div>
-  </div></details>
   <div class="style-options" id="menuFilter" style="margin-bottom:14px;">
     <button class="style-opt active" data-filter="all" onclick="setMenuFilter('all')">Todo</button>
     <button class="style-opt" data-filter="comida" onclick="setMenuFilter('comida')">Solo comidas</button>
     <button class="style-opt" data-filter="cena" onclick="setMenuFilter('cena')">Solo cenas</button>
   </div>
   <div id="weeksContainer"></div>
+  <details class="menu-notas"><summary>Cómo leer el menú</summary><div class="card">
+    <p>Todo es intercambiable: si un día no te apetece lo que toca, «Cambiar» en Hoy te da otro plato del mismo menú. Los días de oficina, tupper (se marcan en Ajustes → Mi semana); viernes y sábado noche, cena libre.</p>
+    <div class="tip">Las <b>kcal y macros son una estimación orientativa</b> (no un cálculo clínico exacto) — de media rondan los <b>~1.740 kcal/día</b>. Los días con cena libre o pizza no cuentan esa comida en el total. No son para contar: el plan funciona con el método del plato.</div>
+  </div></details>
 </div>
 
 <!-- ==================== RECETAS ==================== -->
@@ -1567,8 +1580,6 @@
   <!-- Dic. 2026 (inspirado en recetarios tipo «caja de recetas»): menos texto
        y los atajos en una sola fila deslizable, para que las fotos de los
        platos se vean nada más entrar. -->
-  <p class="lead rec-lead">Toca un plato para ver cómo se hace.</p>
-
   <div class="buscador">
     <svg class="ic-v"><use href="#i-buscar"/></svg>
     <input type="search" id="recipeSearch" placeholder="Plato o lo que tienes: pollo, huevo…" oninput="renderRecetas()" aria-label="Buscar receta">
@@ -1576,6 +1587,7 @@
 
   <div class="filtros" id="recFiltros"></div>
 
+  <details class="ayuda-sec rec-ideas"><summary>¿No sabes qué hacer?</summary><div class="ayuda-cuerpo">
   <div class="atajos">
     <button class="btn-mini" onclick="sorprendeme()"><svg class="ic-v"><use href="#i-dado"/></svg> Sorpréndeme</button>
     <button class="btn-mini" onclick="abrirNevera()"><svg class="ic-v"><use href="#i-nevera"/></svg> Qué hago con lo que tengo</button>
@@ -1583,11 +1595,13 @@
     <button class="btn-mini" onclick="abrirFrescos()"><svg class="ic-v"><use href="#i-calendario"/></svg> Lo que caduca</button>
     <button class="btn-mini" onclick="abrirCongelador()"><svg class="ic-v"><use href="#i-nevera"/></svg> Congelador</button>
   </div>
+  </div></details>
 
   <div class="rec-grid" id="recGrid"></div>
   <div id="recExtras"></div>
   <p class="vacio" id="recVacio" style="display:none;">Nada coincide con eso. Prueba con otra palabra o quita algún filtro.</p>
 
+  <details class="ayuda-sec rec-tecnicas"><summary>Técnicas y utensilios</summary><div class="ayuda-cuerpo">
   <h2>🔥 Técnicas que valen para todo</h2>
   <p class="lead">Cuatro maneras de cocinar que cubren casi cualquier plato del menú. Si te aprendes estas, ya no necesitas receta: eliges proteína y verdura y aplicas la técnica.</p>
 
@@ -1662,13 +1676,12 @@
     </ul>
     <div class="tip">El gesto que más te va a ahorrar: llegar de comprar y <b>congelar en raciones individuales</b> antes de guardar nada. Cinco minutos ese día, cero comida caducada el resto de la semana.</div>
   </div>
+  </div></details>
 </div>
 
 <!-- ==================== COMPRA ==================== -->
 <div id="tab-compra" class="tabpanel">
   <h2>🛒 Tu lista</h2>
-  <p class="lead">Una sola lista para todo. Se ordena sola por el recorrido del súper — la lees de arriba abajo y no tienes que dar vueltas ni volver atrás.</p>
-
   <div class="compra-cab" id="compraCab"></div>
 
   <div class="add-row">
@@ -1679,6 +1692,7 @@
   </div>
 
   <div id="compraLista"></div>
+  <div class="compra-cab" id="compraPrecio"></div>
 
   <div id="compraBotones" style="display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px;">
     <button class="btn-mini solid" onclick="compartirCompra()"><svg class="ic-v"><use href="#i-compartir"/></svg> Compartir</button>
@@ -1686,13 +1700,11 @@
     <button class="btn-mini" onclick="vaciarCompra()"><svg class="ic-v"><use href="#i-basura"/></svg> Vaciar</button>
   </div>
   <div id="habitualesCompra"></div>
+  <details class="ayuda-sec" id="compraLlenar"><summary>Añadir varias cosas de golpe</summary><div class="ayuda-cuerpo">
+    <div id="atajosCompra"></div>
+  </div></details>
+  <details class="ayuda-sec"><summary>En casa, precios y súpers</summary><div class="ayuda-cuerpo">
   <div id="frescosCompra"></div>
-
-  <h2>➕ Llenar la lista sin pensar</h2>
-  <p class="lead">No hace falta ir plato por plato: cada botón mete un bloque entero de una vez, y luego quitas lo que ya tengas.</p>
-  <div id="atajosCompra"></div>
-
-  <h2 style="margin-top:30px;">Más información</h2>
   <details class="ayuda-sec"><summary>🏠 Dónde comprar</summary><div class="ayuda-cuerpo">
   <p class="lead">Los súper que usas, con su horario y para qué va bien cada uno. En festivo pueden cambiar: míralo antes de ir.</p>
 
@@ -1820,6 +1832,7 @@
     </div>
   </details>
 </div></details>
+  </div></details>
 </div>
 
 <!-- ==================== PROGRESO ==================== -->
@@ -3795,6 +3808,7 @@ function abrirAhora(){
    fichas. Ahora la rejilla sale de PLATOS, así que añadir un plato al menú
    lo añade también aquí sin tocar nada. */
 const REC_FILTROS = [
+  { id:'semana',  label:'Próximos días', ico:'calendario' },
   { id:'todas',   label:'Todas',       ico:'lista' },
   { id:'fav',     label:'Favoritas',   ico:'estrella' },
   { id:'rapido',  label:'12 min o menos', ico:'rayo' },
@@ -3808,7 +3822,7 @@ const REC_FILTROS = [
   { id:'carne',   label:'Carne',       ico:'carne' },
   { id:'huevo',   label:'Huevo',       ico:'huevo' }
 ];
-let recFiltro = 'todas';
+let recFiltro = 'semana';
 
 const K_FAV = 'planAlimentacionFavPlatos';
 function loadFavPlatos(){
@@ -3844,13 +3858,34 @@ function platosExtra(){
 let recExtrasAbierto = false;
 
 const PALABRAS_VACIAS = ['con','y','de','del','la','el','los','las','en','a','al','un','una','o'];
+function recetasDeLaSemana(){
+  const hoy = hoyCero(), tarde = new Date().getHours() >= 16, vistos = {}, l = [];
+  for(let i = 0; i < 7; i++){
+    const f = new Date(hoy); f.setDate(hoy.getDate() + i);
+    if(isVacationOn(f)) continue;
+    const r = getDayForDate(f);
+    ['comida', 'cena'].forEach(m => {
+      if(m === 'comida' && ((i === 0 && tarde) || r.isTeamLunch || r.d.pizza || (isBowlOn(f) && !isWfhOn(f)))) return;
+      if(m === 'cena' && r.d.libre) return;
+      const slug = slugDePlato(r.d[m]);
+      if(!slug || !PLATOS[slug] || vistos[slug]) return;
+      vistos[slug] = true;
+      const dia = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : nombreDiaAli(f.getDay());
+      l.push({ slug: slug, cuando: dia.charAt(0).toUpperCase() + dia.slice(1) + ', ' + m });
+    });
+  }
+  return l;
+}
 function renderRecetas(){
   const grid = document.getElementById('recGrid');
   if(!grid) return;
   const q = normalizeText((document.getElementById('recipeSearch') || {}).value || '');
   const favs = loadFavPlatos();
 
-  const slugs = platosCocinables().filter(k => {
+  /* Al entrar, solo lo que toca los próximos siete días, en orden.
+     Buscar mira siempre en todas. */
+  const semana = recFiltro === 'semana' && !q ? recetasDeLaSemana() : null;
+  const slugs = semana ? semana.map(x => x.slug) : platosCocinables().filter(k => {
     const p = PLATOS[k];
     if(q){
       const texto = normalizeText(p.nombre + ' ' + p.donde + ' ' + p.ingredientes.map(i => i.item).join(' ') + ' ' + (p.trucos || []).join(' '));
@@ -3865,10 +3900,14 @@ function renderRecetas(){
       case 'bocatas':  return !!p.bocata;
       case 'airfryer': return /airfryer/i.test(p.donde) || !!afDe(k);
       case 'sinfuego': return /en frío|sin cocinar|tostadora/i.test(p.donde);
+      case 'semana':
       case 'todas':    return true;
       default:         return p.icono === recFiltro;
     }
   }).sort((a,b) => tiempoDe(a) - tiempoDe(b));
+
+  const cuando = {};
+  (semana || []).forEach(x => { cuando[x.slug] = x.cuando; });
 
   document.getElementById('recVacio').style.display = slugs.length ? 'none' : 'block';
 
@@ -3880,6 +3919,7 @@ function renderRecetas(){
         '<button class="rec-fav' + (fav ? ' on' : '') + '" onclick="toggleFavPlato(\'' + k + '\', event)" aria-label="Favorita">' + ico('estrella') + '</button>' +
       '</div>' +
       '<div class="rec-body">' +
+        (cuando[k] ? '<div class="rec-cuando">' + esc(cuando[k]) + '</div>' : '') +
         '<div class="rec-nombre">' + esc(p.nombre) + '</div>' +
         '<div class="rec-meta">' + ico('reloj') + tiempoDe(k) + ' min · ' + esc(dondeDe(k)) + '</div>' +
         (p.etiqueta || p.icono === 'capricho' ? '<div class="rec-meta">' + esc(p.etiqueta || 'Viernes noche') + '</div>' : '') +
@@ -3895,7 +3935,7 @@ function renderRecetas(){
       const texto = normalizeText(p.nombre + ' ' + p.donde + ' ' + p.ingredientes.map(i => i.item).join(' '));
       return q.split(/[\s,]+/).filter(t => t && PALABRAS_VACIAS.indexOf(t) === -1).every(t => texto.includes(t));
     }).sort((a, b) => PLATOS[a].nombre.localeCompare(PLATOS[b].nombre, 'es'));
-    ex.innerHTML = extras.length
+    ex.innerHTML = extras.length && !semana
       ? '<details class="rec-extras"' + (recExtrasAbierto || q ? ' open' : '') + ' ontoggle="recExtrasAbierto = this.open">' +
           '<summary><b>Extras del libro de airfryer</b><span>Por si un día te apetecen. No entran en el menú y no te los recuerda nada.</span></summary>' +
           '<div class="rec-grid">' + extras.map(tarjeta).join('') + '</div></details>'
@@ -4145,29 +4185,37 @@ function renderCompra(){
   const pend = lista.filter(i => !i.done).length;
   const hechos = lista.length - pend;
 
+  const botones = document.getElementById('compraBotones');
+  if(botones) botones.style.display = lista.length ? 'flex' : 'none';
+  /* El precio, al final: arriba retrasaba el primer producto. */
+  const precio = document.getElementById('compraPrecio');
+  if(precio) precio.innerHTML = lista.length ? precioCompraHTML(lista) : '';
   const vista = vistaCompra();
   if(cab){
+    cab.style.display = lista.length || enSuper ? '' : 'none';
     const pct = lista.length ? Math.round(hechos / lista.length * 100) : 0;
     cab.innerHTML = lista.length
       ? '<div class="cab-nums"><div><b>' + pend + '</b><span>por coger' + (hechos ? ' · ' + hechos + ' ya en el carro' : '') + '</span></div>' +
         '<div style="text-align:right;"><b style="color:var(--muted); font-size:var(--t-md);">' + lista.length + '</b><span>en total</span></div></div>' +
         (pend ? '' : '<div class="compra-lista-ya">' + escenaHTML('carro') + '<b>Todo cogido</b><span>Ya puedes ir a la caja.</span></div>') +
-        precioCompraHTML(lista) +
+        (enSuper
+          ? '<div class="super-barra"><i style="width:' + pct + '%"></i></div>' +
+            '<button class="super-btn fin" onclick="terminarSuper()">' + (pend ? 'Salir del modo súper' : 'Todo cogido · terminar') + '</button>'
+          : (pend ? '<button class="super-btn" onclick="modoSuper(true)">' + ico('carrito') + 'Estoy en el súper</button>' : '')) +
         '<div class="compra-vista">' +
           '<button class="style-opt' + (vista === 'pasillo' ? ' active' : '') + '" onclick="setVistaCompra(\'pasillo\')">Por pasillo</button>' +
           '<button class="style-opt' + (vista === 'super' ? ' active' : '') + '" onclick="setVistaCompra(\'super\')">Por súper</button>' +
           (vista === 'super' ? '<button class="btn-mini" onclick="abrirMisSupers()">' + ico('tienda') + ' Tus súpers</button>' : '') +
-        '</div>' +
-        (enSuper
-          ? '<div class="super-barra"><i style="width:' + pct + '%"></i></div>' +
-            '<button class="super-btn fin" onclick="terminarSuper()">' + (pend ? 'Salir del modo súper' : 'Todo cogido · terminar') + '</button>'
-          : (pend ? '<button class="super-btn" onclick="modoSuper(true)">' + ico('carrito') + 'Estoy en el súper</button>' : ''))
-      : '<div class="cab-nums"><div><b>0</b><span>La lista está vacía</span></div></div>' +
-        (enSuper ? '<button class="super-btn fin" onclick="modoSuper(false)">Salir del modo súper</button>' : '');
+        '</div>'
+      : (enSuper ? '<button class="super-btn fin" onclick="modoSuper(false)">Salir del modo súper</button>' : '');
   }
 
   if(!lista.length){
-    cont.innerHTML = '<div class="card"><p style="margin:0;">Está vacía. Para llenarla: el botón «Añadir a la lista» de cualquier ficha de plato, los atajos de aquí abajo, o escribiendo arriba a mano.</p></div>';
+    const fr = frescoDeSemana();
+    cont.innerHTML = '<div class="card compra-vacia">' + (fr.items.length
+      ? '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene.' : ' para lo que queda de semana.') + ' Luego quitas lo que ya tengas.</p>' +
+        '<button class="super-btn" onclick="addFrescoSemana()">' + ico('carrito') + 'Añadir lo de mi menú</button>'
+      : '<b>La lista está vacía</b><p>Escribe arriba lo que necesites, o abre «Añadir varias cosas de golpe».</p>') + '</div>';
     return;
   }
 
@@ -4523,17 +4571,21 @@ function renderWeeks(){
   const hoy = new Date();
   const semanaHoy = indiceCiclo(hoy) + 1;
   const diaHoy = (hoy.getDay() + 6) % 7;
-  let html = '';
+  /* Esta semana, abierta y primero. Las otras tres, recogidas debajo. */
+  let html = '', otras = '';
   weeksData.forEach(w=>{
+    let bloque = '';
     const esSemanaActual = w.n === semanaHoy;
-    html += '<details class="week"'+(esSemanaActual?' open':'')+'>';
-    html += '<summary><span>Semana '+w.n+(esSemanaActual?' <span class="hoy-tag">esta semana</span>':'')
+    bloque += '<details class="week"'+(esSemanaActual?' open':'')+'>';
+    bloque += '<summary><span>Semana '+w.n+(esSemanaActual?' <span class="hoy-tag">esta semana</span>':'')
           + '<span class="week-avg">media ~'+w.avg+' kcal/día</span></span></summary>';
-    html += '<div class="weekdays">';
-    w.days.forEach((d,i)=>{ html += diaMenuPlegado(d, menuFilterMode, esSemanaActual && i === diaHoy); });
-    html += '</div></details>';
+    bloque += '<div class="weekdays">';
+    w.days.forEach((d,i)=>{ bloque += diaMenuPlegado(d, menuFilterMode, esSemanaActual && i === diaHoy); });
+    bloque += '</div></details>';
+    if(esSemanaActual) html = bloque; else otras += bloque;
   });
-  container.innerHTML = html;
+  const abiertas = container.querySelector('.otras-semanas[open]');
+  container.innerHTML = html + '<details class="ayuda-sec otras-semanas"' + (abiertas ? ' open' : '') + '><summary>Las otras tres semanas</summary><div class="ayuda-cuerpo">' + otras + '</div></details>';
 }
 
 /* ==================== LA SEMANA, EN DIBUJOS ====================
@@ -6738,6 +6790,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-24b', t:'<b>Más ordenada:</b> Compra se llena con un botón, Recetas empieza por lo que toca estos días y en Hoy todos los cambios están en «Cambiar algo de hoy».' },
     { id:'2026-12-24', t:'<b>Cocinar con dibujos:</b> en el paso a paso, cada gesto se ve en movimiento, y al acabar tu plato se monta solo.' },
     { id:'2026-12-23e', t:'<b>Nuevo aspecto:</b> la app pasa a verde y se mueve con más suavidad al cambiar de pestaña, abrir platos y tachar la compra.' },
     { id:'2026-12-23d', t:'<b>Bocatas fáciles:</b> en Recetas hay un botón nuevo, «Bocatas», con cinco para hacer en unos minutos. También salen al cambiar un desayuno.' },
@@ -6919,13 +6972,15 @@ function renderHoy(){
   const enPausa = isVacationToday();
   let tipHtml = '';
   let contentHtml = '';
+  let cambiosHtml = '';
+  let extraHtml = '';
 
   if(enPausa){
     tipHtml = '<div class="tip">El plan está en pausa. Come lo que te apetezca y donde te apetezca — esto sigue aquí cuando vuelvas, igual que lo dejaste.</div>';
     contentHtml = dayCardHtml(d, 'all', true);
   } else {
-    /* Cambiar va arriba: medido, quedaba a 1.500 px, debajo del día entero. */
-    tipHtml += cambiarHoyHTML(d, isTeamLunch, now) + usaPrimeroHTML() + congeladorHoyHTML(d, now);
+    cambiosHtml += cambiarHoyHTML(d, isTeamLunch, now);
+    tipHtml += usaPrimeroHTML() + congeladorHoyHTML(d, now);
     if(esFestivo(now)){
       const k = (now.getMonth() + 1) + '-' + now.getDate();
       const grande = { '12-25':'Feliz Navidad', '12-26':'Feliz Sant Esteve', '1-1':'Feliz año', '1-6':'Feliz día de Reyes' }[k];
@@ -6941,7 +6996,7 @@ function renderHoy(){
       /* El día suelto de teletrabajo se sabe por la mañana, no tres semanas
          antes: por eso se marca aquí y no en los ajustes. Y el tupper olvidado,
          también: al lado del trabajo hay dónde comprar algo que sea el plan. */
-      tipHtml += '<div class="tip tip-mini"><span>' + (now.getHours() < 16 ? '¿Hoy es distinto?' : '¿Hoy has trabajado en casa?') + '</span>' +
+      cambiosHtml += '<div class="tip tip-mini"><span>' + (now.getHours() < 16 ? '¿Hoy es distinto?' : '¿Hoy has trabajado en casa?') + '</span>' +
         '<button class="btn-mini" onclick="toggleWfhHoy()">' + ico('casa') + ' En casa</button>' +
         (!isTeamLunch && now.getHours() < 16 ? '<button class="btn-mini" onclick="abrirSinTupper()">' + ico('tienda') + ' Sin tupper</button>' : '') + '</div>';
     }
@@ -6953,8 +7008,8 @@ function renderHoy(){
     /* Aquí iba "Método del plato en la comida…" todos los días igual: ya está
        en Inicio y en cada ficha, y en Hoy solo empujaba lo de hoy hacia abajo. */
     const masHoy = tupperesSemanaHTML() + consejoDelDiaHTML() + resumenSemanaAliHTML();
-    contentHtml = dayCardHtml(d, 'all', true) +
-      (masHoy ? '<details class="hoy-mas"><summary>Más cosas de hoy</summary><div class="hoy-mas-cuerpo">' + masHoy + '</div></details>' : '');
+    contentHtml = dayCardHtml(d, 'all', true);
+    extraHtml = (masHoy ? '<details class="hoy-mas"><summary>Más cosas de hoy</summary><div class="hoy-mas-cuerpo">' + masHoy + '</div></details>' : '');
   }
 
   tipHtml += renderTomorrowCard() + hambreNocheHTML();
@@ -6962,6 +7017,8 @@ function renderHoy(){
   document.getElementById('hoyTip').innerHTML = tipHtml;
   pintarSemanaVisual();
   document.getElementById('hoyContent').innerHTML = contentHtml;
+  document.getElementById('hoyCambios').innerHTML = cambiosHtml;
+  document.getElementById('hoyExtra').innerHTML = extraHtml;
   renderAvisosHoy();
 }
 
