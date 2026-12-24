@@ -614,3 +614,22 @@ main{ overflow-x:clip; }
 .compra-lista-ya .escena{ max-width:210px; margin-bottom:6px; }
 .compra-lista-ya b{ display:block; font-size:var(--t-lg); font-weight:600; }
 .compra-lista-ya span{ font-size:var(--t-sm); color:var(--muted); }
+
+/* ===== Orden, 24 dic. 2026: cada pestaña empieza por lo que se usa ===== */
+html:not([data-tab="mas"]) #creditosFotos{ display:none; }
+.mas-h{ font-size:var(--t-sm); font-weight:600; color:var(--muted); margin:20px 4px 8px; }
+.rec-cuando{ font-size:var(--t-xs); font-weight:600; color:var(--accent); margin-bottom:2px; }
+.rec-ideas .atajos{ flex-wrap:wrap; overflow:visible; margin:0; padding:0; }
+.rec-ideas{ margin:0 0 14px; }
+.rec-tecnicas{ margin-top:18px; }
+.compra-vacia b{ display:block; font-size:var(--t-lg); font-weight:600; }
+.compra-vacia p{ margin:4px 0 14px; color:var(--muted); }
+.compra-vacia p:last-child{ margin-bottom:0; }
+#habitualesCompra:not(:empty){ margin-bottom:14px; }
+#tab-compra > .ayuda-sec:first-of-type{ margin-top:14px; }
+#hoyCambios:empty{ display:none; }
+#hoyTip{ margin-top:12px; }
+.otras-semanas{ margin:14px 0 10px; }
+#compraPrecio:empty{ display:none; }
+#compraPrecio .cab-precio{ margin-top:0; }
+#compraPrecio{ margin-top:12px; }
