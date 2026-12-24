@@ -3560,7 +3560,9 @@ function volverSheet(){
   if(sheetPila.length < 2){ cerrarSheet(); return; }
   sheetPila.pop();
   const s = sheetPila.pop();
-  abrirSheet(s.tipo, s.titulo, s.sub, s.cuerpo);
+  abrirSheet(s.tipo, s.titulo, s.sub, s.cuerpo, true);
+  /* Las hojas que se rellenan después de abrirse, otra vez rellenas. */
+  pintarNevera(); pintarDineroB(); pintarPlanBCompra();
 }
 
 const TIPO_RESCATE = { ico:'agobio', label:'Sin cocinar' };
@@ -4234,7 +4236,7 @@ function renderAtajos(){
     {
       accion:'abrirPlanB()', ico:'carrito', grad:'ensalada',
       titulo:'Plan B: gastar poco',
-      desc:'Menú y compra por unos 10 o 20 €.'
+      desc:'Di cuánto tienes y te digo qué comer y qué comprar.'
     },
     {
       accion:'addRescate()', ico:'rayo', grad:'capricho',
@@ -6780,6 +6782,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return novedadesFechadas()[0].id; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-24d', t:'<b>¿Cuánto tienes?</b> En Hoy, en «Plan B»: escribes una cantidad y sale para cuántos días llega, qué comer y qué comprar. Si algo ya lo tienes, se descuenta.' },
     { id:'2026-12-24c', t:'<b>Plan B: gastar poco.</b> En Hoy: eliges unos 10 o 20 € y cambian el menú y la compra de esos días. Se quita cuando quieras.' },
     { id:'2026-12-24c', t:'<b>Menú revisado:</b> mejor repartido, tiempos y totales corregidos, y desde Menú puedes cambiar cualquier día que quede de esta semana.' },
     { id:'2026-12-24c', t:'<b>Recetas de 2 € o menos:</b> un filtro nuevo en Recetas, con nueve platos sencillos.' },
