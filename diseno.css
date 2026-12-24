@@ -648,3 +648,7 @@ html:not([data-tab="mas"]) #creditosFotos{ display:none; }
 .planb-dia > span{ flex:1; min-width:0; }
 .planb-plato{ display:block; width:100%; text-align:left; background:none; border:0; padding:4px 0; min-height:32px; font:inherit; font-size:var(--t-sm); color:inherit; cursor:pointer; }
 .dm-cambiar{ display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 14px; }
+
+/* ===== Fluidez (dic. 2026) =====
+   Tocar dos veces seguidas no espera por si era un zoom. */
+button, a, summary, label, [onclick]{ touch-action:manipulation; }
