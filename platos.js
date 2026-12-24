@@ -166,7 +166,7 @@ const PLATOS = {
 
 'salmon-airfryer-esparragos': {
   nombre:'Salmón al airfryer con espárragos y patata',
-  icono:'pescado', tiempo:12, donde:'Airfryer', tupper:'Bueno — cómelo en 2 días',
+  icono:'pescado', tiempo:20, donde:'Airfryer', tupper:'Bueno — cómelo en 2 días',
   porQue:'El salmón es pescado azul: sus grasas omega-3 son de las pocas cosas que la evidencia respalda de verdad para mejorar el perfil de colesterol. Deberías comer pescado azul dos o tres veces por semana, y este es el más fácil de todos.',
   ingredientes:[
     {q:'1 lomo', item:'salmón fresco', nota:'150-180 g, con piel o sin ella, da igual'},
@@ -198,7 +198,7 @@ const PLATOS = {
 
 'salmon-horno-esparragos-patata': {
   nombre:'Salmón al horno con espárragos y patata',
-  icono:'pescado', tiempo:30, donde:'Horno', tupper:'Bueno',
+  icono:'pescado', tiempo:35, donde:'Horno', tupper:'Bueno',
   porQue:'Mismo salmón, pero con patata: es la versión completa del método del plato — proteína, verdura e hidrato en la misma bandeja. Y como va todo al horno, el tiempo es de espera, no de trabajo.',
   ingredientes:[
     {q:'1 lomo', item:'salmón fresco', nota:'150-180 g'},
@@ -225,7 +225,7 @@ const PLATOS = {
 
 'salmon-airfryer-limon-patata': {
   nombre:'Salmón al airfryer con limón y ensalada de patata',
-  icono:'pescado', tiempo:20, donde:'Airfryer', tupper:'Bueno — la ensalada de patata aguanta bien',
+  icono:'pescado', tiempo:30, donde:'Airfryer', tupper:'Bueno — la ensalada de patata aguanta bien',
   porQue:'La ensalada de patata fría tiene una ventaja que casi nadie conoce: al enfriarse, parte de su almidón se convierte en almidón resistente, que se comporta como fibra. Sube menos el azúcar y alimenta a tu flora intestinal.',
   ingredientes:[
     {q:'1 lomo', item:'salmón fresco'},
@@ -237,10 +237,10 @@ const PLATOS = {
   ],
   compra:'Nada especial.',
   pasos:[
-    'Cuece las patatas enteras con piel en agua con sal, 20-25 minutos. Están listas cuando entra un cuchillo sin resistencia.',
+    'Cuece las patatas enteras con piel en agua con sal, 20-25 minutos. Si le pones huevo, cuécelo en la misma olla los 10 primeros minutos. Están listas cuando entra un cuchillo sin resistencia.',
     'Mientras, salpimienta el salmón, riégalo con limón y ponlo en el airfryer: 9-10 minutos a 180°C.',
     'Escurre las patatas, deja que templen, pélalas (la piel sale sola) y córtalas en dados.',
-    'Mezcla la patata con la cebolleta picada, aceite, vinagre y sal.',
+    'Mezcla la patata con la cebolleta picada, el huevo si lo llevas, aceite, vinagre y sal.',
     'Sirve el salmón al lado.'
   ],
   trucos:['Cuece el doble de patata y guarda la mitad: te sirve para otra ensalada en dos días sin volver a cocer nada.'],
@@ -475,7 +475,7 @@ Object.assign(PLATOS, {
     {q:'1/2', item:'pepino', nota:'O una zanahoria rallada, lo que tengas'},
     {q:'1 diente', item:'ajo'},
     {q:'1', item:'limón'},
-    {q:'1 chorro', item:'aceite de oliva y sal'}
+    {q:'1 chorro', item:'aceite de oliva, vinagre, sal y perejil'}
   ],
   compra:'Pide en la pescadería "calamar limpio" y te lo dan listo. También lo hay congelado en anillas, que va perfecto y es más barato.',
   pasos:[
@@ -494,8 +494,9 @@ Object.assign(PLATOS, {
 },
 
 'calamar-encebollado-patata': {
+  raciones:2,
   nombre:'Calamar encebollado con patata',
-  icono:'marisco', tiempo:40, donde:'Cazuela', tupper:'Muy bueno — mejor al día siguiente',
+  icono:'marisco', tiempo:45, donde:'Cazuela', tupper:'Muy bueno — mejor al día siguiente',
   porQue:'Este es el otro extremo del calamar: cocción larga y suave hasta que queda tierno. Es un plato de domingo, para hacer con calma, y de los que mejor saben recalentados.',
   ingredientes:[
     {q:'400 g', item:'calamar limpio'},
@@ -526,7 +527,7 @@ Object.assign(PLATOS, {
 
 'pulpo-gallega-patata': {
   nombre:'Pulpo a la gallega con patata y pimentón',
-  icono:'marisco', tiempo:15, donde:'Cazuela', tupper:'Bueno',
+  icono:'marisco', tiempo:30, donde:'Cazuela', tupper:'Bueno',
   porQue:'Proteína altísima, grasa casi cero. Y es un plato que impresiona muchísimo para lo poco que cuesta hacerlo, si compras el pulpo ya cocido.',
   ingredientes:[
     {q:'300 g', item:'pulpo cocido', nota:'Ya cocido, en bandeja o al vacío'},
@@ -551,7 +552,7 @@ Object.assign(PLATOS, {
 
 'calamares-pulpo-gallega': {
   nombre:'Calamares y pulpo a la gallega con patata',
-  icono:'marisco', tiempo:20, donde:'Sartén y cazuela', tupper:'Regular',
+  icono:'marisco', tiempo:30, donde:'Sartén y cazuela', tupper:'Regular',
   porQue:'La versión de fin de semana del anterior: dos proteínas del mar en el mismo plato, muchísima proteína y poquísima grasa.',
   ingredientes:[
     {q:'200 g', item:'pulpo cocido'},
@@ -721,6 +722,7 @@ Object.assign(PLATOS, {
   ],
   compra:'Los palos de brocheta están en la sección de menaje o al lado del papel de aluminio. Si son de madera, mójalos 10 minutos antes.',
   pasos:[
+    'Si los palos son de madera, déjalos en agua mientras preparas lo demás.',
     'Corta el pavo, el pimiento y la cebolla en trozos parecidos, del tamaño de un bocado.',
     'Mézclalo en un bol con aceite, sal, pimentón y ajo en polvo. Déjalo 10 minutos si puedes.',
     'Monta las brochetas alternando: pavo, pimiento, cebolla, pavo...',
@@ -763,7 +765,7 @@ Object.assign(PLATOS, {
 
 'arroz-pollo-familia': {
   nombre:'Arroz con pollo, pimiento y cebolla',
-  icono:'ave', tiempo:40, donde:'Cazuela', tupper:'Bueno',
+  icono:'ave', tiempo:50, donde:'Cazuela', tupper:'Bueno',
   porQue:'El plato de domingo en familia. Es un arroz de toda la vida, escala fácil para varios y no requiere ninguna técnica complicada.',
   ingredientes:[
     {q:'80 g por persona', item:'arroz redondo'},
@@ -796,6 +798,7 @@ Object.assign(PLATOS, {
 },
 
 'muslitos-horno-patata': {
+  raciones:2,
   nombre:'Muslitos de pollo al horno con patata',
   icono:'ave', tiempo:50, donde:'Horno', tupper:'Muy bueno',
   porQue:'Plato de domingo que se hace solo: lo metes al horno y te olvidas 45 minutos. El muslo tiene algo más de grasa que la pechuga, pero también mucho más sabor, y es bastante más barato.',
@@ -832,7 +835,7 @@ Object.assign(PLATOS, {
 
 'solomillo-patata-pimientos': {
   nombre:'Solomillo de cerdo con patata al horno y pimientos',
-  icono:'carne', tiempo:35, donde:'Horno y sartén', tupper:'Bueno',
+  icono:'carne', tiempo:45, donde:'Horno y sartén', tupper:'Bueno',
   porQue:'El solomillo de cerdo es, con diferencia, la parte más magra del cerdo: tiene menos grasa que muchos cortes de ternera. Es la carne roja que mejor encaja en el plan.',
   ingredientes:[
     {q:'200 g', item:'solomillo de cerdo'},
@@ -873,7 +876,7 @@ Object.assign(PLATOS, {
   ],
   compra:'Para plancha pide "filete de ternera" o "babilla". No hace falta que sea la pieza más cara, al contrario.',
   pasos:[
-    'Cuece las patatas enteras con piel, 20-25 minutos.',
+    'Cuece las patatas enteras con piel, 20-25 minutos. Si le pones huevo, cuécelo en la misma olla los 10 primeros minutos.',
     'Saca la carne de la nevera 20 minutos antes. Es lo que más influye en cómo queda.',
     'Pela y corta las patatas en dados. Mezcla con cebolleta picada, aceite, vinagre y sal.',
     'Sartén muy caliente, casi sin aceite. Sala la carne justo antes.',
@@ -889,7 +892,7 @@ Object.assign(PLATOS, {
 
 'ternera-plancha-champinones-patata': {
   nombre:'Ternera a la plancha con espárragos trigueros y patata',
-  icono:'carne', tiempo:30, donde:'Sartén', tupper:'Regular',
+  icono:'carne', tiempo:40, donde:'Sartén', tupper:'Regular',
   porQue:'Los espárragos trigueros a la plancha aportan mucho sabor sin sumar casi nada, y hacen que un plato de carne parezca mucho más completo.',
   ingredientes:[
     {q:'180 g', item:'filete de ternera'},
@@ -953,7 +956,7 @@ Object.assign(PLATOS, {
     {q:'2 puñados', item:'lechuga o mezcla de hojas', nota:'Iceberg, romana o una bolsa de mezclum, la que haya. Una bolsa da para 2-3 cenas.'},
     {q:'1', item:'tomate'},
     {q:'1/2', item:'pepino', nota:'O una zanahoria rallada, lo que tengas'},
-    {q:'Al gusto', item:'aceite de oliva y sal'}
+    {q:'Al gusto', item:'aceite de oliva, vinagre y sal'}
   ],
   compra:'Espinacas frescas en bolsa o congeladas, las dos van bien.',
   pasos:[
@@ -1005,7 +1008,7 @@ Object.assign(PLATOS, {
     {q:'2', item:'tomates'},
     {q:'2 puñados', item:'espinacas'},
     {q:'1 chorro', item:'vinagre', nota:'Para el agua'},
-    {q:'Al gusto', item:'aceite de oliva y sal'}
+    {q:'Al gusto', item:'aceite de oliva, sal y ajo'}
   ],
   compra:'Los huevos, cuanto más frescos mejor escalfan. Mira la fecha.',
   pasos:[
@@ -1659,6 +1662,7 @@ Object.assign(PLATOS, {
 },
 
 'tortilla-patata': {
+  raciones:6,
   nombre:'Tortilla de patata con cebolla',
   icono:'huevo', tiempo:60, donde:'Sartén', tupper:'Muy bueno — fría está igual de rica', verduraAparte:true,
   porQue:'La de toda la vida, hecha para que guste a casi todo el mundo: con cebolla pochada despacio, que la hace más dulce, y jugosa por dentro pero cuajada, que es el punto que menos gente rechaza. Un plato de huevo, patata y aceite de oliva: la verdura, al lado.',
@@ -1791,6 +1795,7 @@ Object.assign(PLATOS, {
 },
 
 'humus-hortalizas': {
+  raciones:4,
   nombre:'Humus de pimiento asado',
   icono:'media', tiempo:30, donde:'Airfryer y batidora', tupper:'Perfecto', extra:true,
   porQue:'Humus con pimiento asado dentro, más suave y con más sabor que el de bote. Para picar con palitos de zanahoria o pepino, o como merienda con pan de pita. Sale para 4 días.',
@@ -1821,6 +1826,7 @@ Object.assign(PLATOS, {
 },
 
 'apionabo-arce': {
+  raciones:2,
   nombre:'Apionabo caramelizado con arce',
   icono:'ensalada', tiempo:25, donde:'Airfryer', tupper:'Bueno', extra:true,
   porQue:'Una guarnición dulce y tostada, distinta a todo lo demás. El apionabo es la raíz del apio: sabe suave, a medio camino entre patata y apio. Va muy bien al lado de pollo o de cerdo.',
@@ -1885,6 +1891,7 @@ Object.assign(PLATOS, {
 Object.assign(PLATOS, {
 
 'garbanzos-fritos-picantes': {
+  raciones:4,
   nombre:'Garbanzos crujientes picantes',
   icono:'media', tiempo:15, donde:'Airfryer', tupper:'Bueno — en bote cerrado, fuera de la nevera', libro:true,
   porQue:'Para cuando te apetece picar algo salado y crujiente: hacen el mismo papel que una bolsa de patatas, pero son legumbre, con fibra y proteína. Un bote da para cuatro ratos de picoteo.',
@@ -1914,6 +1921,7 @@ Object.assign(PLATOS, {
 },
 
 'chili-chipotle-cheddar': {
+  raciones:4,
   nombre:'Chili de alubias con cheddar y totopos',
   icono:'capricho', tiempo:45, donde:'Airfryer', tupper:'Perfecto — y congela de maravilla', extra:true,
   porQue:'Chili de sofá y peli: alubias, lentejas y verdura en salsa de tomate picantita, con queso fundido por encima y totopos para mojar. Parece de capricho y por dentro es legumbre y verdura. Sale para cuatro: uno hoy y tres al congelador.',
@@ -1988,6 +1996,7 @@ Object.assign(PLATOS, {
 },
 
 'pure-patata-chucrut': {
+  raciones:2,
   nombre:'Puré de patata gratinado con chucrut',
   icono:'ensalada', tiempo:40, donde:'Cazo y airfryer', tupper:'Bueno', extra:true,
   porQue:'Puré de patata con cebolla dorada y chucrut (col fermentada, ácida y suave), gratinado por arriba. Un plato de abuela irlandesa, reconfortante. La foto de esta página salía borrosa, así que los pasos son míos con la misma idea.',
@@ -2017,6 +2026,7 @@ Object.assign(PLATOS, {
 },
 
 'salsa-elote-chips': {
+  raciones:4,
   nombre:'Salsa de maíz gratinada con chips de tortilla',
   icono:'capricho', tiempo:40, donde:'Airfryer', tupper:'—', extra:true, etiqueta:'Para compartir',
   porQue:'Maíz asado con jalapeño, lima y queso, en una salsa cremosa gratinada, para mojar con chips de tortilla hechos por ti. Es de las de poner en el centro de la mesa cuando viene alguien.',
@@ -2079,6 +2089,7 @@ Object.assign(PLATOS, {
 },
 
 'sopa-tomate-pimiento': {
+  raciones:4,
   nombre:'Sopa de tomate y pimiento asados',
   icono:'ensalada', tiempo:40, donde:'Airfryer y batidora', tupper:'Perfecto — y congela bien', extra:true,
   porQue:'El tomate y el pimiento asados se vuelven dulces y ahumados, y triturados dan una sopa con mucho más sabor que la de brik. De primero o de cena con un huevo o una tostada al lado. Salen cuatro cuencos.',
@@ -2114,6 +2125,7 @@ Object.assign(PLATOS, {
 },
 
 'latkes-manzana': {
+  raciones:2,
   nombre:'Latkes crujientes con nata agria y manzana',
   icono:'capricho', tiempo:50, donde:'Airfryer y cazo', tupper:'—', extra:true, etiqueta:'Desayuno de domingo',
   porQue:'Tortitas de patata rallada muy crujientes por fuera y tiernas por dentro, con nata agria y manzana caliente con canela. Un brunch de domingo. La página salía girada: las cantidades son las del libro y los pasos, míos con la misma idea.',
@@ -2383,7 +2395,7 @@ const AIRFRYER = {
     nota:'Media hora en vez de cincuenta minutos de horno, con la piel crujiente. Si no cabe todo sin amontonar, hazlo en dos tandas.'
   },
   'solomillo-patata-pimientos': {
-    tiempo:30,
+    tiempo:35,
     pasos:[
       'La patata en dados y el pimiento en tiras, con aceite y sal, a la cesta: 12 minutos a 200°C.',
       'Mientras, salpimienta el solomillo entero con un poco de romero.',

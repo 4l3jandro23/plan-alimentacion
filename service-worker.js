@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v88';
+const CACHE_VERSION = 'plan-alimentacion-v89';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './menu.js',
   './platos.js',
   './rescate.js',
+  './planb.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -633,3 +633,18 @@ html:not([data-tab="mas"]) #creditosFotos{ display:none; }
 #compraPrecio:empty{ display:none; }
 #compraPrecio .cab-precio{ margin-top:0; }
 #compraPrecio{ margin-top:12px; }
+
+/* ===== Plan B: comer bien por poco ===== */
+#tab-hoy .sos-row.sos-una .planb-btn{ background:var(--p2); color:var(--p2i); margin-top:8px; }
+.planb-linea{ width:100%; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.planb-linea.hecho .marca .ic-v{ opacity:1; }
+.planb-p{ flex-shrink:0; font-size:var(--t-sm); color:var(--muted); font-variant-numeric:tabular-nums; }
+.planb-total{ display:flex; align-items:baseline; gap:8px; margin:0 2px 10px; }
+.planb-total b{ font-size:var(--t-xl, 1.7rem); font-weight:600; font-variant-numeric:tabular-nums; }
+.planb-total span{ color:var(--muted); font-size:var(--t-sm); }
+.planb-nota{ font-size:var(--t-sm); color:var(--muted); line-height:1.5; margin:12px 2px 16px; }
+.planb-dia{ display:flex; gap:12px; padding:10px 2px; border-bottom:1px solid var(--border); }
+.planb-dia > b{ width:92px; flex-shrink:0; font-weight:600; font-size:var(--t-sm); padding-top:4px; }
+.planb-dia > span{ flex:1; min-width:0; }
+.planb-plato{ display:block; width:100%; text-align:left; background:none; border:0; padding:4px 0; min-height:32px; font:inherit; font-size:var(--t-sm); color:inherit; cursor:pointer; }
+.dm-cambiar{ display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 14px; }

@@ -1393,6 +1393,7 @@
       <span class="sos-ico" style="background:linear-gradient(135deg,#8a5a2f,#c98f5a)"><svg class="ic-v"><use href="#i-agobio"/></svg></span>
       <span><b>No puedo con esto</b><span>Cena resuelta en 3 min</span></span>
     </button>
+    <div id="hoyPlanB"></div>
   </div>
 
   <div id="hoyAvisos"></div>
@@ -1409,10 +1410,6 @@
     <button class="sos-btn ancho" onclick="abrirAntojos()">
       <span class="sos-ico" style="background:linear-gradient(135deg,#a05a7a,#d48db2)"><svg class="ic-v"><use href="#i-antojo"/></svg></span>
       <span><b>Me apetece algo concreto</b><span>Bocata, hamburguesa, pizza, dulce… la versión que puedes hacer en casa ahora mismo</span></span>
-    </button>
-    <button class="sos-btn ancho" onclick="abrirMinimo()">
-      <span class="sos-ico" style="background:linear-gradient(135deg,#2f7a5f,#57a686)"><svg class="ic-v"><use href="#i-carrito"/></svg></span>
-      <span><b>Gastar lo mínimo</b><span>Para la semana que toca apretar: comer bien con unos 20 € de compra</span></span>
     </button>
     <button class="sos-btn ancho" onclick="abrirDomingo()">
       <span class="sos-ico"><svg class="ic-v"><use href="#i-tupper"/></svg></span>
@@ -1454,7 +1451,7 @@
   <div class="statgrid">
     <div class="stat"><b>58-78</b><span>kg rango sano</span></div>
     <div class="stat"><b>~50 €</b><span>compra a la semana</span></div>
-    <div class="stat"><b id="statPlatos">47</b><span>platos con ficha</span></div>
+    <div class="stat"><b id="statPlatos"></b><span>platos con ficha</span></div>
   </div>
 
   <h2>🧭 Cómo funciona esto</h2>
@@ -1570,7 +1567,7 @@
   <div id="weeksContainer"></div>
   <details class="menu-notas"><summary>Cómo leer el menú</summary><div class="card">
     <p>Todo es intercambiable: si un día no te apetece lo que toca, «Cambiar» en Hoy te da otro plato del mismo menú. Los días de oficina, tupper (se marcan en Ajustes → Mi semana); viernes y sábado noche, cena libre.</p>
-    <div class="tip">Las <b>kcal y macros son una estimación orientativa</b> (no un cálculo clínico exacto) — de media rondan los <b>~1.740 kcal/día</b>. Los días con cena libre o pizza no cuentan esa comida en el total. No son para contar: el plan funciona con el método del plato.</div>
+    <div class="tip">Las <b>kcal y macros son una estimación orientativa</b> (no un cálculo clínico exacto) — los días completos rondan los <b>1.750 kcal</b>. Los días con cena libre o pizza no cuentan esa comida en el total. No son para contar: el plan funciona con el método del plato.</div>
   </div></details>
 </div>
 
@@ -1614,7 +1611,7 @@
         <tr><td>Dorada / bacalao</td><td>190°</td><td>8-12 min</td></tr>
         <tr><td>Pechuga de pollo o pavo</td><td>180°</td><td>12-14 min</td></tr>
         <tr><td>Muslos / contramuslos</td><td>190°</td><td>22-25 min</td></tr>
-        <tr><td>Solomillo / bistec</td><td>200°</td><td>8-10 min</td></tr>
+        <tr><td>Solomillo en medallones / bistec</td><td>200°</td><td>8-10 min</td></tr>
         <tr><td>Verdura en trozos</td><td>190°</td><td>12-15 min</td></tr>
         <tr><td>Patata en bastones</td><td>200°</td><td>18-20 min</td></tr>
       </table>
@@ -1629,7 +1626,7 @@
         <li><b>Sartén bien caliente antes de echar nada.</b> Es el error número uno: si la carne no chisporrotea al tocar la sartén, se va a cocer en su jugo y quedará gris.</li>
         <li><b>Poco aceite.</b> Una cucharada. No hace falta que nade.</li>
         <li><b>No lo toques.</b> Pon el filete y déjalo. Moverlo cada diez segundos impide que se dore.</li>
-        <li><b>Sal al final</b> en carnes rojas, al principio en pollo y pescado.</li>
+        <li><b>Sal justo antes</b> en carnes rojas; en pollo y pescado, unos minutos antes si puedes.</li>
         <li><b>Deja reposar 2 minutos</b> antes de cortar la carne. Se queda el jugo dentro en vez de en la tabla.</li>
       </ul>
       <table>
@@ -1889,6 +1886,7 @@
 <script src="fotos.js"></script>
 <script src="dibujos.js"></script>
 <script src="escenas.js"></script>
+<script src="planb.js"></script>
 <script src="rescate.js"></script>
 <script>
 // El scroll suave lanzado desde JS no lo frena la media query de CSS: hay que consultarla aquí.
@@ -2145,7 +2143,7 @@ function dobleCantidad(q){
   return m[1] + salida + resto;
 }
 function cantidadFicha(q){ return fichaPara2 ? dobleCantidad(q) : q; }
-function puedeDoblar(p){ return !!p && p.tiempo > 0 && (p.ingredientes || []).some(i => /\d/.test(i.q)); }
+function puedeDoblar(p){ return !!p && p.tiempo > 0 && !p.raciones && (p.ingredientes || []).some(i => /\d/.test(i.q)); }
 /* Dic. 2026: tocar un ingrediente lo marca como «ya lo tengo a mano», como
    en el modo cocina. Solo dura mientras la ficha está abierta y se pasa al
    modo cocina si lo abres. No se guarda ni se sincroniza. */
@@ -2300,7 +2298,7 @@ function abrirFicha(slug, momento){
         '<div class="ficha-nota gris">' + esc(p.compra) + '</div></div>' +
       '<div class="ficha-bloque"><div class="ficha-h">' + ico('lista') + 'Cantidades' + racionesBtnHTML(p) + '</div>' +
         '<ul class="ing-lista ing-cant">' + ingredientes + '</ul>' +
-        '<p style="font-size:var(--t-xs); color:var(--muted); margin:9px 0 0;">Son para una ración. Si cocinas también la comida de mañana, toca «×2 con tupper».</p></div>' +
+        '<p style="font-size:var(--t-xs); color:var(--muted); margin:9px 0 0;">' + (p.raciones ? 'Con esto salen unas ' + p.raciones + ' raciones: lo que sobre, a la nevera o al congelador.' : 'Son para una ración. Si cocinas también la comida de mañana, toca «×2 con tupper».') + '</p></div>' +
       (p.conservar && p.conservar !== '—'
         ? '<div class="ficha-bloque"><div class="ficha-h">' + ico('nevera') + 'Cuánto aguanta</div>' +
           '<div class="ficha-nota gris">' + esc(p.conservar) + '</div></div>' : '') +
@@ -2957,12 +2955,13 @@ function isWfhOn(date){
   return loadWfhDates().includes(calDateKeyLocal(date));
 }
 function isBowlOn(date){
+  if(planBOn(date)) return false;
   return loadBowlDays().includes((date.getDay()+6)%7);
 }
 /* Solo cuenta si ese día va a la oficina: teletrabajo o bowl del Ametller mandan. */
 function isQuinoaOn(date){
   const idx = (date.getDay() + 6) % 7;
-  return idx <= 4 && estadoDia(idx) === 'quinoa' && !isWfhOn(date);
+  return idx <= 4 && estadoDia(idx) === 'quinoa' && !isWfhOn(date) && !planBOn(date);
 }
 
 /* ===== Pausar el plan =====
@@ -3052,7 +3051,7 @@ function calDateKeyLocal(date){
 
 /* ===== Plantillas de compra: bloques que se vuelcan en la lista única ===== */
 const SHOP_LISTS = {
-  despensa: ['Aceite de oliva virgen extra','Legumbres de bote (garbanzos, lentejas, alubias)','Atún en lata al natural','Arroz integral','Quinoa integral Brillante (bowl del jueves)','Pasta integral','Avena','Pan de molde integral','Frutos secos','Ajo en polvo, pimentón, orégano','Huevos','Verdura congelada','Chocolate negro','Café','Leche semidesnatada']
+  despensa: ['Aceite de oliva virgen extra','Legumbres de bote (garbanzos, lentejas, alubias)','Atún en lata al natural','Arroz integral','Quinoa integral Brillante (bowl del jueves)','Pasta integral','Avena','Pan de molde integral','Frutos secos','Ajo en polvo, pimentón, orégano','Vinagre y sal','Tomate triturado','Maíz dulce en lata','Aceitunas','Huevos','Verdura congelada','Chocolate negro','Café','Leche semidesnatada']
 };
 
 /* ===== Qué se guarda y qué entra en la copia de seguridad ===== */
@@ -3061,7 +3060,7 @@ const SYNC_KEYS = [
   'planAlimentacionWfh','planAlimentacionWfhDates',
   'planAlimentacionBowlDays','planAlimentacionVacaciones','planAlimentacionQuinoaDays',
   'planAlimentacionCompra','planAlimentacionFavPlatos','planAlimentacionCheckins','planAlimentacionNoMeGusta','planAlimentacionCambios','planAlimentacionHabituales','planAlimentacionCocinados',
-  'planAlimentacionCongelador','planAlimentacionMisSupers','planAlimentacionSinAirfryer','planAlimentacionApuntar'
+  'planAlimentacionCongelador','planAlimentacionMisSupers','planAlimentacionSinAirfryer','planAlimentacionApuntar','planAlimentacionPlanB'
 ];
 
 /* ===================== MÓVIL Y ORDENADOR A LA VEZ =====================
@@ -3076,7 +3075,7 @@ const SYNC_CFG = {
   todas: ['planAlimentacionColor', 'planAlimentacionWfh', 'planAlimentacionWfhDates',
           'planAlimentacionBowlDays', 'planAlimentacionVacaciones', 'planAlimentacionQuinoaDays', 'planAlimentacionCompra',
           'planAlimentacionFavPlatos', 'planAlimentacionCheckins', 'planAlimentacionNoMeGusta', 'planAlimentacionCambios', 'planAlimentacionHabituales', 'planAlimentacionCocinados',
-          'planAlimentacionCongelador', 'planAlimentacionMisSupers', 'planAlimentacionSinAirfryer', 'planAlimentacionFotos', 'planAlimentacionApuntar'],
+          'planAlimentacionCongelador', 'planAlimentacionMisSupers', 'planAlimentacionSinAirfryer', 'planAlimentacionFotos', 'planAlimentacionApuntar', 'planAlimentacionPlanB'],
   lista: {
     planAlimentacionCompra:   { campo:'id',    orden:'asc'  },
     planAlimentacionCheckins: { campo:'fecha', orden:'desc' },
@@ -3631,67 +3630,6 @@ function verSinCocinar(i, azar){
   );
 }
 
-/* ---- 1b. Modo urgente: gastar lo mínimo --------------------------------
-   No es una rutina ni un plan nuevo: una hoja para la semana en que toca
-   apretar. Comidas de uno o dos euros con lo de siempre, una compra pelada
-   que se puede añadir a la lista, y las reglas que de verdad ahorran. */
-const TIPO_MINIMO = { ico:'carrito', label:'Gastar lo mínimo' };
-function minimoComidas(){
-  return MIN_GASTO.map((c, i) => ({ c: c, i: i })).filter(x => !x.c.ing.some(t => noMeGustaEn(t).length));
-}
-function minimoCompra(conExtras){
-  return MIN_COMPRA.filter(x => (conExtras || !x.extra) && !noMeGustaEn(x.txt).length);
-}
-function minimoTotal(items){ return items.reduce((s, x) => s + x.p, 0); }
-function abrirMinimo(){
-  const comidas = minimoComidas().map(x =>
-    '<button class="opt" onclick="verMinimo(' + x.i + ')">' +
-      '<span class="opt-ico" style="background:' + degradado(x.c.icono) + '">' + ico(x.c.icono) + '</span>' +
-      '<span class="opt-txt"><b>' + esc(x.c.nombre) + '</b><span>' + esc(x.c.ing.slice(0, 3).join(' · ')) + '</span></span>' +
-      '<span class="opt-min">' + esc(x.c.euros) + '</span>' +
-    '</button>').join('');
-  const base = minimoTotal(minimoCompra(false)), todo = minimoTotal(minimoCompra(true));
-  abrirSheet(TIPO_MINIMO, 'Gastar lo mínimo',
-    'Esto no es rutina: es por si un día no quieres gastar. Comes bien igualmente, y cuenta como seguir el plan.',
-    '<div class="ficha-h">' + ico('check') + 'Antes de comprar nada</div>' +
-    '<p style="font-size:var(--t-base); line-height:1.6; margin:0 0 16px;">Mira la nevera, el congelador y «Lo fresco que tienes». Lo más barato es lo que ya está en casa: hoy cocina eso primero.</p>' +
-    '<div class="ficha-h">' + ico('sarten') + 'Comidas de uno o dos euros</div>' + comidas +
-    '<p style="font-size:var(--t-sm); color:var(--muted); margin:6px 0 18px;">Elige dos o tres y repítelas. Repetir es lo que más baja el gasto, y no tiene nada de malo.</p>' +
-    '<div class="ficha-h">' + ico('carrito') + 'La compra pelada</div>' +
-    '<p style="font-size:var(--t-base); line-height:1.6; margin:0 0 10px;">Con esto sales de un súper de marca blanca por unos <b>' + euros(base) + '</b>, y más de la mitad es despensa que dura semanas. Con pollo, plátanos y yogur, unos <b>' + euros(todo) + '</b>.</p>' +
-    '<button class="ficha-cta" onclick="addMinimo(false)">' + ico('mas') + '<span>Añadir la compra pelada a la lista</span></button>' +
-    '<button class="btn-mini" onclick="addMinimo(true)" style="margin:2px 0 18px;">' + ico('mas') + ' Con pollo, plátanos y yogur</button>' +
-    '<div class="ficha-h">' + ico('bombilla') + 'Lo que más ahorra</div>' +
-    '<ul class="lista-si">' + [
-      'Marca blanca en todo: legumbre, tomate frito, atún, pan, yogur.',
-      'Legumbre seca si tienes tiempo: sale a la mitad que el bote.',
-      'Cocina para dos y deja un tupper: la comida de mañana ya está hecha.',
-      'Patatas y cebollas en saco, fruta suelta, nada de bandejas ni precocinados.',
-      'Lo rebajado por caducidad, si lo vas a cocinar hoy o lo puedes congelar.',
-      'Agua del grifo: las bebidas y el café de fuera son lo que más se escapa sin notarlo.'
-    ].map(t => '<li>' + ico('check') + '<span>' + esc(t) + '</span></li>').join('') + '</ul>' +
-    '<div class="veredicto">Una semana así no es pasar hambre ni hacerlo mal: son las comidas más baratas de todo el plan y las que más legumbre y huevo llevan. Cuando se pase el apretón, vuelves al menú normal y ya está.</div>'
-  );
-}
-function verMinimo(i){
-  const c = MIN_GASTO[i];
-  if(!c) return;
-  abrirSheet(TIPO_MINIMO, esc(c.nombre), 'Unos ' + esc(c.euros) + ' por ración · ' + c.min + ' minutos.',
-    '<div class="ficha-hero" style="background:' + degradado(c.icono) + '">' + ico(c.icono) + '</div>' +
-    '<div class="ficha-h">' + ico('lista') + 'Lo que necesitas</div>' +
-    '<ul class="lista-si">' + c.ing.map(t => '<li>' + ico('check') + '<span>' + esc(t) + '</span></li>').join('') + '</ul>' +
-    '<div class="ficha-h" style="margin-top:20px;">' + ico('sarten') + 'Cómo</div>' +
-    '<p style="font-size:var(--t-base); line-height:1.6; margin:0 0 16px;">' + esc(c.como) + '</p>' +
-    '<div class="ficha-nota tip"><b>Por qué vale</b>' + esc(c.porQue) + '</div>' +
-    '<button class="btn-mini" onclick="volverSheet()" style="margin-top:6px;">' + ico('flecha') + ' Ver otras comidas</button>',
-    true
-  );
-}
-function addMinimo(conExtras){
-  const n = addItems(minimoCompra(conExtras).map(x => ({ txt: x.txt, nota: x.nota })), 'L:minimo');
-  toast(n ? 'Añadidas ' + n + ' cosas a la lista' : 'Ya estaba todo en la lista');
-}
-
 /* ---- 2. Comer fuera --------------------------------------------------- */
 function abrirFuera(){
   const NIVEL_TXT = { bien:'Buena opción', ok:'Se puede', cuidado:'Con cabeza' };
@@ -3813,6 +3751,7 @@ const REC_FILTROS = [
   { id:'fav',     label:'Favoritas',   ico:'estrella' },
   { id:'rapido',  label:'12 min o menos', ico:'rayo' },
   { id:'bocatas', label:'Bocatas',     ico:'desayuno' },
+  { id:'baratas', label:'2 € o menos', ico:'carrito' },
   { id:'airfryer',label:'Airfryer',    ico:'fuego' },
   { id:'sinfuego',label:'Sin cocinar', ico:'nevera' },
   { id:'pescado', label:'Pescado',     ico:'pescado' },
@@ -3898,6 +3837,7 @@ function renderRecetas(){
       case 'fav':      return favs.includes(k);
       case 'rapido':   return tiempoDe(k) <= 12;
       case 'bocatas':  return !!p.bocata;
+      case 'baratas':  return !!p.coste;
       case 'airfryer': return /airfryer/i.test(p.donde) || !!afDe(k);
       case 'sinfuego': return /en frío|sin cocinar|tostadora/i.test(p.donde);
       case 'semana':
@@ -3978,7 +3918,7 @@ const SECCIONES = [
 function seccionDe(txt){
   const s = normalizeText(txt);
   /* Las conservas, a despensa aunque dentro haya pescado o pimiento. */
-  if(/en lata|de bote/.test(s)) return 'despensa';
+  if(/en lata|de bote|tomate (triturado|frito)/.test(s)) return 'despensa';
   /* El pan va antes que congelados a posta: "pan de molde (al congelador)"
      se compra en panadería, aunque en casa acabe en el congelador. */
   if(/\bpan\b|molde|tostada|bolleria|empanadilla/.test(s)) return 'pan';
@@ -3988,7 +3928,7 @@ function seccionDe(txt){
   /* Las especias van antes que la verdura: "ajo en polvo" es despensa,
      no la seccion de fruta y verdura donde esta el ajo fresco. */
   if(/en polvo|especia|pimenton|oregano|curry|canela|comino|laurel|azafran|colorante/.test(s)) return 'despensa';
-  if(/fruta|manzana|platano|pera|naranja|tomate|pimiento|cebolla|\bajo\b|patata|espinaca|lechuga|ensalada|brocoli|champin|esparrago|calabacin|zanahoria|pepino|judias verdes|verdura|limon|aguacate|maiz/.test(s)) return 'fruta';
+  if(/fruta|manzana|platano|pera|naranja|tomate|pimiento|ceboll|\bajos?\b|patata|espinaca|lechuga|ensalada|brocoli|champin|esparrago|calabacin|zanahoria|pepino|judias verdes|verdura|limon|aguacate|maiz/.test(s)) return 'fruta';
   if(/arroz|pasta|quinoa|avena|legumbre|garbanzo|lenteja|alubia|bote|lata|atun|aceite|vinagre|\bsal\b|especia|pimenton|oregano|curry|frutos secos|nueces|chocolate|cafe|caldo|conserva|conservas|miel|canela|mostaza/.test(s)) return 'despensa';
   return 'otros';
 }
@@ -4213,7 +4153,7 @@ function renderCompra(){
   if(!lista.length){
     const fr = frescoDeSemana();
     cont.innerHTML = '<div class="card compra-vacia">' + (fr.items.length
-      ? '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene.' : ' para lo que queda de semana.') + ' Luego quitas lo que ya tengas.</p>' +
+      ? (fr.planB ? '<b>La compra del Plan B</b><p>' + fr.items.length + ' cosas para todos esos días.</p>' : '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene.' : ' para lo que queda de semana.') + ' Luego quitas lo que ya tengas.</p>') +
         '<button class="super-btn" onclick="addFrescoSemana()">' + ico('carrito') + 'Añadir lo de mi menú</button>'
       : '<b>La lista está vacía</b><p>Escribe arriba lo que necesites, o abre «Añadir varias cosas de golpe».</p>') + '</div>';
     return;
@@ -4287,8 +4227,8 @@ function renderAtajos(){
   const bloques = [
     {
       accion:'addFrescoSemana()', ico:'ensalada', grad:'ensalada',
-      titulo: fr.obj.siguiente ? 'Lo fresco de la semana que viene' : 'Lo fresco de lo que queda de semana',
-      desc:'Sale de los platos de tu menú de esos días, con tus cambios: ' + fr.items.length + (fr.items.length === 1 ? ' cosa.' : ' cosas.')
+      titulo: fr.planB ? 'La compra del Plan B' : fr.obj.siguiente ? 'Lo fresco de la semana que viene' : 'Lo fresco de lo que queda de semana',
+      desc: fr.planB ? fr.items.length + ' cosas, lo que marcaste que no tenías.' : 'Sale de los platos de tu menú de esos días, con tus cambios: ' + fr.items.length + (fr.items.length === 1 ? ' cosa.' : ' cosas.')
     },
     {
       accion:'addLista(\'despensa\')', ico:'tupper', grad:'legumbre',
@@ -4296,9 +4236,9 @@ function renderAtajos(){
       desc:'Lo que siempre debería haber en casa. Se compra una vez y dura semanas.'
     },
     {
-      accion:'abrirMinimo()', ico:'carrito', grad:'ensalada',
-      titulo:'Modo urgente: gastar lo mínimo',
-      desc:'Para la semana que toca apretar: comidas de 1-2 € y la compra pelada.'
+      accion:'abrirPlanB()', ico:'carrito', grad:'ensalada',
+      titulo:'Plan B: gastar poco',
+      desc:'Menú y compra por unos 10 o 20 €.'
     },
     {
       accion:'addRescate()', ico:'rayo', grad:'capricho',
@@ -4504,17 +4444,31 @@ function mealHtml(etiqueta, texto, momento, extra){
          dib + '<span class="meal-txt">' + cuerpo + '</span><span class="flecha">' + ico("flecha") + '</span></div>';
 }
 
-function dayCardHtml(d, filterMode, esHoy){
+/* Los totales salen siempre de las fichas de los platos que se ven: así un
+   cambio, el bowl o el Plan B no se quedan con los números de otro plato.
+   Cena libre y comida de equipo no cuentan. */
+function conTotales(d){
+  const t = { kcal:0, p:0, c:0, f:0 };
+  ['desayuno', 'media', 'comida', 'merienda', 'cena'].forEach(m => {
+    const p = d[m] === PLANB_FIJO.merienda ? PLANB_FIJO : platoDe(d[m]);
+    if(p && !/^(libre|equipo)$/.test(p.icono)) Object.keys(t).forEach(k => { t[k] += p[k] || 0; });
+  });
+  return Object.assign({}, d, t);
+}
+/* Con `fecha`, `d` ya es el día real (getDayForDate); sin ella, el del menú fijo. */
+function dayCardHtml(d, filterMode, esHoy, fecha){
   filterMode = filterMode || 'all';
   const wIdx = weekdayIndexFromDay(d.day);
-  const isWfhDay = wIdx>=0 && loadWfhDays().includes(wIdx);
-  const isBowlDay = wIdx>=0 && loadBowlDays().includes(wIdx);
-  const isQuinoaDay = wIdx>=0 && wIdx<=4 && estadoDia(wIdx) === 'quinoa';
-  if(isQuinoaDay && !d.pizza && !d.comidaCambiada && d.comida !== QUINOA_TEXTO) d = Object.assign({}, d, { comida: QUINOA_TEXTO });
+  const isWfhDay = fecha ? isWfhOn(fecha) && !esFestivo(fecha) : wIdx>=0 && loadWfhDays().includes(wIdx);
+  const isBowlDay = fecha ? isBowlOn(fecha) : wIdx>=0 && loadBowlDays().includes(wIdx);
+  const isQuinoaDay = fecha ? !!d.quinoa : wIdx>=0 && wIdx<=4 && estadoDia(wIdx) === 'quinoa';
+  if(!fecha && isQuinoaDay && !d.pizza && !d.comidaCambiada && d.comida !== QUINOA_TEXTO) d = Object.assign({}, d, { comida: QUINOA_TEXTO });
+  d = conTotales(d);
   const badges = (esHoy?' <span class="hoy-tag">hoy</span>':'')
     + (isWfhDay?' <span class="pizza-tag">teletrabajo</span>':'')
     + (isBowlDay?' <span class="pizza-tag">bowl</span>':'')
-    + (isQuinoaDay?' <span class="pizza-tag">bowl de quinoa</span>':'');
+    + (isQuinoaDay?' <span class="pizza-tag">bowl de quinoa</span>':'')
+    + (d.planB?' <span class="pizza-tag">Plan B</span>':'');
   const showComida = filterMode !== 'cena';
   const showCena = filterMode !== 'comida';
   const subComida = d.comida === QUINOA_TEXTO ? null : sustitucionPara(d.comida);
@@ -4560,11 +4514,19 @@ function setMenuFilter(mode){
 }
 /* Rediseño dic. 2026: en el Menú cada día es una línea (día, comida y cena)
    y se abre al tocarla. Antes eran 28 tarjetas abiertas con todo. */
-function diaMenuPlegado(d, modo, esHoy){
+function diaMenuPlegado(d, modo, esHoy, fecha){
   const corto = t => esc(sinEmoji(String(t || '').replace(/🔁/g, '')).replace(/\s*\(.*?\)\s*/g, ' ').trim());
   const resumen = (modo === 'cena') ? corto(d.cena) : (modo === 'comida') ? corto(d.comida) : corto(d.comida) + ' <i>·</i> ' + corto(d.cena);
   return '<details class="dia-menu"' + (esHoy ? ' open' : '') + '><summary><span class="dm-dia">' + esc(d.day.split(' ')[0]) +
-    (esHoy ? ' <em>hoy</em>' : '') + '</span><span class="dm-res">' + resumen + '</span></summary>' + dayCardHtml(d, modo, esHoy) + '</details>';
+    (esHoy ? ' <em>hoy</em>' : '') + '</span><span class="dm-res">' + resumen + '</span></summary>' + dayCardHtml(d, modo, esHoy, fecha) + (fecha && fecha >= hoyCero() && !isVacationOn(fecha) ? cambiarDiaHTML(d, fecha) : '') + '</details>';
+}
+/* Menú fijo, cambios fáciles: cualquier día que quede de esta semana. */
+function cambiarDiaHTML(d, f){
+  const k = calDateKeyLocal(f), b = [];
+  const boton = (m, txt) => b.push('<button class="btn-mini" onclick="abrirCambio(\'' + k + '\',\'' + m + '\')">' + ico('dado') + ' ' + txt + '</button>');
+  if(!d.pizza && !isBowlOn(f) && slugDePlato(d.comida)) boton('comida', 'Cambiar la comida');
+  if(!d.libre && slugDePlato(d.cena)) boton('cena', 'Cambiar la cena');
+  return b.length ? '<div class="dm-cambiar">' + b.join('') + '</div>' : '';
 }
 function renderWeeks(){
   const container = document.getElementById('weeksContainer');
@@ -4580,7 +4542,11 @@ function renderWeeks(){
     bloque += '<summary><span>Semana '+w.n+(esSemanaActual?' <span class="hoy-tag">esta semana</span>':'')
           + '<span class="week-avg">media ~'+w.avg+' kcal/día</span></span></summary>';
     bloque += '<div class="weekdays">';
-    w.days.forEach((d,i)=>{ bloque += diaMenuPlegado(d, menuFilterMode, esSemanaActual && i === diaHoy); });
+    w.days.forEach((base,i)=>{
+      /* Esta semana enseña lo que toca de verdad, con cambios, festivos y Plan B. */
+      const f = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - diaHoy + i);
+      const d = esSemanaActual ? getDayForDate(f).d : base;
+      bloque += diaMenuPlegado(d, menuFilterMode, esSemanaActual && i === diaHoy, esSemanaActual ? f : null); });
     bloque += '</div></details>';
     if(esSemanaActual) html = bloque; else otras += bloque;
   });
@@ -4792,9 +4758,10 @@ function getDayForDate(date){
   const week = weeksData[cycleIndex];
   if(isLastFridayOfMonth(date) && !isVacationOn(date)){
     const teamWeek = weeksData[3]; // semana 4: la que tiene la comida de equipo
-    return { d: aplicarCambios(teamWeek.days[4], date), week: teamWeek, isTeamLunch: true };
+    return { d: aplicarCambios(aplicarPlanB(teamWeek.days[4], date, true), date), week: teamWeek, isTeamLunch: true };
   }
   let base = week.days[dayIndex];
+  if(planBOn(date) && !isVacationOn(date)) return { d: aplicarCambios(aplicarPlanB(base, date), date), week, isTeamLunch: false };
   /* El viernes de la semana 4 trae la comida de equipo, pero casi nunca es el
      último viernes laborable: ese día se come lo del viernes de la semana 2. */
   if(base.pizza){
@@ -4837,14 +4804,17 @@ function aplicarCambios(d, date){
 function nombreDiaAli(i){ return ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][i]; }
 function fechaDeClave(k){ const p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 /* Candidatos: los platos que el propio menú usa en ese momento del día. */
-function alternativasPara(momento, slugActual){
+function alternativasPara(momento, slugActual, fecha){
   const vistos = {};
-  weeksData.forEach(w => w.days.forEach(d => {
+  /* Con el Plan B puesto, los cambios también son baratos. */
+  const barato = !!(fecha && planBOn(fecha));
+  if(barato) Object.keys(PLATOS).forEach(s => { if(PLATOS[s].coste && (momento === 'desayuno') === (PLATOS[s].icono === 'desayuno')) vistos[s] = true; });
+  else weeksData.forEach(w => w.days.forEach(d => {
     const s = slugDePlato(d[momento]);
     if(s && PLATOS[s] && PLATOS[s].tiempo > 0) vistos[s] = true;
   }));
   /* Los desayunos de más solo salen aquí, cuando se piden: no rotan solos. */
-  if(momento === 'desayuno') Object.keys(PLATOS).forEach(s => { if((PLATOS[s].momentos || []).indexOf('desayuno') !== -1) vistos[s] = true; });
+  if(momento === 'desayuno' && !barato) Object.keys(PLATOS).forEach(s => { if((PLATOS[s].momentos || []).indexOf('desayuno') !== -1) vistos[s] = true; });
   const favs = loadFavPlatos();
   const actual = PLATOS[slugActual];
   return Object.keys(vistos)
@@ -4859,19 +4829,30 @@ function abrirCambio(clave, momento){
   const slugActual = slugDePlato(d[momento]);
   const yaCambiado = (loadCambios()[clave] || {})[momento];
   const favs = loadFavPlatos();
-  const lista = alternativasPara(momento, slugActual).map(x =>
+  const alternativas = alternativasPara(momento, slugActual, fecha);
+  const yaSalen = alternativas.map(x => x.s);
+  /* Tres baratas, por si es cuestión de dinero y no de ganas. */
+  const baratas = momento === 'desayuno' || planBOn(fecha) ? [] : Object.keys(PLATOS)
+    .filter(s => PLATOS[s].coste && PLATOS[s].icono !== 'desayuno' && s !== slugActual && !yaSalen.includes(s) && !noMeGustaPlato(s).length &&
+      (momento !== 'comida' || isWfhOn(fecha) || !/^\s*(malo|regular)/i.test(PLATOS[s].tupper)))
+    .sort((a, b) => PLATOS[a].coste - PLATOS[b].coste || tiempoDe(a) - tiempoDe(b)).slice(0, 3)
+    .map(s => ({ s: s, p: PLATOS[s] }));
+  const fila = x =>
     '<button class="opt" onclick="elegirCambio(\'' + clave + '\',\'' + momento + '\',\'' + x.s + '\')">' +
       '<span class="opt-ico" style="background:' + degradado(x.p.icono) + '">' + ico(x.p.icono) + '</span>' +
       '<span class="opt-txt"><b>' + esc(x.p.nombre) + '</b><span>' + esc(dondeDe(x.s)) + (favs.includes(x.s) ? ' · favorita' : '') + '</span></span>' +
       '<span class="opt-min">' + tiempoDe(x.s) + '′</span>' +
-    '</button>').join('');
+    '</button>';
+  const lista = alternativas.map(fila).join('') +
+    (baratas.length ? '<div class="ficha-h" style="margin-top:18px;">' + ico('carrito') + 'Por 1 o 2 €</div>' + baratas.map(fila).join('') : '');
   const volver = yaCambiado
     ? '<button class="btn-mini" style="margin-top:12px;" onclick="elegirCambio(\'' + clave + '\',\'' + momento + '\',\'\')">' + ico('flecha') + ' Volver al del menú</button>'
     : '';
   const esHoy = clave === calDateKeyLocal(new Date());
-  const titulo = esHoy ? (momento === 'desayuno' ? '¿Qué te apetece desayunar?' : momento === 'comida' ? '¿Qué te apetece para comer?' : '¿Qué te apetece para cenar?') : 'Mañana, en vez de esto…';
+  const titulo = esHoy ? (momento === 'desayuno' ? '¿Qué te apetece desayunar?' : momento === 'comida' ? '¿Qué te apetece para comer?' : '¿Qué te apetece para cenar?')
+    : diasEntre(hoyCero(), fecha) === 1 ? 'Mañana, en vez de esto…' : 'El ' + nombreDiaAli(fecha.getDay()) + ', en vez de esto…';
   abrirSheet({ ico:'dado', label:'Cambiar plato' }, titulo,
-    'Tocaba: <b>' + esc(sinEmoji(d[momento])) + '</b>. Estos son del mismo menú, así que encajan igual en tu semana.',
+    'Tocaba: <b>' + esc(sinEmoji(d[momento])) + '</b>. Cambia solo ese día; el resto del menú sigue igual.',
     lista + volver);
 }
 function elegirCambio(clave, momento, slug){
@@ -4883,6 +4864,8 @@ function elegirCambio(clave, momento, slug){
   saveCambios(c);
   cerrarSheet();
   renderHoy();
+  renderWeeks();
+  renderRecetas();
   toast(slug ? 'Cambiado por ' + PLATOS[slug].nombre.toLowerCase() : 'Vuelves al plato del menú');
 }
 function cambiarHoyHTML(d, isTeamLunch, fecha){
@@ -5191,6 +5174,7 @@ function chipsFichaHTML(slug){
   const t = tiempoDe(slug);
   if(t) chips.push('<span class="chip">' + ico('reloj') + t + ' min</span>');
   if(dondeDe(slug)) chips.push('<span class="chip">' + ico(usaAirfryer(slug) ? 'fuego' : 'sarten') + esc(dondeDe(slug)) + '</span>');
+  if(p.coste) chips.push('<span class="chip">' + ico('carrito') + '~' + p.coste + ' €</span>');
   if(p.tupper && p.tupper !== '—') chips.push('<span class="chip">' + ico('tupper') + esc(p.tupper.split('—')[0].trim()) + '</span>');
   if(p.tiempo > 0){
     const fav = loadFavPlatos().includes(slug);
@@ -5727,7 +5711,7 @@ function compraCanon(){
     [/espinaca/, 'Espinacas'], [/ensalada/, 'Ensalada de bolsa'], [/esparrago/, 'Espárragos trigueros'],
     [/brocoli/, 'Brócoli'], [/judias verdes/, 'Judías verdes'], [/pimiento/, 'Pimientos'], [/cebolleta/, 'Cebolleta'],
     [/cebolla/, 'Cebolla'], [/tomate triturado|tomate frito/, null], [/tomates? cherry/, 'Tomates cherry'], [/tomate/, 'Tomates'],
-    [/patata/, 'Patatas'], [/zanahoria/, 'Zanahorias'], [/fruta/, 'Fruta']
+    [/patata/, 'Patatas'], [/zanahoria/, 'Zanahorias'], [/fruta/, 'Fruta'], [/^limon/, 'Limones'], [/^ajo$/, 'Ajos']
   ];
 }
 function noEsFresco(n){
@@ -5737,6 +5721,8 @@ function nombreDiaCorto(i){ return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', '
 function frescoDeSemana(){
   const obj = semanaTupperObjetivo();
   if(typeof PLATOS === 'undefined') return { items: [], obj: obj };
+  const pb = planBActivo();
+  if(pb) return { items: planBCompraPendiente(pb), obj: obj, planB: true };
   const f = new Date(obj.desde.getFullYear(), obj.desde.getMonth(), obj.desde.getDate());
   const hoy0 = hoyCero();
   const mapa = {}, orden = [];
@@ -5753,8 +5739,9 @@ function frescoDeSemana(){
         if(!p) return;
         const enEste = {};
         (p.ingredientes || []).forEach(i => {
-          if(esBasico(i)) return;
           const n = normalizeText(i.item);
+          /* Limón y ajo cuentan como básicos en la nevera, pero hay que comprarlos. */
+          if(esBasico(i) && !(/^(limon|ajo)$/.test(n) && !/opcional|gusto/i.test(i.q))) return;
           const c = compraCanon().find(x => x[0].test(n));
           let nombre;
           if(c){ if(!c[1]) return; nombre = c[1]; }
@@ -5782,8 +5769,8 @@ function frescoDeSemana(){
 }
 function addFrescoSemana(){
   const r = frescoDeSemana();
-  const n = addItems(r.items, 'L:fresco');
-  toast(n ? 'Añadidas ' + n + ' cosas frescas' : 'Ya estaba todo en la lista');
+  const n = addItems(r.items, r.planB ? 'L:planb' : 'L:fresco');
+  toast(n ? 'Añadidas ' + n + (r.planB ? ' cosas' : ' cosas frescas') : 'Ya estaba todo en la lista');
 }
 
 /* ==================== SI ESTA SEMANA VAS JUSTO ====================
@@ -6317,7 +6304,7 @@ function preciosCompra(){
     [/pimiento/, 1.6],
     [/cebolleta/, 0.9],
     [/cebolla/, 1.3],
-    [/\bajo\b/, 0.8],
+    [/\bajos?\b/, 0.8],
     [/perejil/, 0.8],
     [/patata|boniato/, 2.2],
     [/zanahoria/, 1.1],
@@ -6787,9 +6774,13 @@ async function sincronizarFotos(){
 /* ==================== QUÉ HAY DE NUEVO ====================
    Una tarjeta, una vez por tanda de novedades, con qué es y dónde está. Quien
    abre la app por primera vez no la ve. */
-function novedadesId(){ return '2026-11-10b'; }
+/* Siempre la más reciente: así cada tanda nueva se enseña una vez. */
+function novedadesId(){ return novedadesFechadas()[0].id; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-24c', t:'<b>Plan B: gastar poco.</b> En Hoy: eliges unos 10 o 20 € y cambian el menú y la compra de esos días. Se quita cuando quieras.' },
+    { id:'2026-12-24c', t:'<b>Menú revisado:</b> mejor repartido, tiempos y totales corregidos, y desde Menú puedes cambiar cualquier día que quede de esta semana.' },
+    { id:'2026-12-24c', t:'<b>Recetas de 2 € o menos:</b> un filtro nuevo en Recetas, con nueve platos sencillos.' },
     { id:'2026-12-24b', t:'<b>Más ordenada:</b> Compra se llena con un botón, Recetas empieza por lo que toca estos días y en Hoy todos los cambios están en «Cambiar algo de hoy».' },
     { id:'2026-12-24', t:'<b>Cocinar con dibujos:</b> en el paso a paso, cada gesto se ve en movimiento, y al acabar tu plato se monta solo.' },
     { id:'2026-12-23e', t:'<b>Nuevo aspecto:</b> la app pasa a verde y se mueve con más suavidad al cambiar de pestaña, abrir platos y tachar la compra.' },
@@ -6862,7 +6853,7 @@ function novedadesHTML(){
   if(vistas === novedadesId()) return '';
   if(!hayDatosPropios()){ setRaw('planAlimentacionNovedades', novedadesId()); return ''; }
   const todas = novedadesFechadas();
-  let nuevas = todas.filter(n => n.id > vistas);
+  let nuevas = todas.filter(n => n.id > vistas).slice(0, 4);
   if(!nuevas.length) nuevas = todas.filter(n => n.id === novedadesId());
   const antes = todas.filter(n => nuevas.indexOf(n) === -1).map(n => n.t).concat(novedades());
   return '<div class="card aviso-hoy"><h3>Qué hay de nuevo</h3><ul>' + nuevas.map(n => '<li>' + n.t + '</li>').join('') + '</ul>' +
@@ -6935,6 +6926,7 @@ function renderTomorrowCard(){
 }
 
 function renderHoy(){
+  document.getElementById('statPlatos').textContent = Object.keys(PLATOS).filter(k => PLATOS[k].tiempo > 0).length;
   const now = new Date();
   const { d, week, isTeamLunch } = getDayForDate(now);
 
@@ -6946,6 +6938,8 @@ function renderHoy(){
   document.getElementById('hoyWeekLabel').textContent = isTeamLunch
     ? 'último viernes laboral del mes'
     : 'semana ' + week.n + ' de 4';
+
+  document.getElementById('hoyPlanB').innerHTML = planBHoyHTML();
 
   /* Lo que toca AHORA, según la hora. Una comida, no cinco. */
   const m = momentoAhora();
@@ -6977,7 +6971,7 @@ function renderHoy(){
 
   if(enPausa){
     tipHtml = '<div class="tip">El plan está en pausa. Come lo que te apetezca y donde te apetezca — esto sigue aquí cuando vuelvas, igual que lo dejaste.</div>';
-    contentHtml = dayCardHtml(d, 'all', true);
+    contentHtml = dayCardHtml(d, 'all', true, now);
   } else {
     cambiosHtml += cambiarHoyHTML(d, isTeamLunch, now);
     tipHtml += usaPrimeroHTML() + congeladorHoyHTML(d, now);
@@ -7008,7 +7002,7 @@ function renderHoy(){
     /* Aquí iba "Método del plato en la comida…" todos los días igual: ya está
        en Inicio y en cada ficha, y en Hoy solo empujaba lo de hoy hacia abajo. */
     const masHoy = tupperesSemanaHTML() + consejoDelDiaHTML() + resumenSemanaAliHTML();
-    contentHtml = dayCardHtml(d, 'all', true);
+    contentHtml = dayCardHtml(d, 'all', true, now);
     extraHtml = (masHoy ? '<details class="hoy-mas"><summary>Más cosas de hoy</summary><div class="hoy-mas-cuerpo">' + masHoy + '</div></details>' : '');
   }
 
