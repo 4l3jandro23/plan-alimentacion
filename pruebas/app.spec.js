@@ -1,0 +1,141 @@
+const fs = require('fs');
+const path = require('path');
+const { test, expect, RAIZ, MIERCOLES, vigilar, recorrerPestanas, instalada, GitHubFalso } = require('./ayudas');
+
+const PESTANAS = ['hoy', 'menu', 'recetas', 'compra', 'mas'];
+
+/* La compra como texto, con ✓ en lo cogido y en orden alfabético. */
+const compra = page => page.evaluate(() =>
+  (JSON.parse(localStorage.getItem('planAlimentacionCompra')) || []).map(i => (i.done ? '✓ ' : '') + i.txt).sort());
+
+async function anadir(page, texto){
+  await page.locator('#tabnav button').nth(3).click();
+  await page.locator('#addItem').fill(texto);
+  await page.locator('#tab-compra [onclick="addManual()"]').click();
+}
+const coger = (page, texto) => page.evaluate(t => toggleItem(loadCompra().find(i => i.txt === t).id), texto);
+
+test.beforeEach(async ({ context }) => { await context.clock.setFixedTime(MIERCOLES); });
+
+for(const [nombre, fecha] of [['un miércoles', MIERCOLES], ['un domingo', '2027-01-17T17:30:00+01:00'], ['un festivo', '2027-01-06T10:00:00+01:00']]){
+  test('abre sin errores ' + nombre, async ({ context, page, servidor }) => {
+    await context.clock.setFixedTime(fecha);
+    const fallos = vigilar(page);
+    await page.goto(servidor.url);
+    await recorrerPestanas(page, PESTANAS);
+    expect(fallos).toEqual([]);
+  });
+}
+
+test('funciona sin conexión', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await instalada(page);
+  await page.close();
+  await servidor.apagar();
+
+  const sinRed = await context.newPage();
+  const fallos = vigilar(sinRed);
+  await sinRed.goto(servidor.url);
+  await recorrerPestanas(sinRed, PESTANAS);
+  await anadir(sinRed, 'Manzanas');
+  await expect(sinRed.locator('#compraLista')).toContainText('Manzanas');
+  expect(await compra(sinRed)).toEqual(['Manzanas']);
+
+  const fotos = fs.readdirSync(path.join(RAIZ, 'fotos'));
+  const faltan = await sinRed.evaluate(async lista => {
+    const mal = [];
+    for(const f of lista) await fetch('./fotos/' + f).then(r => { if(!r.ok) mal.push(f); }, () => mal.push(f));
+    return mal;
+  }, fotos);
+  expect(faltan, 'Fotos que no se ven sin conexión').toEqual([]);
+  expect(fallos).toEqual([]);
+});
+
+test('no pierde la compra ni las favoritas al cerrar y abrir', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await anadir(page, 'Manzanas, arroz y tomates');
+  await coger(page, 'Arroz');
+  await page.locator('#tabnav button').nth(2).click();
+  await page.locator('#tab-recetas [onclick^="toggleFavPlato("]:visible').first().click();
+  const favoritas = await page.evaluate(() => localStorage.getItem('planAlimentacionFavPlatos'));
+  expect(JSON.parse(favoritas)).toHaveLength(1);
+  await page.close();
+
+  const otra = await context.newPage();
+  await otra.goto(servidor.url);
+  expect(await compra(otra)).toEqual(['Manzanas', 'Tomates', '✓ Arroz']);
+  expect(await otra.evaluate(() => localStorage.getItem('planAlimentacionFavPlatos'))).toBe(favoritas);
+  await otra.locator('#tabnav button').nth(3).click();
+  await expect(otra.locator('#compraLista')).toContainText('Manzanas');
+});
+
+test('no pierde datos al llegar una versión nueva', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await instalada(page);
+  await anadir(page, 'Manzanas');
+  await page.close();
+
+  servidor.version = '-nueva';
+  const otra = await context.newPage();
+  await expect(async () => {
+    await otra.goto(servidor.url);
+    await expect.poll(() => otra.evaluate(async () => (await caches.keys()).join()), { timeout: 5000 }).toMatch(/^[^,]+-nueva$/);
+  }).toPass({ timeout: 40000 });
+  await otra.waitForLoadState();
+  expect(await compra(otra)).toEqual(['Manzanas']);
+});
+
+test('la copia se descarga y se restaura entera', async ({ browser, page, servidor }) => {
+  await page.goto(servidor.url);
+  await anadir(page, 'Manzanas y arroz');
+  /* Sin recargar, para que la app no intente usar este token inventado. */
+  await page.evaluate(() => localStorage.setItem('planAlimentacionGhToken', 'token-inventado'));
+  const descarga = page.waitForEvent('download');
+  await page.evaluate(() => exportBackup());
+  const archivo = await (await descarga).path();
+  expect(fs.readFileSync(archivo, 'utf8')).not.toContain('token-inventado');
+
+  const nuevo = await browser.newContext();
+  await nuevo.clock.setFixedTime('2027-01-13T18:05:00+01:00');
+  const otra = await nuevo.newPage();
+  await otra.goto(servidor.url);
+  /* Restaurar suma: lo que ya hay en este dispositivo se queda. */
+  await anadir(otra, 'Tomates');
+  await otra.locator('#backupFileInput').setInputFiles({ name:'copia.json', mimeType:'application/json', buffer: fs.readFileSync(archivo) });
+  await expect.poll(() => compra(otra)).toEqual(['Arroz', 'Manzanas', 'Tomates']);
+  await nuevo.close();
+});
+
+test('móvil y ordenador juntan sus datos sin perder nada', async ({ browser, servidor }) => {
+  const github = new GitHubFalso();
+  const abrir = async hora => {
+    /* Sin service worker: así todas las llamadas a GitHub pasan por el de mentira. */
+    const c = await browser.newContext({ serviceWorkers:'block' });
+    await c.clock.setFixedTime(hora);
+    await github.conectar(c);
+    const p = await c.newPage();
+    await p.goto(servidor.url);
+    return p;
+  };
+  const conectar = async p => {
+    await p.evaluate(() => conectarSync('token-inventado'));
+    expect(await p.evaluate(() => localStorage.getItem('planAlimentacionSyncError'))).toBe('');
+  };
+  const movil = await abrir(MIERCOLES), pc = await abrir('2027-01-13T18:01:00+01:00');
+  await anadir(movil, 'Manzanas');
+  await anadir(pc, 'Tomates');
+
+  await conectar(movil);
+  await conectar(pc);
+  await movil.evaluate(() => sincronizarAhora());
+  for(const p of [movil, pc]) expect(await compra(p)).toEqual(['Manzanas', 'Tomates']);
+
+  /* Quitar en uno también cuenta: no reaparece al abrir el otro. */
+  await movil.context().clock.setFixedTime('2027-01-13T18:05:00+01:00');
+  await movil.evaluate(() => { borrarItem(loadCompra().find(i => i.txt === 'Manzanas').id); return sincronizarAhora(); });
+  await pc.evaluate(() => sincronizarAhora());
+  await movil.evaluate(() => sincronizarAhora());
+  for(const p of [movil, pc]) expect(await compra(p)).toEqual(['Tomates']);
+  await movil.context().close();
+  await pc.context().close();
+});
