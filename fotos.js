@@ -261,5 +261,81 @@ window.FOTOS_PLATOS = {
  "pavo-airfryer-pimiento-champinon": {
   "f": "fotos/pavo-champinones-arroz.jpg",
   "c": "Chicken and mushrooms, E4024 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Chicken_and_mushrooms.jpg"
+ },
+ "lentejas-estofadas": {
+  "f": "fotos/lentejas-estofadas.jpg",
+  "c": "Linseneintopf, Matthias Lipinski (CC0), https://commons.wikimedia.org/wiki/File:Linseneintopf.jpg"
+ },
+ "lentejas-arroz": {
+  "f": "fotos/lentejas-arroz.jpg",
+  "c": "Guiso de lentejas con arroz, Juan Emilio Prades Bel (CC BY 4.0), https://commons.wikimedia.org/wiki/File:Guiso_de_lentejas_con_arroz.jpg"
+ },
+ "dorada-horno-esparragos": {
+  "f": "fotos/dorada-horno-esparragos.jpg",
+  "c": "Orata al Forno con Patate, DinaBenedettoFerrandina (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Orata_al_Forno_con_Patate.jpg"
+ },
+ "dorada-plancha-judias": {
+  "f": "fotos/dorada-plancha-judias.jpg",
+  "c": "Dorade royale grillée, Arnaud 25 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Dorade_royale_grill%C3%A9e.jpg"
+ },
+ "bacalao-horno-ajo": {
+  "f": "fotos/bacalao-horno-ajo.jpg",
+  "c": "Cuisine of Spain-Bacalo al horno 001, Valdavia (CC BY-SA 3.0), https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG"
+ },
+ "kefir-fruta-nueces": {
+  "f": "fotos/kefir-fruta-nueces.jpg",
+  "c": "Flickr - cyclonebill - Græsk yoghurt med honning og valnødder, cyclonebill (CC BY-SA 2.0), https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_yoghurt_med_honning_og_valn%C3%B8dder.jpg"
+ },
+ "bocata-atun-tomate": {
+  "f": "fotos/bocata-atun-tomate.jpg",
+  "c": "Bocadillo-Migas de Atún, Tamorlan (CC BY-SA 3.0), https://commons.wikimedia.org/wiki/File:Bocadillo-Migas_de_At%C3%BAn.jpg"
+ },
+ "bikini-ligero": {
+  "f": "fotos/bikini-ligero.jpg",
+  "c": "Sandwich Mixto 02, Tamorlan (CC BY-SA 3.0), https://commons.wikimedia.org/wiki/File:Sandwich_Mixto_02.jpg"
+ },
+ "bocata-caballa-pimiento": {
+  "f": "fotos/bocata-caballa-pimiento.jpg",
+  "c": "Balık-ekmek in Ankara, E4024 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Bal%C4%B1k-ekmek_in_Ankara.jpg"
+ },
+ "antojitos-queso": {
+  "f": "fotos/antojitos-queso.jpg",
+  "c": "Sandwich- pinwheel sandwich, Kanikatwl (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Sandwich-_pinwheel_sandwich.JPG"
+ },
+ "garbanzos-tomate-huevo": {
+  "f": "fotos/garbanzos-tomate-huevo.jpg",
+  "c": "PotajeVigilia-2009, Tamorlan (CC BY 3.0), https://commons.wikimedia.org/wiki/File:PotajeVigilia-2009.jpg"
+ },
+ "arroz-tomate-atun-huevo": {
+  "f": "fotos/arroz-tomate-atun-huevo.jpg",
+  "c": "Malaysian Tuna Fried Rice, Bawani Sri Jayaveeran (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Malaysian_Tuna_Fried_Rice.jpg"
+ },
+ "pasta-tomate-atun": {
+  "f": "fotos/pasta-tomate-atun.jpg",
+  "c": "Pasta with tuna and tomatoes (21166418558), Luca Nebuloni from Milan, Italy (CC BY 2.0), https://commons.wikimedia.org/wiki/File:Pasta_with_tuna_and_tomatoes_(21166418558).jpg"
+ },
+ "crema-zanahoria-patata": {
+  "f": "fotos/crema-zanahoria-patata.jpg",
+  "c": "Soup of the day (carrot and potato) - Vios 2024-01-09, Andy Li (CC0), https://commons.wikimedia.org/wiki/File:Soup_of_the_day_(carrot_and_potato)_-_Vios_2024-01-09.jpg"
+ },
+ "arroz-cubana": {
+  "f": "fotos/arroz-cubana.jpg",
+  "c": "Arroz a la cubana en LLanes, Larra Jungle Princess from Kuala Lumpur, Malaysia (CC BY 2.0), https://commons.wikimedia.org/wiki/File:Arroz_a_la_cubana_en_LLanes.jpg"
+ },
+ "tostadas-huevo-tomate": {
+  "f": "fotos/tostadas-huevo-tomate.jpg",
+  "c": "2019-01-13 Fried egg with tomato fondue on wholemeal toast, Cromer, Kolforn (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:-2019-01-13_Fried_egg_with_tomato_fondue_on_wholemeal_toast,_Cromer.jpg"
+ },
+ "patatas-atun": {
+  "f": "fotos/patatas-atun.jpg",
+  "c": "Baked potatoes with tuna - Massachusetts, Daderot (CC0), https://commons.wikimedia.org/wiki/File:Baked_potatoes_with_tuna_-_Massachusetts.jpg"
+ },
+ "tostada-platano": {
+  "f": "fotos/tostada-platano.jpg",
+  "c": "Fruit + Veggie Toast (43807243320), Ella Olsson from Stockholm, Sweden (CC BY 2.0), https://commons.wikimedia.org/wiki/File:Fruit_%2B_Veggie_Toast_(43807243320).jpg"
+ },
+ "tostada-tomate-aceite": {
+  "f": "fotos/tostada-tomate-aceite.jpg",
+  "c": "Pan con Tumaca, Javier Lastras from España/Spain (CC BY 2.0), https://commons.wikimedia.org/wiki/File:Pan_con_Tumaca.jpg"
  }
 };

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v92';
+const CACHE_VERSION = 'plan-alimentacion-v93';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,11 +25,18 @@ const APP_SHELL = [
    falla, la app se instala igual (solo esa foto quedaría sin guardar). */
 const FOTOS = [
   './fotos/alubias-pimiento-champinon-jamon.jpg',
+  './fotos/antojitos-queso.jpg',
   './fotos/apionabo-arce.jpg',
+  './fotos/arroz-cubana.jpg',
   './fotos/arroz-frito-sesamo.jpg',
   './fotos/arroz-pollo-familia.jpg',
+  './fotos/arroz-tomate-atun-huevo.jpg',
+  './fotos/bacalao-horno-ajo.jpg',
+  './fotos/bikini-ligero.jpg',
   './fotos/bistec-ternera-ensalada-patata.jpg',
   './fotos/bocadillo-tortilla-francesa.jpg',
+  './fotos/bocata-atun-tomate.jpg',
+  './fotos/bocata-caballa-pimiento.jpg',
   './fotos/bolleria-capricho.jpg',
   './fotos/bowl-quinoa-oficina.jpg',
   './fotos/brochetas-pavo-pimiento.jpg',
@@ -38,16 +45,25 @@ const FOTOS = [
   './fotos/calamar-plancha-ensalada.jpg',
   './fotos/chili-chipotle-cheddar.jpg',
   './fotos/comida-equipo.jpg',
+  './fotos/crema-zanahoria-patata.jpg',
+  './fotos/dorada-horno-esparragos.jpg',
+  './fotos/dorada-plancha-judias.jpg',
   './fotos/ensalada-arroz-atun.jpg',
   './fotos/ensalada-lentejas-atun.jpg',
   './fotos/ensalada-pasta-atun.jpg',
   './fotos/gachas-avena-platano.jpg',
   './fotos/garbanzos-espinacas-pavo.jpg',
   './fotos/garbanzos-fritos-picantes.jpg',
+  './fotos/garbanzos-tomate-huevo.jpg',
   './fotos/huevo-escalfado-tomate-espinacas.jpg',
   './fotos/humus-hortalizas.jpg',
+  './fotos/kefir-fruta-nueces.jpg',
   './fotos/latkes-manzana.jpg',
+  './fotos/lentejas-arroz.jpg',
+  './fotos/lentejas-estofadas.jpg',
   './fotos/muslitos-horno-patata.jpg',
+  './fotos/pasta-tomate-atun.jpg',
+  './fotos/patatas-atun.jpg',
   './fotos/patatas-rellenas-kumpir.jpg',
   './fotos/pavo-champinones-arroz.jpg',
   './fotos/pimientos-rellenos-arroz-coco.jpg',
@@ -71,7 +87,10 @@ const FOTOS = [
   './fotos/tostada-aguacate-huevo.jpg',
   './fotos/tostada-cacahuete-platano.jpg',
   './fotos/tostada-jamon-fruta.jpg',
+  './fotos/tostada-platano.jpg',
+  './fotos/tostada-tomate-aceite.jpg',
   './fotos/tostada-tomate-queso-fresco.jpg',
+  './fotos/tostadas-huevo-tomate.jpg',
   './fotos/yogur-fruta.jpg'
 ];
 
