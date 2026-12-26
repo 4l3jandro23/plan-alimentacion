@@ -69,6 +69,20 @@ test('no pierde la compra ni las favoritas al cerrar y abrir', async ({ context,
   await expect(otra.locator('#compraLista')).toContainText('Manzanas');
 });
 
+test('la compra enseña lo que va a costar', async ({ page, servidor }) => {
+  await page.goto(servidor.url);
+  await anadir(page, 'Atún, 2 botes de garbanzos y salmón');
+  const coste = page.locator('#compraCab .cab-coste');
+  const total = () => page.evaluate(() => cuentaCompra(loadCompra().filter(i => !i.done)).total);
+  const uno = await page.evaluate(() => precioDe('garbanzos').p);
+  expect(await page.evaluate(() => precioDe('2 botes de garbanzos').p)).toBe(uno * 2);
+  const antes = await total();
+  await expect(coste).toContainText('~' + Math.round(antes) + ' €');
+  await coger(page, 'Salmón');
+  expect(await total()).toBeLessThan(antes);
+  await expect(coste).toContainText('~' + Math.round(await total()) + ' €');
+});
+
 test('no pierde datos al llegar una versión nueva', async ({ context, page, servidor }) => {
   await page.goto(servidor.url);
   await instalada(page);
