@@ -81,8 +81,12 @@ test('no pierde datos al llegar una versión nueva', async ({ context, page, ser
     await otra.goto(servidor.url);
     await expect.poll(() => otra.evaluate(async () => (await caches.keys()).join()), { timeout: 5000 }).toMatch(/^[^,]+-nueva$/);
   }).toPass({ timeout: 40000 });
-  await otra.waitForLoadState();
-  expect(await compra(otra)).toEqual(['Manzanas']);
+  /* Al ponerse la versión nueva la app se recarga sola, y puede pillar a la lectura
+     a medias: se abre otra vez y se mira con la nueva ya puesta. */
+  await expect(async () => {
+    await otra.goto(servidor.url);
+    expect(await compra(otra)).toEqual(['Manzanas']);
+  }).toPass({ timeout: 15000 });
 });
 
 test('la copia se descarga y se restaura entera', async ({ browser, page, servidor }) => {
@@ -138,4 +142,41 @@ test('móvil y ordenador juntan sus datos sin perder nada', async ({ browser, se
   for(const p of [movil, pc]) expect(await compra(p)).toEqual(['Tomates']);
   await movil.context().close();
   await pc.context().close();
+});
+
+test('las animaciones no dejan nada a medias', async ({ page, servidor }) => {
+  const fallos = vigilar(page);
+  await page.goto(servidor.url);
+  await page.locator('#tabnav button').nth(2).click();
+  const foto = page.locator('#recGrid .rec-top img.foto').first();
+  await foto.click();
+  await expect(page.locator('#fichaScroll .ficha-dibujo .dibujo')).toBeVisible();
+  await expect(page.locator('.foto-vuela')).toHaveCount(0);
+  await page.locator('.ficha-x').click();
+  await expect(page.locator('#fichaBack')).toBeHidden();
+  await expect(page.locator('.foto-vuela')).toHaveCount(0);
+  await expect(foto).toBeVisible();
+
+  /* Y la ficha se cierra arrastrándola hacia abajo, y vuelve a abrirse en su sitio. */
+  await foto.click();
+  await expect(page.locator('.foto-vuela')).toHaveCount(0);
+  const cab = await page.locator('.ficha-top').boundingBox();
+  await page.mouse.move(cab.x + 150, cab.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(cab.x + 150, cab.y + 220, { steps:5 });
+  await page.mouse.up();
+  await expect(page.locator('#fichaBack')).toBeHidden();
+  await foto.click();
+  await expect(page.locator('#fichaScroll .ficha-dibujo .dibujo')).toBeVisible();
+  expect(await page.locator('.ficha').evaluate(e => e.style.transform)).toBe('');
+  expect(fallos).toEqual([]);
+});
+
+test('con «Reducir movimiento» no se anima nada', async ({ page, servidor }) => {
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await page.goto(servidor.url);
+  await page.locator('#tabnav button').nth(2).click();
+  await page.locator('#recGrid .rec-top img.foto').first().click();
+  expect(await page.locator('.foto-vuela, .chispas').count()).toBe(0);
+  await expect(page.locator('#fichaScroll .ficha-dibujo .dibujo')).toBeVisible();
 });

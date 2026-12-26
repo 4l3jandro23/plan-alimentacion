@@ -1882,6 +1882,7 @@
 <script src="fotos.js"></script>
 <script src="dibujos.js"></script>
 <script src="escenas.js"></script>
+<script src="movimiento.js"></script>
 <script src="planb.js"></script>
 <script src="rescate.js"></script>
 <script>
@@ -2186,7 +2187,7 @@ function salto(el){ mueve(el, [{ transform:'scale(.6)' }, { transform:'scale(1.1
    la deja a la vista, sin poder tocarla, mientras baja. */
 function abreCapa(id){
   const el = document.getElementById(id);
-  clearTimeout(el._sale); el.classList.remove('saliendo'); el.classList.add('show');
+  clearTimeout(el._sale); el.classList.remove('saliendo', 'con-vuelo', 'crece'); hojaEnSuSitio(el); el.classList.add('show');
 }
 function cierraCapa(id){
   const el = document.getElementById(id);
@@ -2209,7 +2210,7 @@ function conListaMovida(pintar, idTocado){
   lineas().forEach(l => {
     const a = antes[l.dataset.id], d = l.getBoundingClientRect().top;
     if(a !== undefined && Math.abs(a - d) > 1 && Math.min(a, d) < alto && Math.max(a, d) > -60) mover.push([l, a - d]);
-    if(l.dataset.id === idTocado) salto(l.querySelector('.marca'));
+    if(l.dataset.id === idTocado){ salto(l.querySelector('.marca')); if(l.classList.contains('hecho')) l.classList.add('recien'); }
   });
   mover.forEach(m => mueve(m[0], [{ transform:'translateY(' + m[1] + 'px)' }, { transform:'none' }], 320));
   const b2 = document.querySelector('#tab-compra .super-barra i');
@@ -2318,12 +2319,22 @@ function abrirFicha(slug, momento){
         '<p style="font-size:var(--t-xs); color:var(--muted); margin:9px 0 0;">Orientativo, y a propósito lo último de la ficha. Tu pauta es método del plato: lo que importa es cómo se reparte el plato, no cuadrar un número.</p></div>' : '') +
     '</div>';
 
+  const tarjeta = recienTocado('.rec-card, .hoy-ahora, .semv-plato, .meal, .opt, .dom-fila');
+  const origen = tarjeta && tarjeta.querySelector('.dibujo'), destino = document.querySelector('#fichaScroll .ficha-dibujo .dibujo');
+  /* Solo si es la misma imagen: foto con foto, o dibujo con dibujo. */
+  const vuelaFoto = !!(origen && destino && origen.tagName === destino.tagName && !SIN_MOV.matches);
+  ultimoVuelo = null;
+  document.getElementById('fichaScroll').scrollTop = 0;
   abreCapa('fichaBack');
+  document.getElementById('fichaBack').classList.toggle('con-vuelo', vuelaFoto);
+  if(vuelaFoto) fotoALaFicha(origen, destino);
   document.body.style.overflow = 'hidden';
 }
 
 function cerrarFicha(){
+  fotoDeVuelta();
   cierraCapa('fichaBack');
+  if(avisaCompra){ avisaCompra = false; setTimeout(() => salto(document.querySelector('#tabnav button[onclick*="compra"] .ic-v')), 240); }
   document.body.style.overflow = '';
   fichaSlugActual = null;
 }
@@ -2367,6 +2378,7 @@ function abrirCocina(){
   abreCapa('cocina');
   pantallaSuper(true);
   pintarCocina();
+  creceDesde(document.getElementById('cocina'), recienTocado('.cocina-abrir, .hoy-cocinar'));
 }
 function cerrarCocina(){
   if(CO.fin && !confirm('Hay un temporizador en marcha. ¿Salir igualmente?')) return;
@@ -2546,6 +2558,7 @@ function abrirFichaDeTexto(texto, momento){
    Compra, marcados con el plato del que vienen para poder quitarlos de golpe. */
 function enListaRapida(slug){ return platoEnLista(slug); }
 
+let avisaCompra = false;   // al cerrar la ficha, el carrito de abajo da un saltito
 function alternarListaRapida(){
   if(!fichaSlugActual) return;
   const p = PLATOS[fichaSlugActual];
@@ -2558,11 +2571,15 @@ function alternarListaRapida(){
     toast(n ? 'Añadidos ' + n + ' ingredientes a la compra' : 'Ya lo tenías todo apuntado');
   }
   const activo = !estaba;
+  avisaCompra = activo;
   const btn = document.getElementById('fichaCta');
   if(btn){
     btn.classList.toggle('hecho', activo);
     btn.innerHTML = ico(activo ? 'check' : 'carrito') +
       '<span>' + (activo ? 'Ya está en tu lista' : 'Añadir a la lista de la compra') + '</span>';
+    mueve(btn, [{ transform:'scale(.96)' }, { transform:'scale(1.02)', offset:.55 }, { transform:'none' }], 300, 'ease-out');
+    salto(btn.querySelector('.ic-v'));
+    if(activo) chispas(btn.querySelector('.ic-v'), 8, 30);
   }
 }
 
@@ -2625,12 +2642,15 @@ function showTab(name, btn){
   /* La pestaña entra desde el lado en el que está su botón. */
   const orden = ['hoy', 'menu', 'recetas', 'compra', 'mas', 'inicio', 'progreso'];
   const de = orden.indexOf((document.querySelector('.tabpanel.active') || { id:'' }).id.slice(4)), a = orden.indexOf(name);
-  document.documentElement.style.setProperty('--entra', de === a ? '0px' : a > de ? '18px' : '-18px');
+  const btnAntes = document.querySelector('#tabnav button.active');
   document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   document.querySelectorAll('#tabnav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   document.documentElement.setAttribute('data-tab', name);
+  if(de === a) return;
+  muevePastilla(btnAntes, btn);
+  entraPanel(document.getElementById('tab-' + name), a > de ? 22 : -22);
 }
 /* Guía y Progreso viven dentro de «Más». */
 function irA(name){ showTab(name, document.getElementById('navMas')); }
@@ -2640,9 +2660,7 @@ function pintaIconoTema(){
   if(use) use.setAttribute('href', document.documentElement.classList.contains('dark') ? '#i-sol' : '#i-luna');
 }
 function toggleTheme(){
-  /* Fundido entre claro y oscuro, donde el navegador sepa hacerlo. */
-  if(document.startViewTransition && !SIN_MOV.matches) document.startViewTransition(cambiaTema);
-  else cambiaTema();
+  temaEnCirculo(cambiaTema);
 }
 function cambiaTema(){
   const isDark = document.documentElement.classList.toggle('dark');
@@ -3540,6 +3558,7 @@ function normalizeText(s){
 let sheetPila = [];
 
 function abrirSheet(tipo, titulo, sub, cuerpo, apilar){
+  const encima = apilar && document.getElementById('sheetBack').classList.contains('show');
   if(!apilar) sheetPila = [];
   sheetPila.push({ tipo, titulo, sub, cuerpo });
   document.getElementById('sheetTipo').innerHTML = ico(tipo.ico) + ' ' + esc(tipo.label);
@@ -3547,6 +3566,7 @@ function abrirSheet(tipo, titulo, sub, cuerpo, apilar){
     '<h2 class="sheet-h">' + titulo + '</h2>' +
     (sub ? '<p class="sheet-sub">' + sub + '</p>' : '') + cuerpo;
   document.getElementById('sheetScroll').scrollTop = 0;
+  if(encima) mueve(document.getElementById('sheetScroll'), [{ transform:'translateX(' + (volviendo ? -26 : 26) + 'px)', opacity:0 }, { transform:'none', opacity:1 }], 260);
   abreCapa('sheetBack');
   document.body.style.overflow = 'hidden';
 }
@@ -3556,11 +3576,14 @@ function cerrarSheet(){
   document.body.style.overflow = '';
   sheetPila = [];
 }
+let volviendo = false;   // al volver, la hoja entra desde el otro lado
 function volverSheet(){
   if(sheetPila.length < 2){ cerrarSheet(); return; }
   sheetPila.pop();
   const s = sheetPila.pop();
+  volviendo = true;
   abrirSheet(s.tipo, s.titulo, s.sub, s.cuerpo, true);
+  volviendo = false;
   /* Las hojas que se rellenan después de abrirse, otra vez rellenas. */
   pintarNevera(); pintarDineroB(); pintarPlanBCompra();
 }
@@ -3732,6 +3755,10 @@ let ahoraSlug = null;
 function cocinarAhora(){
   if(!ahoraSlug || !PLATOS[ahoraSlug]) return;
   abrirFicha(ahoraSlug, momentoAhora().id);
+  /* La ficha queda debajo: que no se vea subir mientras crece el paso a paso. */
+  const debajo = document.getElementById('fichaBack');
+  debajo.style.visibility = 'hidden';
+  setTimeout(() => { debajo.style.visibility = ''; }, 420);
   abrirCocina();
 }
 function abrirAhora(){
@@ -3772,6 +3799,9 @@ function toggleFavPlato(slug, ev){
   favs = era ? favs.filter(f => f !== slug) : [...favs, slug];
   try{ setLS(K_FAV, JSON.stringify(favs)); }catch(e){}
   renderRecetas();
+  const estrella = document.querySelector('.rec-fav[data-slug="' + slug + '"]');
+  salto(estrella);
+  if(!era) chispas(estrella, 8, 32);
   toast(era ? 'Quitada de favoritas' : 'Guardada en favoritas');
 }
 
@@ -3779,6 +3809,7 @@ function setRecFiltro(id){
   recFiltro = id;
   renderRecFiltros();
   renderRecetas();
+  cascada(document.getElementById('recGrid').children, 'translateY(14px)');
 }
 
 /* Los tres "platos" que no son recetas (bollería, comida de equipo, cena
@@ -3854,7 +3885,7 @@ function renderRecetas(){
     const fav = favs.includes(k);
     return '<div class="rec-card" role="button" tabindex="0" onclick="abrirFicha(\'' + k + '\',\'comida\')">' +
       '<div class="rec-top">' + dibujoComida(p.nombre) +
-        '<button class="rec-fav' + (fav ? ' on' : '') + '" onclick="toggleFavPlato(\'' + k + '\', event)" aria-label="Favorita">' + ico('estrella') + '</button>' +
+        '<button class="rec-fav' + (fav ? ' on' : '') + '" data-slug="' + k + '" onclick="toggleFavPlato(\'' + k + '\', event)" aria-label="Favorita">' + ico('estrella') + '</button>' +
       '</div>' +
       '<div class="rec-body">' +
         (cuando[k] ? '<div class="rec-cuando">' + esc(cuando[k]) + '</div>' : '') +
@@ -7092,6 +7123,11 @@ async function cargarMisFotos(){
   quitarFoto = async function(){ const r = await qf.apply(this, arguments); cargarMisFotos(); return r; };
 })();
 cargarMisFotos();
+/* Al abrir la app, lo de hoy entra pieza a pieza y la foto se asienta. */
+if(window.scrollY === 0){
+  entraPanel(document.querySelector('.tabpanel.active'), 0);
+  mueve(document.querySelector('#hoyAhora img.foto'), [{ transform:'scale(1.07)' }, { transform:'none' }], 800, 'cubic-bezier(.2, .7, .2, 1)');
+}
 </script>
 
 </body>

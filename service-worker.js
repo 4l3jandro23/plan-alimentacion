@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plan-alimentacion-v91';
+const CACHE_VERSION = 'plan-alimentacion-v92';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './fonts/instrument-sans.woff2',
   './dibujos.js',
   './escenas.js',
+  './movimiento.js',
   './fotos.js',
   './menu.js',
   './platos.js',
