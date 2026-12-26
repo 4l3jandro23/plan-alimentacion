@@ -629,6 +629,7 @@
      en la otra, se fallaba. La zona de toque crece sin que crezca la fila. */
   .linea-x{min-width:44px; min-height:44px; margin:-8px -10px -8px 0; opacity:.75;}
   .compra-cab{flex-wrap:wrap;}
+  .cab-coste{text-align:right;}
   .cab-nums{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%;}
   .super-btn{
     width:100%; margin-top:12px; display:flex; align-items:center; justify-content:center; gap:8px;
@@ -1818,7 +1819,7 @@
         <tr><td>Fruta variada</td><td>Mercat del Ninot / Mercadona</td><td>1,20-2 €/kg</td></tr>
         <tr><td>Frutos secos (500g)</td><td>Lidl</td><td>3-5 €</td></tr>
         <tr><td>Verdura congelada (1kg)</td><td>Mercadona / Lidl</td><td>1,20-1,80 €</td></tr>
-        <tr><td>Aceite de oliva virgen extra (1L)</td><td>Mercadona / Lidl</td><td>7-10 €</td></tr>
+        <tr><td>Aceite de oliva virgen extra (1L)</td><td>Mercadona / Lidl</td><td>4-5 €</td></tr>
         <tr><td>Chocolate negro</td><td>Mercadona / Lidl</td><td>1,50-2 €</td></tr>
       </table>
       </div>
@@ -4165,7 +4166,7 @@ function renderCompra(){
     const pct = lista.length ? Math.round(hechos / lista.length * 100) : 0;
     cab.innerHTML = lista.length
       ? '<div class="cab-nums"><div><b>' + pend + '</b><span>por coger' + (hechos ? ' · ' + hechos + ' ya en el carro' : '') + '</span></div>' +
-        '<div style="text-align:right;"><b style="color:var(--muted); font-size:var(--t-md);">' + lista.length + '</b><span>en total</span></div></div>' +
+        cabCosteHTML(lista, lista.length) + '</div>' +
         (pend ? '' : '<div class="compra-lista-ya">' + escenaHTML('carro') + '<b>Todo cogido</b><span>Ya puedes ir a la caja.</span></div>') +
         (enSuper
           ? '<div class="super-barra"><i style="width:' + pct + '%"></i></div>' +
@@ -4182,7 +4183,7 @@ function renderCompra(){
   if(!lista.length){
     const fr = frescoDeSemana();
     cont.innerHTML = '<div class="card compra-vacia">' + (fr.items.length
-      ? (fr.planB ? '<b>La compra del Plan B</b><p>' + fr.items.length + ' cosas para todos esos días.</p>' : '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene.' : ' para lo que queda de semana.') + ' Luego quitas lo que ya tengas.</p>') +
+      ? (fr.planB ? '<b>La compra del Plan B</b><p>' + fr.items.length + ' cosas para todos esos días.</p>' : '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene.' : ' para lo que queda de semana.') + ' Unos ' + euros(cuentaCompra(fr.items).total) + ' si lo compras todo; luego quitas lo que ya tengas.</p>') +
         '<button class="super-btn" onclick="addFrescoSemana()">' + ico('carrito') + 'Añadir lo de mi menú</button>'
       : '<b>La lista está vacía</b><p>Escribe arriba lo que necesites, o abre «Añadir varias cosas de golpe».</p>') + '</div>';
     return;
@@ -6279,13 +6280,15 @@ function dibujarMenuSemana(sem){
    bolsa), para tener una idea antes de ir, no una cuenta al céntimo. Lo que
    dura semanas (aceite, especias, café) se separa, porque no se paga cada
    semana. Y la lista se puede ver repartida entre los súpers a los que vas:
-   cada cosa, al que mejor sale de esos. */
+   cada cosa, al que mejor sale de esos.
+   Precios repasados el 26/12/2026 con el catálogo de Mercadona del 23/12
+   (quefalta.es). Lo que ahí no salía se quedó con la estimación de antes. */
 function preciosCompra(){
   return [
     [/crema de cacahuete/, 2.5, true],
-    [/frutos secos|nueces|almendra|cacahuete/, 2.8, true],
-    [/atun/, 2.7],
-    [/aceite/, 8.5, true],
+    [/frutos secos|nueces|almendra|cacahuete/, 2.6, true],
+    [/atun/, 3],
+    [/aceite/, 4, true],
     [/vinagre/, 1, true],
     [/\bsal\b|pimienta|pimenton|oregano|comino|curry|canela|laurel|azafran|colorante|ajo en polvo|especia|romero|tomillo/, 1.2, true],
     [/cafe/, 3.5, true],
@@ -6293,38 +6296,38 @@ function preciosCompra(){
     [/mostaza/, 1, true],
     [/papel|aluminio|brocheta/, 1.5, true],
     [/chocolate/, 1.8, true],
-    [/salmon ahumado/, 3.5],
+    [/salmon ahumado/, 3.7],
     [/(salmon|merluza|bacalao).*congelad|congelad.*(salmon|merluza|bacalao)/, 6],
-    [/salmon/, 5.5],
-    [/merluza|bacalao|lubina|dorada/, 5],
-    [/(caballa|sardina).*(lata|natural)|lata.*(caballa|sardina)/, 1.4],
+    [/salmon/, 7],
+    [/merluza|bacalao|lubina|dorada/, 4.5],
+    [/(caballa|sardina).*(lata|natural)|lata.*(caballa|sardina)/, 2],
     [/caballa|sardina/, 3.5],
     [/pulpo/, 5.5],
-    [/calamar|sepia/, 4],
+    [/calamar|sepia/, 5.5],
     [/gamba|langostino/, 5],
     [/taquitos? de pavo|pavo cocido|fiambre/, 1.9],
     [/jamon/, 2.2],
-    [/muslo|jamoncito|contramuslo/, 3.5],
+    [/muslo|muslit|jamoncito/, 3.5],
     [/pollo|pechuga/, 4],
-    [/pavo/, 3.8],
+    [/pavo/, 5],
     [/solomillo|cerdo|lomo/, 4],
-    [/ternera|bistec|filete/, 5.5],
+    [/ternera|bistec|filete/, 7],
     [/hamburguesa/, 3],
-    [/huevo/, 2.8],
-    [/queso fresco|queso batido|burgos/, 2.2],
+    [/huevo/, 2.85],
+    [/queso fresco|queso batido|burgos/, 1.6],
     [/queso/, 2],
     [/skyr/, 1.6],
     [/yogur griego/, 1.8],
-    [/yogur/, 1.2],
-    [/kefir/, 1.7],
+    [/yogur/, 1],
+    [/kefir/, 1.1],
     [/leche de coco/, 1.8],
     [/leche|bebida de avena/, 1],
     [/hummus/, 1.2],
     [/gazpacho/, 2.6],
     [/\bpan\b|molde|panecillo/, 1.8],
     [/bolleria|croissant|empanadilla/, 1.2],
-    [/garbanzo|lenteja|alubia|legumbre/, 0.9],
-    [/quinoa/, 2.5],
+    [/garbanzo|lenteja|alubia|legumbre/, 0.8],
+    [/quinoa/, 2.65],
     [/arroz/, 1.4],
     [/pasta|espagueti|macarron/, 1],
     [/avena/, 1],
@@ -6332,31 +6335,51 @@ function preciosCompra(){
     [/aceituna/, 1.2],
     [/maiz/, 0.9],
     [/caldo/, 1.5],
-    [/tomate cherry|cherry/, 1.5],
+    [/tomate cherry|cherry/, 2.2],
     [/congelad/, 1.5],
     [/espinaca|canonig|rucula|ensalada|lechuga|brotes/, 1.4],
-    [/tomate/, 1.8],
-    [/pimiento/, 1.6],
-    [/cebolleta/, 0.9],
-    [/cebolla/, 1.3],
-    [/\bajos?\b/, 0.8],
+    [/tomate/, 2],
+    [/pimiento/, 1.5],
+    [/cebolleta/, 1.5],
+    [/cebolla/, 1.4],
+    [/\bajos?\b/, 1.7],
     [/perejil/, 0.8],
     [/patata|boniato/, 2.2],
-    [/zanahoria/, 1.1],
-    [/brocoli/, 1.6],
-    [/esparrago/, 2.2],
-    [/judias? verde/, 1.8],
-    [/aguacate/, 1.3],
-    [/limon/, 0.9],
+    [/zanahoria/, 1.2],
+    [/brocoli/, 1.25],
+    [/esparrago/, 4.5],
+    [/judias? verde/, 1.7],
+    [/aguacate/, 1.5],
+    [/limon/, 1.1],
     [/pepino/, 0.7],
     [/platano/, 1.6],
     [/fruta|manzana|pera|naranja|mandarina|kiwi|uva|fresa/, 2.5]
   ];
 }
+/* Las cosas del Plan B llevan su precio puesto una a una: si el nombre es el
+   mismo, vale ese. */
+var preciosExactos = null;   // var: la compra se pinta antes de llegar aquí
+function precioExacto(s){
+  if(!preciosExactos){
+    preciosExactos = {};
+    Object.keys(PLANES_B).map(k => PLANES_B[k].compra).concat([EXTRAS_B, POCO_B])
+      .forEach(l => l.forEach(i => { preciosExactos[normalizeText(i.txt)] = i.p; }));
+  }
+  return preciosExactos[s];
+}
+/* «2 botes de garbanzos», «dos bandejas de pollo»: se paga dos veces. Un
+   número suelto («6 huevos», «200 g de pavo») no son paquetes. */
+function paquetesDe(s){
+  const m = s.match(/^(\d{1,2}|dos|tres|cuatro) (?:botes?|bandejas?|bolsas?|paquetes?|packs?|briks?|bricks?|cartones|docenas?|litros?|botellas?|mallas?) /);
+  if(!m) return 1;
+  return Math.max(1, { dos:2, tres:3, cuatro:4 }[m[1]] || Number(m[1]) || 1);
+}
 function precioDe(txt){
   const s = normalizeText(txt);
+  const exacto = precioExacto(s);
+  if(exacto) return { p: exacto, larga: false };
   const r = preciosCompra().find(x => x[0].test(s));
-  return r ? { p: r[1], larga: !!r[2] } : null;
+  return r ? { p: r[1] * paquetesDe(s), larga: !!r[2] } : null;
 }
 function cuentaCompra(items){
   let total = 0, larga = 0, sin = 0;
@@ -6369,6 +6392,15 @@ function cuentaCompra(items){
   return { total: total, larga: larga, sin: sin };
 }
 function euros(n){ return Math.max(1, Math.round(n)) + ' €'; }
+/* Lo que va a costar, arriba y a la vista antes de salir de casa. En el súper,
+   lo que llevas en el carro. El detalle sigue al final de la lista. */
+function cabCosteHTML(lista, total){
+  const cogido = cuentaCompra(lista.filter(i => i.done)), pend = cuentaCompra(lista.filter(i => !i.done));
+  const enCarro = cogido.total && (enSuper || !pend.total);
+  const n = enCarro ? cogido.total : pend.total;
+  if(!n) return '<div class="cab-coste"><b>' + total + '</b><span>en total</span></div>';
+  return '<div class="cab-coste"><b>~' + euros(n) + '</b><span>' + (enCarro ? 'llevas en el carro' : 'te costará, aprox.') + '</span></div>';
+}
 function precioCompraHTML(lista){
   const pend = cuentaCompra(lista.filter(i => !i.done)), cogido = cuentaCompra(lista.filter(i => i.done));
   let linea;
@@ -6382,7 +6414,7 @@ function precioCompraHTML(lista){
   const notas = [];
   if(pend.larga >= 1) notas.push(euros(pend.larga) + ' son despensa que dura semanas');
   if(pend.sin) notas.push(pend.sin + (pend.sin === 1 ? ' cosa sin precio' : ' cosas sin precio'));
-  notas.push('precio medio de súper, aproximado');
+  notas.push('aproximado, con precios de Mercadona de diciembre de 2026');
   const baratos = enSuper ? [] : cambiosBaratosDe(lista);
   return '<div class="cab-precio">' + linea + '<span>' + notas.join(' · ') + '</span>' +
     (baratos.length ? '<button class="btn-mini cab-barata" onclick="abrirMasBarata()">' + ico('carrito') + ' Si esta semana vas justo</button>' : '') + '</div>';
@@ -6813,6 +6845,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return novedadesFechadas()[0].id; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-26', t:'<b>Cuánto te va a costar la compra,</b> arriba del todo en Compra y antes de llenar la lista. Es aproximado, con precios de Mercadona repasados este mes.' },
     { id:'2026-12-24d', t:'<b>¿Cuánto tienes?</b> En Hoy, en «Plan B»: escribes una cantidad y sale para cuántos días llega, qué comer y qué comprar. Si algo ya lo tienes, se descuenta.' },
     { id:'2026-12-24c', t:'<b>Plan B: gastar poco.</b> En Hoy: eliges unos 10 o 20 € y cambian el menú y la compra de esos días. Se quita cuando quieras.' },
     { id:'2026-12-24c', t:'<b>Menú revisado:</b> mejor repartido, tiempos y totales corregidos, y desde Menú puedes cambiar cualquier día que quede de esta semana.' },
