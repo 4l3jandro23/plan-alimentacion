@@ -289,8 +289,8 @@ const ANTOJOS = [
     antojo: 'Un bocata',
     icono: 'desayuno',
     min: 5,
-    solucion: 'Pan del congelador al tostador, lomo o pollo a la plancha 3 minutos, tomate restregado y aceite.',
-    nota: 'Si no hay carne: atún con tomate, o tortilla francesa dentro del pan. Los tres son bocatas de verdad.',
+    solucion: 'Pan del congelador al tostador, tomate restregado y dentro una lata de atún o una tortilla francesa.',
+    nota: 'También vale lomo o pollo a la plancha. ¿Te apetece fuet o un bikini? Caben: más o menos uno de cada a la semana.',
     filtro: 'bocatas', verMas: 'Ver los bocatas'
   },
   {
