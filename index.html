@@ -1550,12 +1550,14 @@
 
   <h2>🌅 Desayuno y media mañana</h2>
   <div class="card">
-    <p>Tu desayuno actual (pan con manzana, bocata de fuet o jamón, a veces bollería, kéfir o yogur) no está mal de base. El objetivo es subir algo de proteína y bajar la frecuencia de bollería, sin prohibir nada.</p>
+    <p>La idea es que lleve algo de proteína y poca grasa saturada, sin prohibir nada.</p>
     <ul>
       <li><b>Kéfir o yogur griego</b> + fruta + frutos secos</li>
-      <li><b>Tostada con jamón o queso fresco</b> (mejor cocido o serrano que fuet) + fruta</li>
+      <li><b>Bocata de atún o de tortilla</b>, el de diario si te apetece bocata</li>
+      <li><b>Tostada con jamón o queso fresco</b> + fruta</li>
       <li><b>Huevo</b> revuelto o tortilla francesa + tostada (fin de semana)</li>
     </ul>
+    <div class="tip">El fuet y el bikini también caben: más o menos uno de cada a la semana. Es una orientación, no hay que apuntarlo, y si una semana caen más, no pasa nada.</div>
     <div class="tip">La bollería no desaparece: el menú la pone algún día, y si otro te apetece, también vale. El resto de días, kéfir o tostada con jamón.</div>
     <div class="tip">Tus dos cafés con leche están contemplados tal cual los tomas. No hace falta contarlos ni cambiarlos. Si algún día cae un tercero, tampoco pasa nada.</div>
   </div>
@@ -1604,6 +1606,7 @@
   </div>
   </div></details>
 
+  <p class="lead" id="recNota" hidden>De diario, atún o tortilla: llenan y llevan poca grasa saturada. El fuet y el bikini también caben, más o menos uno de cada a la semana. No hay que apuntarlo.</p>
   <div class="rec-grid" id="recGrid"></div>
   <div id="recExtras"></div>
   <p class="vacio" id="recVacio" style="display:none;">Nada coincide con eso. Prueba con otra palabra o quita algún filtro.</p>
@@ -3813,6 +3816,8 @@ const REC_FILTROS = [
   { id:'huevo',   label:'Huevo',       ico:'huevo' }
 ];
 let recFiltro = 'semana';
+/* Los bocatas de diario salen los primeros en su filtro. */
+const BOCATAS_DIARIO = ['bocata-atun-tomate', 'bocadillo-tortilla-francesa'];
 
 const K_FAV = 'planAlimentacionFavPlatos';
 function loadFavPlatos(){
@@ -3899,7 +3904,8 @@ function renderRecetas(){
       case 'todas':    return true;
       default:         return p.icono === recFiltro;
     }
-  }).sort((a,b) => tiempoDe(a) - tiempoDe(b));
+  }).sort((a,b) => (recFiltro === 'bocatas' && !q ? BOCATAS_DIARIO.includes(b) - BOCATAS_DIARIO.includes(a) : 0) || tiempoDe(a) - tiempoDe(b));
+  document.getElementById('recNota').hidden = recFiltro !== 'bocatas' || !!q;
 
   const cuando = {};
   (semana || []).forEach(x => { cuando[x.slug] = x.cuando; });
@@ -6870,6 +6876,7 @@ async function sincronizarFotos(){
 function novedadesId(){ return novedadesFechadas()[0].id; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-28', t:'<b>Bocatas de diario:</b> en Recetas › Bocatas salen primero atún y tortilla. El fuet y el bikini caben, más o menos uno de cada a la semana.' },
     { id:'2026-12-26b', t:'<b>Más despejada:</b> se esconde lo que casi no se usa. No se ha borrado nada: vuelve con Ajustes › Qué se ve › Todo.' },
     { id:'2026-12-26', t:'<b>Cuánto te va a costar la compra,</b> arriba del todo en Compra y antes de llenar la lista. Es aproximado, con precios de Mercadona repasados este mes.' },
     { id:'2026-12-24d', t:'<b>¿Cuánto tienes?</b> En Hoy, en «Plan B»: escribes una cantidad y sale para cuántos días llega, qué comer y qué comprar. Si algo ya lo tienes, se descuenta.' },
