@@ -621,6 +621,9 @@ html:not([data-tab="mas"]) #creditosFotos{ display:none; }
 .compra-vacia b{ display:block; font-size:var(--t-lg); font-weight:600; }
 .compra-vacia p{ margin:4px 0 14px; color:var(--muted); }
 .compra-vacia p:last-child{ margin-bottom:0; }
+.compra-vacia .compra-finde{ display:flex; width:100%; justify-content:center; margin-top:8px; }
+.tip .tip-cambiar{ gap:8px; }
+#compraFiesta[hidden]{ display:none; }
 #habitualesCompra:not(:empty){ margin-bottom:14px; }
 #tab-compra > .ayuda-sec:first-of-type{ margin-top:14px; }
 #hoyCambios:empty{ display:none; }

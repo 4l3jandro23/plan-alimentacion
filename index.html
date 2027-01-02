@@ -1692,6 +1692,7 @@
 <!-- ==================== COMPRA ==================== -->
 <div id="tab-compra" class="tabpanel">
   <h2>🛒 Tu lista</h2>
+  <div class="tip" id="compraFiesta" hidden></div>
   <div class="compra-cab" id="compraCab"></div>
 
   <div class="add-row">
@@ -1788,7 +1789,7 @@
     <div class="ref-cuerpo">
       <p>No es falta de organización: es que la compra grande semanal no encaja con tu ritmo. Cocinas para uno, no siempre cenas en casa, y la mitad de lo fresco llega al viernes intacto.</p>
       <ul>
-        <li><b>Dos compras pequeñas mejor que una grande.</b> El fin de semana, lo que aguanta y la proteína (congelada, o al congelador al llegar). A mitad de semana, lo fresco de los días que quedan: el botón «Lo fresco de lo que queda de semana» te lo saca.</li>
+        <li><b>Dos compras pequeñas mejor que una grande.</b> El fin de semana, lo que aguanta y la proteína (congelada, o al congelador al llegar). A mitad de semana, lo fresco de los días que quedan: el botón «Lo fresco hasta el viernes» te lo saca.</li>
         <li><b>Congelado como primera opción</b> para proteína (pollo, pescado, calamar): no caduca y sacas solo la ración de hoy. Fresco solo si lo vas a cocinar en 1-2 días.</li>
         <li><b>Congela en raciones el mismo día de compra.</b> Bandeja de pechugas → cuatro bolsitas. Es el gesto que más comida te salva.</li>
         <li><b>En el mercado puedes pedir la cantidad exacta.</b> Dos filetes de salmón, una dorada en filetes. En el súper eso no existe, y ahí empieza el problema.</li>
@@ -1884,7 +1885,7 @@
 </div>
 </main>
 
-<footer><span id="creditosFotos"></span>Plan orientativo de salud general — no sustituye la valoración de un profesional sanitario.<br>Actualizado diciembre 2026</footer>
+<footer><span id="creditosFotos"></span>Plan orientativo de salud general — no sustituye la valoración de un profesional sanitario.<br>Actualizado enero 2027</footer>
 
 <nav class="bottomnav" id="tabnav">
   <button class="active" onclick="showTab('hoy', this)"><span class="ic"><svg class="ic-v"><use href="#i-sol"/></svg></span>Hoy</button>
@@ -4176,7 +4177,17 @@ function addLista(key){
   toast(n ? 'Añadidos ' + n + ' productos' : 'Ya estaba todo en la lista');
 }
 
+/* La víspera (o dos días antes) de una fiesta: casi todos los súpers cierran. */
+function avisoFiestaCompra(){
+  const h = hoyCero(), dia = n => new Date(h.getFullYear(), h.getMonth(), h.getDate() + n);
+  if(esFestivo(h)) return 'Hoy es fiesta: casi todos los súpers cierran.';
+  for(let n = 1; n <= 2; n++) if(esFestivo(dia(n)))
+    return (n === 1 ? 'Mañana' : 'El ' + dia(n).toLocaleDateString('es-ES', { weekday:'long', day:'numeric' })) + ' es fiesta y casi todos los súpers cierran. Si te falta algo, mejor antes.';
+  return '';
+}
 function renderCompra(){
+  const fiesta = document.getElementById('compraFiesta');
+  if(fiesta){ fiesta.textContent = avisoFiestaCompra(); fiesta.hidden = !fiesta.textContent; }
   renderHabituales();
   renderFrescosCompra();
   const cont = document.getElementById('compraLista');
@@ -4214,8 +4225,9 @@ function renderCompra(){
   if(!lista.length){
     const fr = frescoDeSemana();
     cont.innerHTML = '<div class="card compra-vacia">' + (fr.items.length
-      ? (fr.planB ? '<b>La compra del Plan B</b><p>' + fr.items.length + ' cosas para todos esos días.</p>' : '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene.' : ' para lo que queda de semana.') + ' Unos ' + euros(cuentaCompra(fr.items).total) + ' si lo compras todo; luego quitas lo que ya tengas.</p>') +
-        '<button class="super-btn" onclick="addFrescoSemana()">' + ico('carrito') + 'Añadir lo de mi menú</button>'
+      ? (fr.planB ? '<b>La compra del Plan B</b><p>' + fr.items.length + ' cosas para todos esos días.</p>' : '<b>Llénala con tu menú</b><p>' + fr.items.length + (fr.items.length === 1 ? ' cosa fresca' : ' cosas frescas') + (fr.obj.siguiente ? ' para la semana que viene, de lunes a viernes.' : ' hasta el viernes.') + ' Unos ' + euros(cuentaCompra(fr.items).total) + ' si lo compras todo; luego quitas lo que ya tengas.</p>') +
+        '<button class="super-btn" onclick="addFrescoSemana()">' + ico('carrito') + 'Añadir lo de mi menú</button>' +
+        (fr.planB ? '' : '<button class="btn-mini compra-finde" onclick="addFrescoSemana(true)">Añadir también el finde</button>')
       : '<b>La lista está vacía</b><p>Escribe arriba lo que necesites, o abre «Añadir varias cosas de golpe».</p>') + '</div>';
     return;
   }
@@ -4288,7 +4300,7 @@ function renderAtajos(){
   const bloques = [
     {
       accion:'addFrescoSemana()', ico:'ensalada', grad:'ensalada',
-      titulo: fr.planB ? 'La compra del Plan B' : fr.obj.siguiente ? 'Lo fresco de la semana que viene' : 'Lo fresco de lo que queda de semana',
+      titulo: fr.planB ? 'La compra del Plan B' : fr.obj.siguiente ? 'Lo fresco de la semana que viene' : 'Lo fresco hasta el viernes',
       desc: fr.planB ? fr.items.length + ' cosas, lo que marcaste que no tenías.' : 'Sale de los platos de tu menú de esos días, con tus cambios: ' + fr.items.length + (fr.items.length === 1 ? ' cosa.' : ' cosas.')
     },
     {
@@ -4316,6 +4328,11 @@ function renderAtajos(){
       desc: tup.length + (tup.length === 1 ? ' comida para llevar: ' : ' comidas para llevar: ') + tup.map(t => nombreDiaAli(t.dia)).join(', ') + '. Solo sus ingredientes.'
     });
   }
+  if(!fr.planB) bloques.splice(tup.length ? 2 : 1, 0, {
+    accion:'addFrescoSemana(true)', ico:'ensalada', grad:'capricho',
+    titulo:'Lo mismo, con el finde',
+    desc:'Por si este sábado y domingo también quieres seguir el menú.'
+  });
   if(!fr.items.length) bloques.shift();
   cont.innerHTML = bloques.map(b =>
     '<button class="opt" onclick="' + b.accion + '">' +
@@ -5785,7 +5802,10 @@ function noEsFresco(n){
   return /arroz|pasta|quinoa|cocid[ao]s|atun|maiz|aceituna|curry|leche de coco|caldo|vino|cafe|chocolate|nueces|frutos secos|papel|palos|te apetezca|pizza|pan rallado/.test(n);
 }
 function nombreDiaCorto(i){ return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][i]; }
-function frescoDeSemana(){
+/* De lunes a viernes: el menú es para entre semana y el finde va libre, así que
+   llenar la lista con siete días era comprar (y pagar) comida que no se usa.
+   Con conFinde entran también sábado y domingo. */
+function frescoDeSemana(conFinde){
   const obj = semanaTupperObjetivo();
   if(typeof PLATOS === 'undefined') return { items: [], obj: obj };
   const pb = planBActivo();
@@ -5824,18 +5844,18 @@ function frescoDeSemana(){
       });
     }
     f.setDate(f.getDate() + 1);
-  } while(f.getDay() !== 1 && ++vueltas < 8);
+  } while(f.getDay() !== 1 && (conFinde || f.getDay() !== 6) && ++vueltas < 8);
   const items = orden.map(k => {
     const x = mapa[k];
     const per = perecederoDe(x.txt);
-    let nota = x.dias.length === 7 ? 'todos los días' : x.dias.join(', ');
+    let nota = x.dias.length === 7 ? 'todos los días' : !conFinde && x.dias.length === 5 ? 'de lunes a viernes' : x.dias.join(', ');
     if(per && per.congela && diasEntre(hoy0, x.primero) > per.dias) nota += ' · cómpralo congelado o congélalo al llegar';
     return { txt: x.txt, nota: nota };
   });
   return { items: items, obj: obj };
 }
-function addFrescoSemana(){
-  const r = frescoDeSemana();
+function addFrescoSemana(conFinde){
+  const r = frescoDeSemana(conFinde);
   const n = addItems(r.items, r.planB ? 'L:planb' : 'L:fresco');
   toast(n ? 'Añadidas ' + n + (r.planB ? ' cosas' : ' cosas frescas') : 'Ya estaba todo en la lista');
 }
@@ -6422,7 +6442,7 @@ function cuentaCompra(items){
   });
   return { total: total, larga: larga, sin: sin };
 }
-function euros(n){ return Math.max(1, Math.round(n)) + ' €'; }
+function euros(n){ return Math.max(1, Math.round(n)) + '\u00a0€'; }
 /* Lo que va a costar, arriba y a la vista antes de salir de casa. En el súper,
    lo que llevas en el carro. El detalle sigue al final de la lista. */
 function cabCosteHTML(lista, total){
@@ -7069,6 +7089,7 @@ function renderHoy(){
   }
 
   const enPausa = isVacationToday();
+  const finde = now.getDay() === 0 || now.getDay() === 6;
   let tipHtml = '';
   let contentHtml = '';
   let cambiosHtml = '';
@@ -7101,6 +7122,8 @@ function renderHoy(){
     }
     if(isTeamLunch || d.pizza){
       tipHtml += '<div class="tip">Hoy es la comida de equipo del trabajo (pizza, hamburguesa o milanesas, según toque) — sin sustituirla por nada y sin compensarla después. Disfrútala.</div>';
+    } else if(finde){
+      tipHtml += '<div class="tip">Finde libre: come lo que te apetezca. Lo de esta pantalla son ideas, por si te vienen bien.</div>';
     } else if(d.libre){
       tipHtml += '<div class="tip">Esta noche es cena libre — disfruta sin contar nada y retoma el plan mañana sin culpa.</div>';
     }

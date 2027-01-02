@@ -69,6 +69,32 @@ test('no pierde la compra ni las favoritas al cerrar y abrir', async ({ context,
   await expect(otra.locator('#compraLista')).toContainText('Manzanas');
 });
 
+test('la compra del menú es de lunes a viernes, y el finde solo si se pide', async ({ context, page, servidor }) => {
+  await context.clock.setFixedTime('2027-01-10T11:00:00+01:00');   // domingo: la semana que viene entera
+  await page.goto(servidor.url);
+  const dias = conFinde => page.evaluate(c => frescoDeSemana(c).items.map(i => i.nota).join(' '), conFinde);
+  expect(await dias(false)).not.toMatch(/sáb|dom/);
+  expect(await dias(true)).toMatch(/sáb|dom|todos los días/);
+  await page.locator('#tabnav button').nth(3).click();
+  await expect(page.locator('#compraLista')).toContainText('de lunes a viernes');
+  const sin = await page.evaluate(() => cuentaCompra(frescoDeSemana().items).total);
+  const con = await page.evaluate(() => cuentaCompra(frescoDeSemana(true).items).total);
+  expect(sin).toBeLessThan(con);
+  await page.locator('#compraLista .super-btn').click();
+  expect((await compra(page)).length).toBeGreaterThan(5);
+});
+
+test('avisa antes de una fiesta de que los súpers cierran', async ({ context, page, servidor }) => {
+  await context.clock.setFixedTime('2027-01-05T18:00:00+01:00');
+  await page.goto(servidor.url);
+  await page.locator('#tabnav button').nth(3).click();
+  await expect(page.locator('#compraFiesta')).toContainText('Mañana es fiesta');
+  await context.clock.setFixedTime(MIERCOLES);
+  await page.reload();
+  await page.locator('#tabnav button').nth(3).click();
+  await expect(page.locator('#compraFiesta')).toBeHidden();
+});
+
 test('la compra enseña lo que va a costar', async ({ page, servidor }) => {
   await page.goto(servidor.url);
   await anadir(page, 'Atún, 2 botes de garbanzos y salmón');
