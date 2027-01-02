@@ -138,7 +138,7 @@ const PLATOS = {
 'garbanzos-espinacas': {
   nombre:'Garbanzos con espinacas',
   icono:'legumbre', tiempo:15, donde:'Sartén', tupper:'Perfecto',
-  porQue:'La versión clásica, sin el pavo. Es un plato de toda la vida y funciona igual de bien: la fibra del garbanzo es lo que te interesa para el colesterol.',
+  porQue:'La versión clásica, sin el pavo. Es un plato de toda la vida y funciona igual de bien: la fibra del garbanzo es lo que mejor le va al colesterol.',
   ingredientes:[
     {q:'1 bote', item:'garbanzos cocidos'},
     {q:'2 puñados', item:'espinacas'},
@@ -1058,7 +1058,7 @@ Object.assign(PLATOS, {
 'ensalada-pasta-atun': {
   nombre:'Ensalada de pasta integral con atún, tomate y aceitunas',
   icono:'ensalada', tiempo:20, donde:'Olla y frío', tupper:'Perfecto',
-  porQue:'La pasta integral tiene bastante más fibra que la normal, lo cual te interesa tanto por el colesterol como porque llena más. En frío se come sin calentar nada.',
+  porQue:'La pasta integral tiene bastante más fibra que la normal, que es buena para el colesterol y además llena más. En frío se come sin calentar nada.',
   ingredientes:[
     {q:'70 g en crudo', item:'pasta integral corta', nota:'Macarrones, espirales o lazos'},
     {q:'1 lata', item:'atún al natural'},
@@ -1276,7 +1276,7 @@ Object.assign(PLATOS, {
 'bowl-quinoa-oficina': {
   nombre:'Bowl de quinoa con salmón ahumado, espinacas y tomate',
   icono:'ensalada', tiempo:5, donde:'En frío', tupper:'Hecho para llevar — el aliño, aparte',
-  porQue:'Quinoa integral, pescado azul y verdura: cumple el método del plato sin encender el fuego y aguanta bien hasta la hora de comer. El salmón ahumado aporta omega-3, que es justo lo que te interesa para el colesterol. Su única pega es la sal: una vez por semana está perfecto. Si algún jueves te apetece cambiar, atún al natural o dos huevos duros hacen el mismo papel.',
+  porQue:'Quinoa integral, pescado azul y verdura: cumple el método del plato sin encender el fuego y aguanta bien hasta la hora de comer. El salmón ahumado aporta omega-3, una grasa de las buenas. Su única pega es la sal: una vez por semana está perfecto. Si algún jueves te apetece cambiar, atún al natural o dos huevos duros hacen el mismo papel.',
   ingredientes:[
     {q:'1 ración', item:'quinoa integral Brillante', nota:'Si es de vasito ya viene cocida. Si es de paquete, cuece 70 g la noche antes (lávala antes para que no amargue)'},
     {q:'60-80 g', item:'salmón ahumado', nota:'Medio sobre de los de 120-150 g'},
